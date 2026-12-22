@@ -1,4 +1,4 @@
-/* 가족 순위 (세 판 합계, 처음 점수) - 서버 없이 링크로 이어 붙이기 */
+/* 가족 순위 (10문제 처음 점수) - 서버 없이 링크로 이어 붙이기 */
 window.QFLOW={html:()=>''};
 window.QRANK=(function(){
 const T=new URLSearchParams(location.search).get('test')==='1'?'t':'';

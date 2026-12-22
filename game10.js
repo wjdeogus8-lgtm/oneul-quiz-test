@@ -2,14 +2,14 @@
 QS.forEach(q=>{q.head='<span class="tag">'+STAGE[q.s]+'</span>'+q.head});
 function goHome(){location.href='home.html'+(TEST?'?test=1':'')}
 function kstD(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,10)}
-function drawProg(){$('fire').textContent='🔥 '+(st.streak||0);$('ts').textContent=(DARE?'도전 판 · ':'')+DAY+'번째 판';
+function drawProg(){$('fire').textContent='🔥 '+(st.streak||0);$('ts').textContent=(function(){const d=new Date(Date.now()+9*3600e3);return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 '+'일월화수목금토'[d.getUTCDay()]+'요일'})();
  if(cur.end&&!RM){$('prog').innerHTML='';return}
  if(RM){$('prog').innerHTML='<div class="lb"><span>🔁 틀린 문제 다시 풀기</span><b>'+(RM.pos+1)+' / '+RM.list.length+'</b></div><div class="rnote">점수는 그대로예요. 복습해 봐요 💪</div>';return}
  const q=QS[qi];$('prog').innerHTML='<div class="lb"><span>'+(qi+1)+' / '+N+' 문제</span><b>'+STAGE[q.s]+'</b></div><div class="seg">'+QS.map((x,i)=>'<i class="'+(i<cur.a.length?(cur.a[i]===x.ans?'ok':'bad'):(i===qi?'now':''))+'"></i>').join('')+'</div>'}
 const _render=render;render=function(){_render();drawProg()};
 const _rr=rrender;rrender=function(){_rr();drawProg()};
 
-/* 틀린 문제 다시 풀기: 맞히면 결과에 반영 (도전장 점수는 처음 점수) */
+/* 틀린 문제 다시 풀기: 복습만, 점수는 처음 점수 */
 function FX(){return cur.fix||(cur.fix=[])}
 function wrongLeft(){return QS.map((q,i)=>i).filter(i=>cur.a[i]!==QS[i].ans&&!FX().includes(i))}
 startRetry=function(){const w=wrongLeft();if(!w.length)return;RM={list:w,pos:0,a:[]};$('done').classList.add('hide');$('play').classList.remove('hide');rrender();window.scrollTo({top:0})};
@@ -25,15 +25,15 @@ renderDone=function(){if(SK===String(TODAY)){try{localStorage.setItem('qd_'+GAME
  d.innerHTML='<div class="sum"><div class="gr">'+ic+' '+gt+'</div><div class="ring" style="--p:'+Math.round(tot/N*100)+'"><div><b>'+tot+'</b><small>/ '+N+' 맞힘</small></div></div>'+(f?'<div class="fixl">다시 풀어 맞힌 '+f+'개는 점수에 안 들어가요</div>':'')+'<div class="mk marks">'+marks(1)+'</div>'+vs
  +(SK===String(TODAY)&&window.QFLOW?QFLOW.html(GAME.id):'')
  +(wrong?'<button class="btn re" onclick="startRetry()">🔁 틀린 문제 다시 풀기 ('+wrong+'개)</button>':(f?'<div class="fixok">✅ 틀린 문제까지 다 풀었어요!</div>':''))
- +(DARE||!window.QRANK||SK!==String(TODAY)?dareBox:QRANK.boxHTML())+'</div>'
+ +(DARE?dareBox:(window.QRANK&&SK===String(TODAY)?QRANK.boxHTML():''))+'</div>'
  +'<button class="home-link" onclick="goHome()">🏠 처음 화면으로</button>'
- +peekHTML()+'<div class="tmr">다음 판까지<b id="cd"></b></div>'
+ +peekHTML()+'<div class="tmr">내일 새 문제까지<b id="cd"></b></div>'
  +'<div class="tabs"><button class="on" onclick="tabSw(0)">📅 출석</button><button onclick="tabSw(1)">'+GAME.dex+'</button><button onclick="tabSw(2)">🎖 배지</button></div>'
  +'<div class="panel">'+(SK===String(TODAY)?attHTML()+'<div style="text-align:center"><span class="frz">🧊 쉬는 날 지킴이 '+(st.freeze==null?2:st.freeze)+'개</span></div>':'<div class="att">도전 판은 출석에 들어가지 않아요</div>')+'</div><div class="panel hide">'+dexHTML()+'</div><div class="panel hide">'+achHTML()+'</div>'
  +'<details class="rev"><summary>오늘 문제·정답 다시 보기</summary><ol>'+QS.map((q,i)=>'<li>'+(cur.a[i]===q.ans?'⭕':FX().includes(i)?'🔁':'❌')+' '+q.rev+'</li>').join('')+'</ol></details>'
  +'<a class="lib" href="'+LIB+'" target="_blank" rel="noopener" onclick="ev(\'lib\')"><b>'+GAME.lib+'</b><br>잠들기 전 듣는 야담, 등불 도서관에서 들어 보세요 ›</a>'
- +(TEST?'<a class="tbtn" href="?test=1&day='+(DAY+1)+'">시험용: 다음 판 ›</a><a class="tbtn" href="#" onclick="localStorage.removeItem(KEY);location.reload();return false">시험용: 기록 지우기</a>':'');
- drawProg();tick()};
+ +(TEST?'<a class="tbtn" href="?test=1&day='+(DAY+1)+'">시험용: 내일 문제 ›</a><a class="tbtn" href="#" onclick="localStorage.removeItem(KEY);location.reload();return false">시험용: 기록 지우기</a>':'');
+ drawProg();tick();try{markWin()}catch(e){}};
 function pickMe(b,w){document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));const i=$('me');if(w){i.value=w;i.classList.remove('show');st.me=w;save()}else{i.value='';i.classList.add('show');i.focus()}}
 (function(){const tb=toggleBig;toggleBig=function(){tb();const b=$('bigBtn2');if(b)b.textContent=document.body.classList.contains('big')?'글자 작게':'글자 크게'};const b=$('bigBtn2');if(b)b.textContent=document.body.classList.contains('big')?'글자 작게':'글자 크게'})();
 document.querySelector('#tt').firstChild.nodeValue=GAME.title;if(cur.end&&!RM)renderDone();else render();drawProg();

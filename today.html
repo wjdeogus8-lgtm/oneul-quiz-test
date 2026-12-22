@@ -269,7 +269,7 @@ body.th-y .opts{gap:8px;margin-top:10px}body.th-y .opts button{min-height:58px;p
 .ytb{display:block;margin-top:10px;background:#ff0033;color:#fff!important;text-decoration:none;font-weight:900;font-size:19px;text-align:center;padding:12px;border-radius:12px}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="ui.css?v=12">
+<link rel="stylesheet" href="ui.css?v=13">
 </head>
 <body class="th-y v3">
 <div class="wrap">
@@ -978,20 +978,21 @@ function addDex(q){st.got=st.got||[];const k=keyOf(q);if(!st.got.includes(k)){st
 function startRetry(){const w=QS.map((q,i)=>i).filter(i=>cur.a[i]!==QS[i].ans);if(!w.length)return;RM={list:w,pos:0,a:[]};$('done').classList.add('hide');$('play').classList.remove('hide');rrender();window.scrollTo({top:0})}
 function rrender(){const i=RM.list[RM.pos],q=QS[i],ans=RM.a.length>RM.pos;
  $('steps').innerHTML='<div class="on" style="background:var(--acc);border-color:var(--acc)">🔁 틀린 문제 다시 도전 '+(RM.pos+1)+' / '+RM.list.length+'</div>';
- $('qno').textContent='점수는 그대로예요. 맞히면 사전에 들어가요';
+ $('qno').textContent='점수는 그대로예요. 맞히면 📖 모은 것에 들어가요';
  $('qc').innerHTML=q.head;
  const order=RM.order||(RM.order={});const ord=order[i]||(order[i]=shuf([0,1,2,3],Math.random));
  $('opts').innerHTML=ord.map(j=>{let c='';if(ans){if(j===q.ans)c='right';else if(j===RM.a[RM.pos])c='wrong'}return '<button '+(ans?'disabled':'')+' class="'+c+'" onclick="pick('+j+')"><i>'+(ord.indexOf(j)+1)+'</i><span>'+q.opts[j]+'</span></button>'}).join('');
  $('after').innerHTML=ans?'<div class="note"><b>'+(RM.a[RM.pos]===q.ans?'⭕ 만회했어요!':'❌ 한 번 더 기억해 두세요')+'</b>정답: '+q.aw+'<br>'+q.note+'</div><button class="nextq" onclick="rnext()">'+(RM.pos<RM.list.length-1?'다음 ›':'결과로 돌아가기 ›')+'</button>':'';}
-function rpick(j){if(RM.a.length>RM.pos)return;RM.a.push(j);const q=QS[RM.list[RM.pos]],ok=j===q.ans;if(ok){addDex(q);save();stampFx('만회! 💪','사전에 들어갔어요');confetti();chime()}else{stampFx('땡! 😢','정답을 기억해 두세요',true);buzz()}rrender();setTimeout(()=>$('after').scrollIntoView({behavior:'smooth',block:'nearest'}),600)}
+function rpick(j){if(RM.a.length>RM.pos)return;RM.a.push(j);const q=QS[RM.list[RM.pos]],ok=j===q.ans;if(ok){addDex(q);save();stampFx('만회! 💪','모은 것에 들어갔어요');confetti();chime()}else{stampFx('땡! 😢','정답을 기억해 두세요',true);buzz()}rrender();setTimeout(()=>$('after').scrollIntoView({behavior:'smooth',block:'nearest'}),600)}
 function rnext(){if(RM.pos<RM.list.length-1){RM.pos++;rrender();window.scrollTo({top:0,behavior:'smooth'})}else{RM.done=true;const keep=RM;RM=null;$('play').classList.add('hide');renderDone();RM=null;window.scrollTo({top:0})}}
 // 4) 모으기 화면: 못 받은 것이 보이게 (잠긴 칸 + 진행도)
 function dexHTML(){const got=st.got||[],n=got.length,T=ALL.length;
- return '<div class="dex"><h3>📖 내 옛날 말 사전 '+n+' / '+T+'</h3><div class="bar"><i style="width:'+Math.round(n/T*100)+'%"></i></div><div class="dexg">'+ALL.map(k=>got.includes(k)?'<div class="on'+(NEWDEX.includes(k)?' new':'')+'" onclick="toast(\''+k+'\')">'+k+'</div>':'<div class="off">🔒</div>').join('')+'</div><div class="nextb">맞힌 말과 물건이 여기에 모여요. 틀린 건 다시 도전해서 채워요</div></div>'}
-const ACH=[['🏮','첫 판',s=>[Math.min(s.plays||0,1),1]],['💌','도전장 보내기',s=>[Math.min(s.sent||0,1),1]],['🌱','3일 연속',s=>[Math.min(s.best||0,3),3]],['📖','사전 10개',s=>[Math.min((s.got||[]).length,10),10]],['🔥','3단계 다 정답',s=>[Math.min(s.hard||0,1),1]],['💯','만점',s=>[Math.min(s.perfect||0,1),1]],['🥉','7일 연속',s=>[Math.min(s.best||0,7),7]],['👑','가족 대결 승리',s=>[Math.min(s.wins||0,1),1]],['📚','사전 절반',s=>[Math.min((s.got||[]).length,30),30]]];
+ const CAT=[['🏮 옛날 말',[...WM,...WH].map(x=>x[0])],['🪣 옛 물건',[...TE,...TM].map(x=>x[0])],['📜 속담',[...SE,...SM,...SH].map(i=>full(P[i]))],['🎵 트로트',TP.map(x=>x[0])]];
+ return '<div class="dex"><h3>📖 내가 모은 것 '+n+' / '+T+'</h3><div class="bar"><i style="width:'+Math.max(1,Math.round(n/T*100))+'%"></i></div>'+CAT.map(c=>{const g=c[1].filter(k=>got.includes(k));return '<div style="margin-top:12px;font-size:18px;font-weight:900">'+c[0]+' <span style="color:var(--sub);font-weight:700">'+g.length+' / '+c[1].length+'</span></div>'+(g.length?'<div class="dexg">'+g.map(k=>'<div class="on'+(NEWDEX.includes(k)?' new':'')+'">'+esc(k)+'</div>').join('')+'</div>':'')}).join('')+'<div class="nextb">맞힌 옛말·물건·속담·노래가 여기에 모여요. 틀린 건 다시 풀어서 채워요</div></div>'}
+const ACH=[['🌟','첫 도전',s=>[Math.min(s.plays||0,1),1]],['💬','가족방에 보내기',s=>[Math.min(s.sent||0,1),1]],['🌱','3일 연속',s=>[Math.min(s.best||0,3),3]],['📖','모은 것 10개',s=>[Math.min((s.got||[]).length,10),10]],['🔥','3단계 다 정답',s=>[Math.min(s.hard||0,1),1]],['💯','만점',s=>[Math.min(s.perfect||0,1),1]],['🥉','7일 연속',s=>[Math.min(s.best||0,7),7]],['👑','가족 순위 1등',s=>[Math.min(s.wins||0,1),1]],['📚','모은 것 50개',s=>[Math.min((s.got||[]).length,50),50]]];
 function achHTML(){return '<div class="ach"><h3>🎖 모은 배지 '+ACH.filter(a=>{const[p,t]=a[2](st);return p>=t}).length+' / '+ACH.length+'</h3><div class="achg">'+ACH.map(a=>{const[p,t]=a[2](st),ok=p>=t;return '<div class="'+(ok?'on':'off')+'"><span>'+a[0]+'</span>'+a[1]+(ok?'':'<small>'+p+' / '+t+'</small>')+'</div>'}).join('')+'</div></div>'}
 // 5) 내일 맛보기 + 아침 알림
-function peekHTML(){const nq=build(TODAY+1).filter(q=>q.s===2)[0];return '<div class="peek"><small>👀 내일 3단계 문제 미리 보기</small><b>'+nq.tease+'</b><small>내일 0시에 확인!</small><a class="alarm" target="_blank" rel="noopener" onclick="ev(\'alarm\')" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('🏮 오늘의 옛날 말 풀기')+'&details='+encodeURIComponent(url())+'&recur=RRULE:FREQ%3DDAILY&dates=20261223T080000/20261223T080500&ctz=Asia/Seoul">⏰ 매일 아침 8시 알림 받기</a></div>'}
+function peekHTML(){const nq=build(TODAY+1).filter(q=>q.s===2)[0];return '<div class="peek"><small>👀 내일 3단계 문제 미리 보기</small><b>'+nq.tease+'</b><small>내일 0시에 확인!</small><a class="alarm" target="_blank" rel="noopener" onclick="ev(\'alarm\')" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('🌟 오늘의 문제 풀기')+'&details='+encodeURIComponent(url())+'&recur=RRULE:FREQ%3DDAILY&dates=20261223T080000/20261223T080500&ctz=Asia/Seoul">⏰ 매일 아침 8시 알림 받기</a></div>'}
 let NEWB=null;
 function finish(){cur.end=true;st.days[SK]=cur;
  if(SK===String(TODAY)){if(st.last!==TODAY){const gap=st.last?TODAY-st.last-1:0;if(st.freeze==null)st.freeze=2;if(!st.last||gap===0)st.streak=(st.streak||0)+1;else if(gap<=st.freeze){st.freeze-=gap;st.streak++;FROZE=gap}else st.streak=1;st.last=TODAY;st.best=Math.max(st.best||0,st.streak);if(st.streak%7===0&&st.freeze<2)st.freeze++}checkBadge()}st.plays=(st.plays||0)+1;if(sc()===N)st.perfect=(st.perfect||0)+1;if(QS.every((q,i)=>q.s!==2||cur.a[i]===q.ans))st.hard=(st.hard||0)+1;if(DARE&&sc()>DARE.s)st.wins=(st.wins||0)+1;
@@ -1030,7 +1031,7 @@ function speak(){try{const ss=window.speechSynthesis;if(!ss){toast('이 휴대�
  if(cur.end)t=`${N}문제 중 ${sc()}개 맞혔어요.`;else{const q=QS[qi];t=q.say+' '+q.opts.map((o,j)=>['일 번','이 번','삼 번','사 번'][j]+', '+o).join('. ')}
  const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.85;const v=ss.getVoices().find(x=>/ko/i.test(x.lang));if(v)u.voice=v;ss.speak(u)}catch(e){}}
 function keepTest(a){if(TEST){location.href=a.getAttribute('href')+'?test=1';return false}return true}
-const BADGES=[[3,'🌱','새싹','사흘 연속! 좋은 습관이 싹텄어요.'],[7,'🥉','동메달','일주일 내내 오셨어요!'],[14,'🥈','은메달','2주 연속! 정말 꾸준하세요.'],[30,'🥇','금메달','한 달 개근! 대단하세요.'],[100,'👑','왕관','100일 개근! 옛날 말 박사님이에요.']];
+const BADGES=[[3,'🌱','새싹','사흘 연속! 좋은 습관이 싹텄어요.'],[7,'🥉','동메달','일주일 내내 오셨어요!'],[14,'🥈','은메달','2주 연속! 정말 꾸준하세요.'],[30,'🥇','금메달','한 달 개근! 대단하세요.'],[100,'👑','왕관','100일 개근! 오늘의 문제 박사님이에요.']];
 function attHTML(){const s=st.streak,k=((s-1)%7)+1,got=st.badges||[];const nb=BADGES.find(b=>b[0]>s);
  return `<div class="att"><h3>📅 연속 ${s}일째 출석${(st.best||0)>s?` <small style="font-size:15px;color:var(--mut)">(최고 ${st.best}일)</small>`:''}</h3><div class="board">${[1,2,3,4,5,6,7].map(i=>`<div class="${i<=k?'on':''}${i===k?' new':''}">${i<=k?'참':i}</div>`).join('')}</div>${nb?`<div class="nextb">${nb[0]-s}일 더 오시면 <b>${nb[1]} ${nb[2]}</b></div>`:''}<div class="badges">${BADGES.slice(0,4).map(b=>`<div class="${got.includes(b[0])?'got':''}"><span>${b[1]}</span>${b[0]}일</div>`).join('')}</div></div>`}
 function checkBadge(){st.badges=st.badges||[];const b=BADGES.find(x=>x[0]===st.streak&&!st.badges.includes(x[0]));if(b){st.badges.push(b[0]);NEWB=b}}
@@ -1039,10 +1040,10 @@ function ev(n,p){try{if(!TEST&&window.gtag)gtag('event',n,Object.assign({quiz:'�
 applyBig();render();
 </script>
 <script>const GAME={"id":"td","title":"오늘의 문제","lib":"🏮 옛말·옛 노래가 가득한 조선 이야기","dex":"📖 모은 것"};const IMGS=['맷돌','다듬잇돌','물레','요강','똬리','베틀','지게','가마솥','절구','장독','호롱','화로'];QS.forEach(q=>{if(q.k==='t'&&IMGS.includes(q.key))q.head='<img class="obj" src="img/'+q.key+'.jpg" alt="">'+'<div class="p" style="color:var(--ink);font-size:24px;font-weight:800">이 물건 이름은?</div><div class="d" style="font-size:18px;color:var(--sub);margin-top:4px">'+q.desc+'</div>'});</script>
-<script src="flow10.js?v=12"></script>
+<script src="flow10.js?v=13"></script>
 <script>(function(){try{if(cur.end||!QRANK.rows().length)return;const p=$("play");const d=document.createElement("div");d.id="hrk";d.className="hrk";d.innerHTML=QRANK.tableHTML()+'<div class="rk-wait">다 풀면 나도 순위에 들어가요 👇</div>';p.parentNode.insertBefore(d,p)}catch(e){}})();</script>
-<script src="game10.js?v=12"></script>
-<style>#home10{position:fixed;inset:0;z-index:40;background:var(--bg,#F6F1EA);overflow:auto;-webkit-overflow-scrolling:touch}#hrk,.intro{display:none!important}
+<script src="game10.js?v=13"></script>
+<style>#home10{position:fixed;inset:0;z-index:40;background:var(--bg,#F6F1EA);overflow:auto;-webkit-overflow-scrolling:touch}#hrk,.intro{display:none!important}.achg div{font-size:16px!important}.achg small{font-size:16px!important}.achg .off{opacity:1!important;color:#5F574E!important;filter:grayscale(1)}
 .todayk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.todayk div{background:#fff;border-radius:16px;padding:12px 6px;text-align:center;font-size:17px;font-weight:800;line-height:1.35}.todayk i{display:block;font-style:normal;font-size:30px;margin-bottom:4px}.todayk small{display:block;font-size:16px;color:#5F574E;font-weight:700}</style>
 <div id="home10" class="v3"><div class="home-wrap"><div class="appbar"><div class="tt" style="padding-left:6px">오늘의 문제<small>하루 10문제 · 누르거나 말로 대답해요</small></div></div><div id="home10b"></div></div></div>
 <script>(function(){const d=new Date(Date.now()+9*3600e3);const ds=(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 '+'일월화수목금토'[d.getUTCDay()]+'요일';
@@ -1053,14 +1054,17 @@ document.getElementById('home10b').innerHTML='<div class="hero"><small>'+ds+'</s
 +'<div class="todayk"><div><i>🏮</i>옛 물건·<br>옛날 말<small>4문제</small></div><div><i>📜</i>속담<small>3문제</small></div><div><i>🎵</i>트로트<small>3문제</small></div></div>'
 +'<div class="tip">쉬운 문제부터 어려운 문제까지, 3분이면 끝나요</div><div class="tip">🎤 보기를 누르기 어려우면 <b>말로 대답</b> 버튼을 눌러 보기 이름이나 번호를 말씀하세요</div><div class="tip">매일 0시에 새 문제가 열려요. 하루 빠져도 🧊 지킴이가 연속 기록을 지켜 줘요</div>';
 document.body.style.overflow='hidden';})();
-function inviteFam(){const base=location.origin+location.pathname.replace(/[^/]*$/,'');const rows=(window.QRANK&&QRANK.rows())||[];
+function inviteFam(){st.sent=(st.sent||0)+1;save();const base=location.origin+location.pathname.replace(/[^/]*$/,'');const rows=(window.QRANK&&QRANK.rows())||[];
  const t='🌟 오늘의 문제 10문제\n옛 물건·옛날 말·속담·트로트, 3분이면 끝나요\n누가 제일 많이 맞히나 겨뤄 봐요! 🥇🥈🥉\n👇 눌러서 바로 풀기\n'+base+(TEST?'?test=1':'');
  try{ev('share',{to:'invite'})}catch(e){}
  try{if(navigator.share){navigator.share({text:t}).catch(()=>{});return}}catch(e){}
  try{navigator.clipboard.writeText(t).then(()=>toast('복사했어요. 가족방에 붙여 넣으세요'),()=>toast('길게 눌러 복사해 주세요'))}catch(e){toast('길게 눌러 복사해 주세요')}}
+(function(){try{const s0=QRANK.send;QRANK.send=function(){st.sent=(st.sent||0)+1;save();return s0.apply(this,arguments)}}catch(e){}})();
+function markWin(){try{if(!cur.end)return;const R=QRANK.rows();const me=R.find(x=>x.me);if(me&&me.rank===1&&R.length>=2&&!(st.winDays||[]).includes(DAY)){st.wins=(st.wins||0)+1;st.winDays=(st.winDays||[]).concat(DAY).slice(-30);save()}}catch(e){}}
+markWin();
 function startToday(){const h=document.getElementById('home10');if(h)h.remove();document.body.style.overflow='';window.scrollTo({top:0});try{ev('start')}catch(e){}}</script>
 <script>const _rdx=renderDone;renderDone=function(){const h=$("hrk");if(h)h.remove();_rdx()};</script>
-<script src="voice.js?v=12"></script>
+<script src="voice.js?v=13"></script>
 <style>#bk,.home-link{display:none!important}.intro{background:#FFF8E6;border:1.5px solid #E8C45A;border-radius:12px;padding:6px 10px;margin:0 0 8px;font-size:17px;white-space:nowrap;font-weight:800;text-align:center;color:#4A3B12}.fixok{color:#1d6b3a!important}#prog .seg{display:flex!important;gap:4px}#prog .seg i{flex:1;min-width:0}</style>
 <script>(function(){const dp=drawProg;drawProg=function(){dp();if(!cur.end&&!RM&&qi===0&&cur.a.length===0){const p=$('prog');if(p&&!p.querySelector('.intro'))p.insertAdjacentHTML('afterbegin','<div class="intro">오늘 '+N+'문제 · 3분 · 🎤 말로도 대답</div>')}};drawProg()})();</script>
 </body>
