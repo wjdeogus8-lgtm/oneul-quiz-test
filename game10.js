@@ -2,7 +2,7 @@
 QS.forEach(q=>{q.head='<span class="tag">'+STAGE[q.s]+'</span>'+q.head});
 function goHome(){location.href='home.html'+(TEST?'?test=1':'')}
 function kstD(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,10)}
-function drawProg(){$('fire').textContent='🔥 '+(st.streak||0);$('ts').textContent=(function(){const d=new Date(Date.now()+9*3600e3);return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 '+'일월화수목금토'[d.getUTCDay()]+'요일'})();
+function drawProg(){$('fire').textContent='🔥 '+(st.streak||0);$('ts').textContent=(function(){const d=new Date(Date.now()+9*3600e3);return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일'})();
  if(cur.end&&!RM){$('prog').innerHTML='';return}
  if(RM){$('prog').innerHTML='<div class="lb"><span>🔁 틀린 문제 다시 풀기</span><b>'+(RM.pos+1)+' / '+RM.list.length+'</b></div><div class="rnote">점수는 그대로예요. 복습해 봐요 💪</div>';return}
  const q=QS[qi];$('prog').innerHTML='<div class="lb"><span>'+(qi+1)+' / '+N+' 문제</span><b>'+STAGE[q.s]+'</b></div><div class="seg">'+QS.map((x,i)=>'<i class="'+(i<cur.a.length?(cur.a[i]===x.ans?'ok':'bad'):(i===qi?'now':''))+'"></i>').join('')+'</div>'}
