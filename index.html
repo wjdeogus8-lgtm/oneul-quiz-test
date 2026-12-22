@@ -8,7 +8,7 @@
 <title>옳거니 | 무릎을 탁! 치는 하루 10문제</title>
 <meta property="og:title" content="옳거니 · 오늘의 문제 10개">
 <meta property="og:description" content="무릎을 탁! 치는 하루 10문제. 옛 물건·옛날 말·속담·트로트, 3분이면 끝나요.">
-<meta property="og:image" content="https://wjdeogus8-lgtm.github.io/oneul-quiz-test/img/og.jpg?v=31">
+<meta property="og:image" content="https://wjdeogus8-lgtm.github.io/oneul-quiz-test/img/og.jpg?v=32">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="description" content="어르신이 더 잘 아는 하루 10문제. 단체방에서 같이 풀고 순위를 겨뤄요.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23B4461A%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2226%22%20fill%3D%22none%22%20stroke%3D%22%23FFF6E6%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFF6E6%22%20font-family%3D%22serif%22%3E%EC%98%B3%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -272,7 +272,7 @@ body.th-y .opts{gap:8px;margin-top:10px}body.th-y .opts button{min-height:58px;p
 .ytb{display:block;margin-top:10px;background:#ff0033;color:#fff!important;text-decoration:none;font-weight:900;font-size:19px;text-align:center;padding:12px;border-radius:12px}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="ui.css?v=31">
+<link rel="stylesheet" href="ui.css?v=32">
 </head>
 <body class="th-y v3">
 <div class="wrap">
@@ -963,7 +963,7 @@ function stampFx(txt,sub,bad){const s=document.createElement('div');s.className=
 function buzz(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A();[[196,0],[147,.16]].forEach(([f,d])=>{const o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=f;const t0=a.currentTime+d;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.08,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+.28);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+.3)})}catch(e){}}
 function pick(j){if(RM)return rpick(j);if(cur.a.length>qi)return;cur.a.push(j);st.days[SK]=cur;const ok=j===QS[qi].ans;if(ok)addDex(QS[qi]);save();
  render();
- if(ok){COMBO++;const w=['옳거니!','딩동댕!','잘하셨어요!','척척박사!','대단해요!','완벽해요!'];stampFx('정답! '+(COMBO>=3?'🔥':'👏'),w[Math.min(COMBO-1,5)]);confetti();chime();try{navigator.vibrate&&navigator.vibrate([60,40,120])}catch(e){}
+ if(ok){COMBO++;const w=['옳거니!','딩동댕!','잘하셨어요!','척척박사!','대단해요!','완벽해요!'];stampFx('정답! '+(COMBO>=3?'🔥':'👏'),w[Math.min(COMBO-1,5)]);confetti();try{juiceOk(j,COMBO)}catch(e){chime()}try{navigator.vibrate&&navigator.vibrate([60,40,120])}catch(e){}
   if(COMBO>=2){const c=document.createElement('div');c.className='combo';c.textContent=COMBO+'연속 정답! '+'🔥'.repeat(Math.min(COMBO-1,3));document.body.appendChild(c);setTimeout(()=>c.remove(),2000)}}
  else{COMBO=0;stampFx('땡! 😢','정답을 확인해 보세요',true);buzz();try{navigator.vibrate&&navigator.vibrate([80,50,80])}catch(e){}
   [$('qc'),document.querySelectorAll('#opts button')[j]].forEach(e=>{if(!e)return;e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')})}
@@ -1043,7 +1043,7 @@ function ev(n,p){try{if(!TEST&&window.gtag)gtag('event',n,Object.assign({quiz:'�
 applyBig();render();
 </script>
 <script>const GAME={"id":"td","title":"오늘의 문제","lib":"🏮 옛말·옛 노래가 가득한 조선 이야기","dex":"📖 모은 것"};const IMGS=['맷돌','다듬잇돌','물레','요강','똬리','베틀','지게','가마솥','절구','장독','호롱','화로','키','인두','소쿠리','체','조리','등잔','함지박','멍석','두레박','양동이','물지게','대야','소반','빨래판','책보','다리미','삿갓','숯','바가지','풍로','물동이','나막신'];QS.forEach(q=>{if(q.k==='t'&&IMGS.includes(q.key))q.head='<img class="obj" src="img/'+q.key+'.jpg" alt="">'+'<div class="p" style="color:var(--ink);font-size:24px;font-weight:800">이 물건 이름은?</div><div class="d" style="font-size:18px;color:var(--sub);margin-top:4px">'+q.desc+'</div>'});</script>
-<script src="flow10.js?v=31"></script>
+<script src="flow10.js?v=32"></script>
 <script>/* 공용 순위 (서버 v2): 여러 단체방 + 전체 */
 (function(){const API='https://script.google.com/macros/s/AKfycbzuHOPq4zLd3qETX0WUNn7R7aWxPiN5VNjt3JUSzKFD-LT0AnQa4WoqBzfG3JqSgPwvaA/exec';const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const rid=n=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<n;i++)s+=c[Math.floor(Math.random()*c.length)];return s};
@@ -1113,7 +1113,7 @@ QRANK.send=function(){open('rank')};
 setTimeout(()=>{if(cur.end&&SK===String(TODAY)&&NEWJOIN){const r=ROOMS.find(x=>x.id===NEWJOIN);PICK=r;subAll()}else subAll()},0);
 })();</script>
 <script>(function(){try{if(cur.end||!QRANK.rows().length)return;const p=$("play");const d=document.createElement("div");d.id="hrk";d.className="hrk";d.innerHTML=QRANK.tableHTML()+'<div class="rk-wait">다 풀면 나도 순위에 들어가요 👇</div>';p.parentNode.insertBefore(d,p)}catch(e){}})();</script>
-<script src="game10.js?v=31"></script>
+<script src="game10.js?v=32"></script>
 <style>#home10{position:fixed;inset:0;z-index:40;background:var(--bg,#F6F1EA);overflow:auto;-webkit-overflow-scrolling:touch}#hrk,.intro{display:none!important}.rk-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.rk-tabs button{flex:1 1 30%}.big-send{width:100%;font-size:22px!important;min-height:64px;margin:14px 0 4px}.rk-sub{text-align:center;font-size:16px;color:#5F574E;margin-bottom:10px}#rkm{position:fixed;inset:0;z-index:60}.rkm-bg{position:absolute;inset:0;background:rgba(0,0,0,.45)}.rkm-box{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#FBF8F2;border-radius:22px 22px 0 0;padding:20px 16px 24px}.rkm-box h3{font-size:23px;margin:0 0 12px;text-align:center}.rkm-l{font-size:17px;font-weight:800;color:#5F574E;margin:12px 0 6px}.rkm-room{display:flex;justify-content:space-between;align-items:center;width:100%;font:inherit;background:#FFF8E6;border:2px solid #E8C45A;border-radius:14px;padding:14px;margin:6px 0;font-size:20px;color:#1F1D1A}.rkm-room small{font-size:16px;color:#A8461A;font-weight:800}.rkm-types{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rkm-types button{font:inherit;font-size:19px;font-weight:800;background:#fff;border:2px solid #E4DDD2;border-radius:14px;padding:14px 6px;color:#1F1D1A}.rkm-types i{font-style:normal;margin-right:6px}.rkm-x{display:block;width:100%;margin-top:14px;font:inherit;font-size:18px;font-weight:800;background:#EEE8DE;border:0;border-radius:14px;padding:14px;color:#1F1D1A}#rkm .me-in{margin-top:10px;width:100%}#rkm-new{display:none!important}#rkm-new.show{display:block!important}.rk-tabs button{font:inherit;font-size:18px;font-weight:900;padding:12px 4px;border-radius:12px;border:2px solid #E8C45A;background:#fff;color:#5C4A1E}.rk-tabs button.on{background:#A8461A;border-color:#A8461A;color:#fff}.rk-me{background:#fff;border-radius:12px;padding:12px;text-align:center;font-size:19px;margin-bottom:6px}.rk-me b{color:#A8461A}.rk-gap{text-align:center;font-size:22px;color:#5F574E;line-height:1}.achg div{font-size:16px!important}.achg small{font-size:16px!important}.achg .off{opacity:1!important;color:#5F574E!important;filter:grayscale(1)}
 .todayk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.todayk div{background:#fff;border-radius:16px;padding:12px 6px;text-align:center;font-size:17px;font-weight:800;line-height:1.35}.todayk i{display:block;font-style:normal;font-size:30px;margin-bottom:4px}.todayk small{display:block;font-size:16px;color:#5F574E;font-weight:700}</style>
 <script>
@@ -1157,7 +1157,7 @@ function extras(){const d=document.getElementById('done');if(!d||d.querySelector
  const hl=d.querySelector('.home-link'),rec=d.querySelector('details.rec');if(hl)hl.before(box);else if(rec)rec.before(box);else d.appendChild(box);
  if(rec&&!rec.querySelector('.rec-tip')){const t=document.createElement('div');t.className='rec-tip';t.textContent='📱 기록은 이 휴대폰에만 남아요. 다른 휴대폰이나 다른 앱에서 열면 이어지지 않아요.';const sm=rec.querySelector('summary');sm?sm.after(t):rec.prepend(t)}}
 function maybeAsk(){try{const k='qwho'+(TEST?'t':'')+TODAY;if(RK2.hasName()||localStorage.getItem(k))return;localStorage.setItem(k,'1');setTimeout(()=>{if(!RK2.hasName()&&!document.getElementById('rkm'))RK2.askWho()},2600)}catch(e){}}
-const _rd=renderDone;renderDone=function(){_rd.apply(this,arguments);extras();maybeAsk()};if(cur.end&&!RM){extras()}
+const _rd=renderDone;renderDone=function(){_rd.apply(this,arguments);extras();maybeAsk();try{juiceDone()}catch(e){}};if(cur.end&&!RM){extras()}
 const _bh=buildHome;buildHome=function(){_bh.apply(this,arguments);try{if(cur.end){const h=document.querySelector('#home10 #homerk');if(h&&!document.querySelector('#home10 .tmr')){const w=document.createElement('div');w.innerHTML=tmrHTML();h.before(w.firstChild)}}}catch(e){}};
 if(document.getElementById('home10')&&cur.end)buildHome();
 })();
@@ -1212,7 +1212,36 @@ function next(){if(showing||!Q.length)return;showing=true;const e=Q.shift();cons
 @keyframes rkbob{from{transform:translateY(0) scale(1)}to{transform:translateY(-10px) scale(1.08)}}
 @keyframes rkrow{0%,100%{transform:scale(1);box-shadow:none}40%{transform:scale(1.05);box-shadow:0 0 0 4px #F59E0B,0 8px 24px rgba(245,158,11,.5)}}
 @media (prefers-reduced-motion:reduce){.rkup-c,.rkup-m,.rk-r.me.up{animation:none}}</style>
-<script src="voice.js?v=31"></script>
+<script>/* 애니팡식 손맛 효과 */
+(function(){
+const RMO=matchMedia('(prefers-reduced-motion: reduce)').matches;let AC=null;
+function ac(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function tone(f,t0,d,type,v){const a=ac();if(!a)return;const n=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type||'triangle';o.frequency.setValueAtTime(f,n);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v||.13,n+.01);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(a.destination);o.start(n);o.stop(n+d+.05)}
+function popSnd(c){const b=523.25*Math.pow(2,Math.min(c-1,12)/12);[0,4,7,12].forEach((s,i)=>tone(b*Math.pow(2,s/12),i*.06,.28,'triangle',.12));if(c>=3)tone(b*4,.26,.35,'sine',.06)}
+const COL=['#FFD23F','#FF8A00','#FF4D6D','#3DDC97','#4CC9F0','#B388FF','#FFFFFF'],CH=['★','✦','●','♥','✿','◆'];
+function el(t,css,txt){const e=document.createElement(t);e.style.cssText='position:fixed;pointer-events:none;z-index:60;'+css;if(txt!=null)e.textContent=txt;document.body.appendChild(e);setTimeout(()=>e.remove(),2600);return e}
+function burst(x,y,n,far){if(RMO)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,d=(far||150)*(.45+Math.random()*.75),s=14+Math.random()*20;
+ const e=el('span','left:'+x+'px;top:'+y+'px;font-size:'+s+'px;color:'+COL[i%COL.length]+';text-shadow:0 0 6px rgba(255,255,255,.8);font-weight:900;transform:translate(-50%,-50%)',CH[i%CH.length]);
+ const k=e.animate([{transform:'translate(-50%,-50%) scale(.2) rotate(0deg)',opacity:1},{transform:'translate(calc(-50% + '+Math.cos(a)*d*.7+'px),calc(-50% + '+Math.sin(a)*d*.7+'px)) scale(1.4) rotate('+(Math.random()*360)+'deg)',opacity:1,offset:.55},{transform:'translate(calc(-50% + '+Math.cos(a)*d+'px),calc(-50% + '+(Math.sin(a)*d+40)+'px)) scale(0) rotate('+(Math.random()*720)+'deg)',opacity:0}],{duration:750+Math.random()*450,easing:'cubic-bezier(.1,.8,.3,1)'});k.onfinish=()=>e.remove()}}
+function ring(x,y,c){if(RMO)return;const e=el('div','left:'+x+'px;top:'+y+'px;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:6px solid '+(c||'#FFD23F')+';box-shadow:0 0 18px '+(c||'#FFD23F'));e.animate([{transform:'scale(.3)',opacity:1},{transform:'scale(3.2)',opacity:0}],{duration:600,easing:'ease-out'}).onfinish=()=>e.remove()}
+function ctr(b){const r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
+function flyPlus(b){const t=document.getElementById('prog');if(!t||RMO)return;const [x,y]=ctr(b),[tx,ty]=ctr(t);const e=el('div','left:'+x+'px;top:'+y+'px;font-size:34px;font-weight:900;color:#FF8A00;-webkit-text-stroke:2px #fff;text-shadow:0 3px 8px rgba(0,0,0,.3);transform:translate(-50%,-50%)','+1');
+ e.animate([{transform:'translate(-50%,-50%) scale(.5)'},{transform:'translate(calc(-50% + '+(tx-x)*.4+'px),calc(-50% + '+((ty-y)*.4-90)+'px)) scale(1.5)',offset:.45},{transform:'translate(calc(-50% + '+(tx-x)+'px),calc(-50% + '+(ty-y)+'px)) scale(.6)',opacity:.9}],{duration:850,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>{e.remove();t.animate([{transform:'scale(1)'},{transform:'scale(1.12,1.35)'},{transform:'scale(1)'}],{duration:350,easing:'ease-out'});burst(tx,ty,10,70);tone(1318.5,0,.18,'sine',.08)}}
+function bigWord(c){const w=c>=10?'퍼펙트!!!':c>=7?'끝내줘요!!':c>=5?'대단해요!!':c>=3?'훌륭해요!':null;if(!w)return;
+ const e=el('div','left:50%;top:50%;font-size:'+(44+Math.min(c,10)*2)+'px;font-weight:900;white-space:nowrap;background:linear-gradient(90deg,#FF4D6D,#FF8A00,#FFD23F,#3DDC97,#4CC9F0,#B388FF);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #fff;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));transform:translate(-50%,-50%)',w);
+ e.animate([{transform:'translate(-50%,-50%) scale(0) rotate(-14deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.35) rotate(4deg)',opacity:1,offset:.35},{transform:'translate(-50%,-50%) scale(1) rotate(0)',opacity:1,offset:.6},{transform:'translate(-50%,-90%) scale(1)',opacity:0}],{duration:1500,easing:'ease-out'}).onfinish=()=>e.remove();
+ const host=document.querySelector('.wrap')||document.body.firstElementChild;if(host&&!RMO)host.animate([{transform:'translate(0,0)'},{transform:'translate(-6px,3px)'},{transform:'translate(6px,-3px)'},{transform:'translate(-3px,2px)'},{transform:'translate(0,0)'}],{duration:320});
+ const f=el('div','inset:0;background:radial-gradient(circle at 50% 55%,rgba(255,210,63,.55),rgba(255,210,63,0) 65%)');f.animate([{opacity:0},{opacity:1},{opacity:0}],{duration:450}).onfinish=()=>f.remove();}
+window.juiceOk=function(j,c){const b=document.querySelectorAll('#opts button')[j];popSnd(c);if(!b)return;const [x,y]=ctr(b);
+ if(!RMO)b.animate([{transform:'scale(1)'},{transform:'scale(1.13)'},{transform:'scale(.96)'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});
+ ring(x,y);burst(x,y,c>=3?36:24,c>=3?210:150);setTimeout(()=>flyPlus(b),150);bigWord(c)};
+window.juiceDone=function(){const d=document.getElementById('done');if(!d)return;const ringE=d.querySelector('.sum .ring'),bE=ringE&&ringE.querySelector('b');if(!bE)return;const n=parseInt(bE.textContent)||0;
+ if(!RMO){let k=0;bE.textContent='0';const P=parseFloat(ringE.style.getPropertyValue('--p'))||0;ringE.style.setProperty('--p',0);const step=()=>{k++;bE.textContent=String(k);ringE.style.setProperty('--p',Math.round(P*k/n));tone(660+k*60,0,.08,'square',.04);if(k<n)setTimeout(step,110);else{ringE.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:450,easing:'cubic-bezier(.3,1.7,.5,1)'});const [x,y]=ctr(ringE);ring(x,y,'#FF8A00');burst(x,y,n>=8?44:24,230);if(n>=8){[0,350,700].forEach(t=>setTimeout(()=>{burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.15+Math.random()*.25),30,160);tone(880+Math.random()*400,0,.3,'triangle',.08)},t));try{confetti()}catch(e){}}}};if(n>0)setTimeout(step,350)}
+ const gr=d.querySelector('.sum .gr');if(gr&&!RMO)gr.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.2)',opacity:1,offset:.6},{transform:'scale(1)'}],{duration:700,easing:'ease-out'});
+ d.querySelectorAll('.sum .marks span').forEach((s,i)=>{if(s.textContent.indexOf('🟩')<0)return;const dl=(parseFloat(s.style.animationDelay)||0)*1000+250;setTimeout(()=>{const [x,y]=ctr(s);burst(x,y,6,50);tone(784*Math.pow(2,i/12),0,.12,'triangle',.06)},dl)})};
+})();
+</script>
+<script src="voice.js?v=32"></script>
 <style>#bk b{display:none}.home-link{display:block!important;width:100%;font-size:20px!important;min-height:58px;margin:14px 0 0}.rk-per{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 0 10px;background:#EEE8DE;border-radius:12px;padding:4px}.rk-per button{font:inherit;font-size:18px;font-weight:900;border:0;border-radius:10px;padding:10px 4px;background:transparent;color:#5F574E}.rk-per button.on{background:#fff;color:#1F1D1A;box-shadow:0 1px 3px rgba(0,0,0,.15)}.rk-r .s small{font-size:16px;color:#5F574E;font-weight:700}.rk-name{display:block;width:100%;margin-top:10px;font:inherit;font-size:18px;font-weight:800;background:#fff;border:2px dashed #C9A54A;border-radius:14px;padding:14px;color:#5C4A1E}.rkm-why{text-align:center;font-size:17px;color:#5F574E;margin:-4px 0 10px}details.rec{margin-top:16px;background:#fff;border-radius:18px;padding:4px 14px}details.rec>summary{font-size:19px;font-weight:900;padding:14px 0;cursor:pointer;list-style:none}details.rec>summary::after{content:" ▾";color:#A8461A}details.rec[open]>summary::after{content:" ▴"}.intro{background:#FFF8E6;border:1.5px solid #E8C45A;border-radius:12px;padding:6px 10px;margin:0 0 8px;font-size:17px;white-space:nowrap;font-weight:800;text-align:center;color:#4A3B12}.fixok{color:#1d6b3a!important}#prog .seg{display:flex!important;gap:4px}#prog .seg i{flex:1;min-width:0}</style>
 <script>(function(){const dp=drawProg;drawProg=function(){dp();if(!cur.end&&!RM&&qi===0&&cur.a.length===0){const p=$('prog');if(p&&!p.querySelector('.intro'))p.insertAdjacentHTML('afterbegin','<div class="intro">오늘 '+N+'문제 · 3분 · 🎤 말로도 대답</div>')}};drawProg()})();</script>
 <style>/* 옳거니 메인 */
