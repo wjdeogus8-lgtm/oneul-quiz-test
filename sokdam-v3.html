@@ -4,12 +4,13 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>오늘의 속담 한 문제</title>
-<meta property="og:title" content="오늘의 속담 한 문제">
-<meta property="og:description" content="하루 한 문제, 1분이면 끝. 몇 번 만에 맞히나요?">
+<title>오늘의 속담 | 엄마는 몇 개 맞힐까?</title>
+<meta property="og:title" content="오늘의 속담 6문제">
+<meta property="og:description" content="갈수록 어려워지는 속담 빈칸 퀴즈. 엄마는 몇 개 맞힐까?">
 
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}if(new URLSearchParams(location.search).get('test')!=='1'){gtag('js',new Date());gtag('config','G-F0JPFSFYWG')}</script>
 <style>
+
 :root{--bg:#fbf8f2;--ink:#1f1d1a;--mut:#77706a;--line:#e4ddd2;--ok:#3a9d5d;--near:#d9a521;--no:#b9b2a8;--acc:#c8442f}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
@@ -180,49 +181,115 @@ input{border-color:var(--th)}
 body.big .trotad b{font-size:23px!important}body.big .trotad small{font-size:18px!important;white-space:nowrap}.trotad small{white-space:nowrap}
 body.big .kind{padding-top:10px!important;padding-bottom:10px!important}
 .ret{display:grid;gap:8px;margin:0 0 12px}.ret a,.ret summary{display:block;background:#fff;border:2px solid var(--th,#3a9d5d);color:var(--ink,#222);border-radius:14px;padding:14px 10px;font-size:19px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;list-style:none}.ret summary::-webkit-details-marker{display:none}.ret details[open] summary{border-radius:14px 14px 0 0}.ret ol{margin:0;background:#fff;border:2px solid var(--th,#3a9d5d);border-top:0;border-radius:0 0 14px 14px;padding:12px 14px 12px 34px;font-size:18px;line-height:1.6;text-align:left;word-break:keep-all}.ret .g{font-size:16px;border-width:1px;padding:10px;font-weight:700}.tz{display:block;margin-top:10px;padding-top:10px;border-top:1px dashed #cfc6b0;font-size:18px;word-break:keep-all}.bnote{display:block;margin-top:6px;color:var(--th,#3a9d5d);font-weight:800}
-.opts4{display:grid;gap:11px;margin-top:14px}
-.opts4 button{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 14px;font-size:23px;font-weight:800;line-height:1.3;font-family:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:18px;box-shadow:0 4px 0 #E3D7C4;cursor:pointer;text-align:left;transition:transform .08s ease-out,box-shadow .08s ease-out}
-.opts4 button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #E3D7C4}
-.opts4 button i{font-style:normal;width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#EEF5EF;color:var(--ok);font-size:18px;flex:none}
-.opts4 button.wrong{background:#FDECEA;border-color:#E0483E;color:#9b2a22;text-decoration:line-through;box-shadow:none;opacity:.8}
-.opts4 button.right{background:#E8F6EE;border-color:#2E9E5B;box-shadow:0 4px 0 #9ED3B2}
-.opts4 button.right i{background:#2E9E5B;color:#fff}
-#rows{display:none}
-.trotad{display:none!important}
-body.big .opts{gap:8px;margin-top:10px}
-body.big .opts button{min-height:58px;padding:6px 14px;font-size:25px;line-height:1.2}
-body.big .kind small,body.big .kind p{display:none}
-body.big .kind{padding-top:10px;padding-bottom:10px}
-body.big #q{padding-top:14px;padding-bottom:14px}
+
+/* 오늘의 옛날 말 */
+body.th-y{--th:#8a4b14;--thl:#fbf1e4;--thm:#ecd2b0;background:var(--thl)}
+.sw a.y{border-color:#8a4b14;color:#8a4b14}.sw a.y.on{background:#8a4b14;color:#fff}
+.sw a{font-size:17px}
+.dare{background:#fff;border:3px dashed var(--acc);border-radius:16px;padding:14px;margin:0 0 14px;font-size:20px;font-weight:800;text-align:center;word-break:keep-all;line-height:1.5}
+.dare small{display:block;font-size:17px;color:var(--mut);font-weight:700}
+.steps{display:flex;gap:6px;margin:0 0 12px}
+.steps div{flex:1;text-align:center;border-radius:12px;padding:8px 2px;font-size:16px;font-weight:800;background:#fff;border:2px solid var(--line);color:var(--mut);white-space:nowrap}
+.steps div.on{background:var(--th);border-color:var(--th);color:#fff}
+.steps div.ok{border-color:var(--th);color:var(--th)}
+.qno{font-size:17px;color:var(--mut);font-weight:700;text-align:center;margin:0 0 6px}
+.qc{background:#fff;border:3px solid var(--thm);border-radius:18px;padding:20px 14px;text-align:center;word-break:keep-all}
+.qc .w{font-size:40px;font-weight:900;color:var(--th);letter-spacing:-.02em;line-height:1.25}
+.qc .p{font-size:24px;font-weight:800;line-height:1.5}
+.qc .d{font-size:23px;font-weight:700;line-height:1.55}
+.opts{display:grid;gap:10px;margin:14px 0 0}
+.opts button{font-family:inherit;text-align:left;font-size:21px;font-weight:700;line-height:1.4;padding:15px 14px;min-height:62px;border-radius:14px;border:3px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;word-break:keep-all;display:flex;gap:10px;align-items:center}
+.opts button i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;background:var(--thl);color:var(--th);display:flex;align-items:center;justify-content:center;font-weight:900}
+.opts button.right{border-color:var(--ok);background:#eaf7ef}.opts button.right i{background:var(--ok);color:#fff}
+.opts button.wrong{border-color:var(--acc);background:#fdecea}.opts button.wrong i{background:var(--acc);color:#fff}
+.opts button:disabled{cursor:default}
+.note{margin:12px 0 0;background:#fff8e6;border-left:6px solid var(--near);border-radius:10px;padding:12px 14px;font-size:19px;line-height:1.55;word-break:keep-all}
+.note b{display:block;font-size:21px}
+.nextq{display:block;width:100%;margin-top:12px;font-family:inherit;font-size:23px;font-weight:900;padding:17px;border:0;border-radius:14px;background:var(--th);color:#fff;cursor:pointer}
+.big1{font-size:56px;font-weight:900;color:var(--th);line-height:1.1;margin:4px 0}
+.grade{font-size:24px;font-weight:900;margin:0 0 4px}
+.marks{font-size:30px;letter-spacing:2px;margin:6px 0 10px}
+.vs{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--thl);border-radius:14px;padding:12px;margin:8px 0 12px;font-size:20px;font-weight:800}
+.vs b{display:block;font-size:40px;color:var(--th)}
+.vs .x{font-size:26px;color:var(--mut)}
+.duel{background:#fff;border:3px solid var(--th);border-radius:16px;padding:14px;margin:12px 0;text-align:center;word-break:keep-all}
+.duel h3{margin:0 0 6px;font-size:23px}
+.duel p{margin:0 0 10px;font-size:18px;color:var(--mut)}
+.duel input{width:100%;text-align:center;font-size:22px;padding:12px;border:3px solid var(--line);border-radius:12px;margin-bottom:8px}
+.rev{text-align:left;margin:8px 0 12px}
+.rev summary{font-size:20px;font-weight:800;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;list-style:none;text-align:center}
+.rev ol{margin:8px 0 0;padding-left:28px;font-size:18px;line-height:1.55}
+.rev li{margin-bottom:6px}.rev li b{color:var(--th)}
+/* 첫 화면에 보기 4개 */
+body.th-y .wrap{padding-top:10px}body.th-y .sw{margin-bottom:8px}body.th-y .sw a{padding:9px 4px}
+body.th-y .kind{padding:9px 14px;margin-bottom:8px}body.th-y .kind i{font-size:30px}body.th-y .kind b{font-size:24px}body.th-y .kind small{font-size:15px;word-break:keep-all}
+body.th-y header{border:0;margin:0 0 8px;padding:0;flex-wrap:nowrap}body.th-y header small{font-size:15px;white-space:nowrap}body.th-y .tools{width:auto;margin-left:auto}body.th-y .ib{min-height:42px;padding:6px 12px;font-size:17px;flex:none}
+body.th-y .steps{margin-bottom:8px}body.th-y .steps div{padding:6px 2px;font-size:15px}body.th-y .qno{margin-bottom:4px;font-size:16px}
+body.th-y .qc{padding:14px 12px}body.th-y .qc .p{font-size:22px}body.th-y .qc .w{font-size:38px}body.th-y .qc .d{font-size:22px}
+body.th-y.big .kind{display:none}body.th-y.big .sw a{padding:7px 2px}body.th-y.big .qc{padding:10px}body.th-y.big .qc .w{font-size:34px}body.th-y.big .steps div{font-size:14px}body.th-y.big .opts button{min-height:52px;padding:9px 10px}body.th-y.big .opts{gap:6px}
+body.th-y .opts{gap:8px;margin-top:10px}body.th-y .opts button{min-height:58px;padding:12px}
+
+/* 효과 다시 넣기 */
+.stamp.bad{background:var(--acc);font-size:38px}
+.combo{position:fixed;left:50%;top:24%;transform:translateX(-50%);z-index:21;background:#ff7a1a;color:#fff;font-size:24px;font-weight:900;padding:10px 20px;border-radius:30px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:popIn2 .5s cubic-bezier(.2,.9,.3,1.3) both,fadeOut2 .4s ease-in 1.5s forwards;pointer-events:none}
+@keyframes popIn2{from{transform:translateX(-50%) scale(.3);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+@keyframes fadeOut2{to{opacity:0;transform:translateX(-50%) translateY(-20px)}}
+.opts button.right{animation:pulse .6s ease-out}
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
+.note{animation:rise .45s ease-out both}
+.clear{position:fixed;inset:0;background:rgba(40,20,5,.65);display:flex;align-items:center;justify-content:center;z-index:30;padding:20px}
+.clear .box{background:#fff;border-radius:24px;padding:26px 20px;text-align:center;max-width:360px;width:100%;animation:popBox .55s cubic-bezier(.2,.9,.3,1.25) both}
+.clear .ic{font-size:84px;line-height:1.1;animation:spinIn 1s ease-out both}
+.clear h2{font-size:32px;margin:6px 0 2px;color:var(--th)}.clear p{font-size:21px;margin:0 0 16px;font-weight:700;word-break:keep-all}
+.clear .lv{display:inline-block;background:var(--th);color:#fff;border-radius:12px;padding:4px 12px;font-size:22px;font-weight:900;margin:2px 0 14px}
+.big1{animation:popBox .6s cubic-bezier(.2,.9,.3,1.3) both}
+.marks span{display:inline-block;animation:thump .5s cubic-bezier(.2,.9,.3,1.3) both}
+@media (prefers-reduced-motion:reduce){.combo,.opts button.right,.note,.clear .box,.clear .ic,.big1,.marks span{animation:none}}
+
+/* 다시 오게 만드는 장치 */
+.retry{background:#fff1ec;border:3px solid var(--acc);color:var(--acc)!important}
+.frz{display:inline-block;background:#e8f1fb;border:2px solid #7aa7d9;color:#2c5d93;border-radius:20px;padding:3px 10px;font-size:16px;font-weight:800;margin-top:6px}
+.dex{background:#fff;border:3px solid var(--thm);border-radius:16px;padding:14px 10px;margin:12px 0}
+.dex h3{margin:0 0 4px;font-size:22px}.dex .bar{height:14px;background:#f1e6d6;border-radius:7px;overflow:hidden;margin:6px 4px 10px}.dex .bar i{display:block;height:100%;background:var(--th);border-radius:7px}
+.dexg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.dexg div{border-radius:9px;padding:7px 2px;font-size:14px;font-weight:800;text-align:center;word-break:keep-all;line-height:1.25;min-height:40px;display:flex;align-items:center;justify-content:center}
+.dexg .on{background:var(--thl);color:var(--th);border:2px solid var(--thm);cursor:pointer}.dexg .off{background:#f3f0eb;color:#b8b0a5;border:2px dashed #d8d0c4}
+.dexg .new{animation:thump .6s cubic-bezier(.2,.9,.3,1.3) .4s both;background:#fff3c4;border-color:#e0b93a}
+.ach{background:#fff;border:3px solid var(--line);border-radius:16px;padding:14px 10px;margin:12px 0}
+.ach h3{margin:0 0 8px;font-size:22px}
+.achg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.achg div{border-radius:12px;padding:8px 4px;text-align:center;font-size:14px;font-weight:800;line-height:1.3;word-break:keep-all}
+.achg div span{display:block;font-size:30px}
+.achg .on{background:#fff8e6;border:2px solid #efd99a}.achg .off{background:#f6f3ee;border:2px dashed #d8d0c4;color:#9a9188}.achg .off span{filter:grayscale(1);opacity:.35}
+.achg small{display:block;font-size:13px;font-weight:700;color:var(--mut)}
+.peek{background:#2b2118;color:#fff;border-radius:16px;padding:16px;margin:12px 0;text-align:center;word-break:keep-all}
+.peek b{display:block;font-size:34px;color:#ffd27a;margin:4px 0}.peek small{font-size:17px;opacity:.85}
+.alarm{display:block;margin-top:10px;padding:13px;border-radius:12px;background:#fff;color:#2b2118;text-decoration:none;font-weight:800;font-size:18px}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="ui.css?v=4">
+<link rel="stylesheet" href="ui.css?v=5">
+<style>.peek .bl{color:#FFD27A;border-color:#FFD27A}.bl{display:inline-block;color:#8E3A0C;letter-spacing:2px;border-bottom:3px solid var(--acc);padding:0 4px;margin:0 2px}</style>
 </head>
-<body class="th-s v3 sd">
+<body class="th-y v3">
 <div class="wrap">
  <div class="appbar"><button class="bk" id="bk" onclick="goHome()" aria-label="처음 화면으로"><b>‹</b>처음</button><div class="tt" id="tt">오늘의 속담<small id="ts"></small></div><span class="pill fire" id="fire" aria-label="연속 출석">🔥 0</span><button class="pill" id="bigBtn2" onclick="toggleBig()" >글자 크게</button></div>
- <nav class="sw"><a href="./" class="s on" onclick="return keepTest(this)"><i>📜</i>속담 문제</a><a href="trot2.html" class="t " onclick="return keepTest(this)"><i>🎵</i>트로트 문제</a></nav>
- <div class="kind"><i>📜</i><div><b>오늘의 속담</b><small>빈칸에 들어갈 말 맞히기</small></div></div>
- <a class="trotad" href="trot2.html" onclick="return keepTest(this)"><b>🎵 트로트 문제도 있어요!</b><small>노래 제목 맞히기 · 풀러 가기 ›</small></a>
- <header><div><h1>오늘의 속담 한 문제</h1><small id="no"></small></div><div class="tools"><button class="ib" onclick="speak()">듣기</button><button class="ib" id="bigBtn" onclick="toggleBig()">글자 크게</button><button class="ib" onclick="showHow(true)">방법</button></div></header>
- <div class="q" id="q"></div>
- <div class="opts" id="f"></div>
- <div class="hints" id="hints"></div>
- <div class="rows" id="rows"></div><input id="inp" type="hidden">
- <div class="msg" id="msg"></div>
- <div class="left" id="left"></div>
+ <div class="prog" id="prog"></div>
+ <nav class="sw"><a href="./" class="s on" onclick="return keepTest(this)"><i>📜</i>속담</a><a href="trot2.html" class="t" onclick="return keepTest(this)"><i>🎵</i>트로트</a><a href="yetmal.html" class="y" onclick="return keepTest(this)"><i>🏮</i>옛날 말</a></nav>
+ <div class="kind"><i>📜</i><div><b>오늘의 속담</b><small>갈수록 어려워지는 빈칸 6문제 · 누르기만 하면 돼요</small></div></div>
+ <div id="dare"></div>
+ <header><div><h1>오늘의 속담</h1><small id="no"></small></div><div class="tools"><button class="ib" onclick="speak()">듣기</button><button class="ib" id="bigBtn" onclick="toggleBig()">글자 크게</button></div></header>
+ <div id="play">
+  <div class="steps" id="steps"></div>
+  <div class="qno" id="qno"></div>
+  <div class="qc" id="qc"></div>
+  <div class="opts" id="opts"></div>
+  <div id="after"></div>
+ </div>
  <div class="done hide" id="done"></div>
 </div>
-<div class="how hide" id="how"><div class="box">
- <h3>푸는 방법</h3>
- <div class="twokind">📜 <b>속담 문제</b>와 🎵 <b>트로트 문제</b>, 두 가지가 매일 새로 나와요. 위쪽 버튼으로 골라 풀 수 있어요.</div>
- 하루에 딱 <b>한 문제</b>예요. 빈칸에 들어갈 말을 <b>보기 4개 중에서 눌러서</b> 고르세요. 글자를 쓸 필요가 없어요.<br>기회는 <b>3번</b>이에요.<br>
- 틀리면 뜻 힌트, 한 번 더 틀리면 초성 힌트가 열려요. 시간 제한은 없어요. 못 맞혀도 하루 출석은 이어져요. 다 풀면 결과를 카톡으로 자랑해 보세요. 정답은 가려져서 보내져요.<br>
- <button class="share" style="background:var(--ink);color:#fff;margin-top:14px" onclick="showHow(false)">시작하기</button>
-</div></div>
 <div class="toast" id="toast"></div>
 <script>
-// 문제 목록 [앞, 정답, 뒤, 뜻]
+// 오늘의 속담 문제 은행 (2026-12-22) P = [앞, 정답, 뒤, 뜻]
 const P=[["세 살 버릇","여든","까지 간다","어릴 때 든 버릇은 늙어서도 고치기 어렵다."],
 ["소 잃고","외양간","고친다","일이 다 틀어진 뒤에야 손을 쓴다."],
 ["","등잔","밑이 어둡다","가까이 있는 것을 오히려 잘 모른다."],
@@ -350,170 +417,151 @@ const P=[["세 살 버릇","여든","까지 간다","어릴 때 든 버릇은 �
 ["","감나무","밑에 누워서 홍시 떨어지기를 기다린다","애쓰지 않고 좋은 일만 바란다."],
 ["","구관","이 명관","먼저 있던 사람이 더 낫다."],
 ["","노루","꼬리만 하다","매우 짧다."]];
-const START=Date.UTC(2026,11,17); // 2026-12-17 = 1번
-const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
-const cho=s=>[...s].map(c=>{const k=c.charCodeAt(0)-0xAC00;return k>=0&&k<11172?CHO[Math.floor(k/588)]:c}).join('');
-function kstDay(){const n=new Date(Date.now()+9*3600e3);return Math.floor((Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())-START)/864e5)+1}
-const qp=new URLSearchParams(location.search);
-const TEST=qp.get('test')==='1';
-const QD=parseInt(qp.get('day'));let DAY=(TEST&&QD>0)?QD:Math.max(1,kstDay());const DAY0=DAY;
-let PZ=P[(DAY-1)%P.length],ANS=PZ[1];const MAX=3;
-const KEY=TEST?'dq1test':'dq1';
-const LIB='https://www.youtube.com/@%EB%93%B1%EB%B6%88%EB%8F%84%EC%84%9C%EA%B4%80';
-let st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!st)st={days:{},streak:0,best:0,played:0,won:0,dist:[0,0,0,0,0],last:0,seen:false};
-let cur=st.days[DAY]||{g:[],end:false,win:false};
-let BONUS=0;const NB=5;
-function stale(){return !TEST&&kstDay()!==DAY0}
-const save=()=>{if(stale()){location.reload();return}try{const L=JSON.parse(localStorage.getItem(KEY));if(L&&(L.last||0)>(st.last||0)){location.reload();return}}catch(e){}st.days[BONUS?('b'+DAY+'_'+BONUS):DAY]=cur;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+// 단계: 쉬움·보통·어려움 (P 번호)
+const SE=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20,21,22,23,24,27,28,29,30,31,46,48,49,50,57,58,77,104,111,112,113,115,119,120,121,122],SM=[19,25,26,32,34,35,36,37,41,42,43,45,51,52,53,55,56,59,60,61,63,66,68,69,72,76,80,82,85,86,87,89,91,97,99,100,105,106,107,110],SH=[33,38,39,40,44,47,54,62,64,65,67,70,71,73,74,75,78,79,81,83,84,88,90,92,93,94,95,96,98,101,102,103,108,109,114,116,117,118,123,124,125,126];
+
+
+</script>
+<script>
 const $=id=>document.getElementById(id);
-function score(g){const a=[...ANS],r=[...g].map(()=>'no'),used=a.map(()=>false);
- [...g].forEach((c,i)=>{if(a[i]===c){r[i]='ok';used[i]=true}});
- [...g].forEach((c,i)=>{if(r[i]==='ok')return;const j=a.findIndex((x,k)=>x===c&&!used[k]);if(j>=0){r[i]='near';used[j]=true}});return r}
-function render(){setTimeout(drawOpts,0);
- $('no').textContent=BONUS?('🎁 보너스 문제 '+BONUS+' / '+NB):TEST?DAY+'번째 문제 · 시험 모드':DAY+'번째 문제 · '+new Date(Date.now()+9*3600e3).toISOString().slice(5,10).replace('-','월 ')+'일';
- const solved=cur.end;
- $('q').innerHTML=`${PZ[0]} <span class="blank${cur.win?' solved':''}">${[...ANS].map(c=>`<span>${solved?c:''}</span>`).join('')}</span>${PZ[2]}`;
- const n=cur.g.length,hs=[];
- if(n>=1)hs.push(['힌트 1 · 뜻',PZ[3]]);
- if(n>=2)hs.push(['힌트 2 · 초성',cho(ANS)]);
- $('hints').innerHTML=solved?'':hs.map(h=>`<div class="hint"><b>${h[0]}</b>${h[1]}</div>`).join('');
- $('rows').innerHTML=cur.g.map((g,i)=>{const r=score(g);return `<div class="row"><span class="n">${i+1}</span>${[...g].map((c,k)=>`<div class="cell ${r[k]}">${c}</div>`).join('')}</div>`}).join('');
- $('f').classList.toggle('hide',solved);
- $('left').innerHTML=solved?'':`남은 기회 ${MAX-n}번 · 빈칸은 ${ANS.length}글자`+(BONUS?'':`<span class="bnote">🎁 오늘 문제를 풀면 보너스 ${NB}문제가 열려요</span>`);
- if(solved)renderDone()}
-function renderDone(){const d=$('done');d.classList.remove('hide');if(BONUS)return renderBonusDone();
- const mx=Math.max(...st.dist,1);
- d.innerHTML=`<h2>${cur.win?(cur.g.length===1?'한 번에 맞혔어요!':cur.g.length+'번 만에 맞혔어요!'):'아쉬워요! 그래도 오늘 출석은 했어요'}</h2>
- <div style="font-size:21px;font-weight:800">${PZ[0]} ${ANS}${PZ[2]?(/^(까지|부터|에서|에도|에는|에게|처럼|보다|만|도|의|를|을|은|는|이|가|에|로|와|과)( |$)/.test(PZ[2])?'':' ')+PZ[2]:''}</div>
- <div class="mean">${PZ[3]}</div>
- ${bonusBtn()}
- <div class="tmr">내일 0시에 새 문제가 열려요<b id="cd"></b><span>연속 출석 ${st.streak}일째<br>내일도 오면 ${st.streak+1}일</span><span class="tz">👀 내일 문제 맛보기<br>「${(()=>{const t=P[DAY%P.length];return (t[0]+' '+'○'.repeat(t[1].length)+' '+t[2]).trim()})()}」</span></div>
- <div class="ret"><a href="alarm.ics" onclick="ev('remind_click',{how:'ics'})">⏰ 매일 아침 8시 알림 받기<br><small style="font-size:15px;font-weight:700">휴대폰 달력에 넣어 드려요</small></a><a class="g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%F0%9F%A7%A9%20%EC%98%A4%EB%8A%98%EC%9D%98%20%EB%AC%B8%EC%A0%9C%20%ED%92%80%EA%B8%B0&details=https%3A%2F%2Foneul-sokdam.netlify.app&dates=20270101T080000/20270101T080500&ctz=Asia/Seoul&recur=RRULE:FREQ=DAILY" target="_blank" rel="noopener" onclick="ev('remind_click',{how:'google'})">구글 달력을 쓰시면 여기를 누르세요</a><details ontoggle="if(this.open)ev('home_guide')"><summary>📱 휴대폰 화면에 바로가기 만들기</summary><ol><li><b>갤럭시</b>: 오른쪽 위나 아래의 <b>⋮ 또는 ≡</b> 누르기 → <b>'홈 화면에 추가'</b></li><li><b>아이폰</b>: 아래 가운데 <b>네모에 화살표(공유)</b> 누르기 → <b>'홈 화면에 추가'</b></li><li>유튜브·카톡 안에서 열렸다면 먼저 <b>'다른 브라우저로 열기'</b>를 누르세요</li></ol></details></div>
- ${attHTML()}
- <button class="share" onclick="share()">카톡으로 결과 자랑하기</button>
- <button class="share band" onclick="shareBand()">밴드에 올리기</button>
- <a class="tbtn" href="trot2.html" onclick="return keepTest(this)">오늘의 트로트 문제도 풀기 ›</a>
- <a class="lib" href="${LIB}" target="_blank" rel="noopener">기다리는 동안 옛날이야기 한&nbsp;편<br><b>등불 도서관에서 듣기 ›</b></a>
- <div class="stats"><div><b>${st.played}</b>푼 날</div><div><b>${Math.round(st.won/Math.max(1,st.played)*100)}%</b>맞힌 비율</div><div><b>${st.streak}</b>연속 출석</div><div><b>${st.best}</b>최고 출석</div></div>
- <div class="dist">${st.dist.map((v,i)=>`<div><span style="width:18px">${i+1}</span><i class="${cur.win&&cur.g.length===i+1?'me':''}" style="width:${Math.max(6,v/mx*80)}%">${v}</i></div>`).join('')}</div>
- ${TEST?`<a class="tbtn" href="#" onclick="goDay(DAY+1);return false">시험용: 다음 문제 풀기 ›</a><a class="tbtn" style="background:#fff;color:var(--ink)" href="#" onclick="resetTest();return false">시험 기록 지우고 1번부터</a>`:''}`;tick()}function tick(){const e=$('cd');if(!e)return;const n=new Date(Date.now()+9*3600e3),s=86400-(n.getUTCHours()*3600+n.getUTCMinutes()*60+n.getUTCSeconds());e.textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,'0')).join(':')}
-setInterval(()=>{tick();if(stale())location.reload()},1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&stale())location.reload()});
-window.addEventListener('storage',e=>{if(e.key===KEY&&!document.querySelector('.medal,.cert'))location.reload()});
-function finish(win){if(BONUS){cur.end=true;cur.win=win;save();ev('bonus_finish',{win:win?1:0,n:BONUS});return}cur.end=true;cur.win=win;st.played++;if(win){st.won++;st.dist[cur.g.length-1]++}st.streak=(st.last===DAY-1?st.streak:0)+1;st.best=Math.max(st.best,st.streak);st.last=DAY;save();checkBadge();ev('quiz_finish',{win:win?1:0,tries:cur.g.length,streak:st.streak})}
-function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,1800)}
-
-function seedR(n){let x=(n*9301+49297)%233280;return()=>{x=(x*9301+49297)%233280;return x/233280}}
-function choices(){const key=(BONUS?1000+BONUS:0)+DAY*7+ANS.length;const r=seedR(key);const L=ANS.length;
- let pool=[...new Set(P.map(p=>p[1]))].filter(a=>a!==ANS&&a.length===L);
- if(pool.length<3)pool=pool.concat([...new Set(P.map(p=>p[1]))].filter(a=>a!==ANS&&Math.abs(a.length-L)===1&&!pool.includes(a)));
- const out=[];while(out.length<3&&pool.length){out.push(pool.splice(Math.floor(r()*pool.length),1)[0])}
- const all=[ANS,...out];for(let i=all.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[all[i],all[j]]=[all[j],all[i]]}return all}
-function drawOpts(){const f=$('f');if(!f)return;const ch=choices();
- f.innerHTML=ch.map((c,i)=>{const tried=cur.g.includes(c),win=cur.end&&c===ANS;return '<button type="button" class="'+(win?'right':tried?'wrong':'')+'" '+(cur.end||tried?'disabled':'')+' data-v="'+c+'"><i>'+(i+1)+'</i>'+c+'</button>'}).join('');
- f.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('inp').value=b.dataset.v;submitGuess()});
- f.classList.remove('hide')}
-function submitGuess(){if(cur.end)return;const v=$('inp').value.replace(/[\s.,!?~]/g,'');
- if(!v){$('msg').textContent='빈칸에 들어갈 말을 적어 주세요';return}
- if(/[ㄱ-ㅎㅏ-ㅣ]/.test(v)){$('msg').textContent='글자를 끝까지 완성해 주세요';return}
- if(cur.g.includes(v)){$('msg').textContent='이미 적어 본 말이에요';return}
- cur.g.push(v);$('inp').value='';
- if(v===ANS){finish(true);$('msg').textContent=''}
- else if(cur.g.length>=MAX){finish(false);$('msg').textContent=''}
- else{$('msg').textContent=['','아니에요! 뜻 힌트가 열렸어요','아직이에요! 초성 힌트를 보세요 · 마지막 기회예요'][cur.g.length];save()}
- render();if(cur.end&&cur.win){celebrate();$('done').classList.add('rise');setTimeout(()=>$('done').scrollIntoView({behavior:'smooth',block:'start'}),1700)}else if(cur.end){$('done').classList.add('rise');setTimeout(()=>$('done').scrollIntoView({behavior:'smooth',block:'start'}),400)}else wrongFx();if(cur.end)afterEnd(cur.win)}
-
-
-function goDay(n){BONUS=0;DAY=n;PZ=P[(DAY-1)%P.length];ANS=PZ[1];cur=st.days[DAY]||{g:[],end:false,win:false};$('done').classList.add('hide');$('done').innerHTML='';$('msg').textContent='';render();window.scrollTo(0,0);0}
-function resetTest(){st={days:{},streak:0,best:0,played:0,won:0,dist:[0,0,0,0,0],last:0,seen:true,badges:[],big:st.big};try{localStorage.removeItem(KEY)}catch(e){};goDay(1)}
-function shareText(){const grid=cur.g.map(g=>g===ANS?'🟩':'🟥').join(' ');
- const url=location.protocol==='file:'||location.protocol==='about:'?'(주소 준비 중)':location.origin+location.pathname;
- const head=cur.win?(cur.g.length===1?'오늘 속담 한 번에 맞혔어요!':`오늘 속담 ${cur.g.length}번 만에 맞혔어요!`):'오늘 속담은 못 맞혔어요';
- return `${head} 너는 몇 번?\n속담 한 문제 ${DAY}번\n${grid}\n연속 출석 ${st.streak}일째\n${url}`}
-function showShareBox(t){let b=$('sbox');if(!b){b=document.createElement('textarea');b.id='sbox';b.readOnly=true;b.style.cssText='width:100%;height:150px;margin-top:10px;font-size:16px;border-radius:10px;border:2px solid var(--line);padding:10px';$('done').insertBefore(b,$('done').querySelector('.lib'))}b.value=t;b.focus();b.select();toast('글을 길게 눌러 복사해 카톡에 붙여 넣으세요')}
-function shareBand(){ev('share',{to:'band'});const t=shareText();window.open('https://band.us/plugin/share?body='+encodeURIComponent(t)+'&route='+encodeURIComponent(location.protocol.startsWith('http')?location.origin:'https://band.us'),'_blank','noopener')}
-function share(){ev('share',{to:'kakao'});const t=shareText();try{if(navigator.share){navigator.share({text:t}).catch(()=>showShareBox(t));return}}catch(e){}
- try{navigator.clipboard.writeText(t).then(()=>toast('결과를 복사했어요. 카톡에 붙여 넣으세요'),()=>showShareBox(t))}catch(e){showShareBox(t)}}
-function showHow(v){$('how').classList.toggle('hide',!v);if(!v){st.seen=true;save();0}}
-function applyBig(){document.body.classList.toggle('big',!!st.big);const b=$('bigBtn');if(b)b.textContent=st.big?'글자 작게':'글자 크게'}
-function toggleBig(){st.big=!st.big;save();applyBig()}
-function speak(){try{const ss=window.speechSynthesis;if(!ss){toast('이 휴대폰은 읽어 주기를 지원하지 않아요');return}ss.cancel();
- const t=cur.end?(PZ[0]+' '+ANS+' '+PZ[2]+'. 뜻은, '+PZ[3]):((PZ[0]||'')+' 빈칸, '+(PZ[2]||'')+'. 빈칸은 '+ANS.length+'글자예요.');
- const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.85;const v=ss.getVoices().find(x=>/ko/i.test(x.lang));if(v)u.voice=v;ss.speak(u)}catch(e){toast('읽어 주기를 할 수 없어요')}}
-function keepTest(a){if(TEST){location.href=a.getAttribute('href')+'?test=1';return false}return true}
-
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.id='fx';document.body.appendChild(c);const x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight;
  const cols=['#3a9d5d','#d9a521','#c8442f','#fee500','#2f6fd6','#ff8fb1'];const ps=[];for(let i=0;i<140;i++){const a=-Math.PI/2+(Math.random()-.5)*1.6,s=9+Math.random()*9;ps.push({x:W/2,y:H*.45,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:5+Math.random()*6,c:cols[i%cols.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4})}
  let t=0;(function f(){t++;x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.rot);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(t<150)requestAnimationFrame(f);else c.remove()})()}
 function chime(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A();[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;const t0=a.currentTime+i*.11;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.18,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+.45);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+.5)})}catch(e){}}
-function celebrate(){const n=cur.g.length;const words=['대단해요!','훌륭해요!','잘하셨어요!','맞혔어요!','휴, 맞혔어요!'];
- const s=document.createElement('div');s.className='stamp';s.innerHTML='정답! '+(n===1?'👏':'🎉')+'<small>'+(n===1?'한 번에 맞혔어요!':words[Math.min(n-1,4)])+'</small>';document.body.appendChild(s);setTimeout(()=>s.remove(),2300);
- confetti();chime();try{navigator.vibrate&&navigator.vibrate([60,40,120])}catch(e){}}
-function wrongFx(){const r=document.querySelector('#rows .row:last-child');[r,$('f')].forEach(e=>{if(!e)return;e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')});try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}}
-
-const BADGES=[[3,'🌱','새싹','사흘 연속 출석! 좋은 습관이 싹텄어요.'],[7,'🥉','동메달','일주일 내내 오셨어요! 도장판을 다 채웠어요.'],[14,'🥈','은메달','2주 연속 출석! 정말 꾸준하세요.'],[30,'🥇','금메달','한 달 내내 출석! 대단한 기록이에요.'],[50,'🏆','트로피','50일 연속! 아무나 못 하는 기록이에요.'],[100,'👑','왕관','100일 연속 출석! 이 동네 최고예요.']];
-let NEWB=null,FRESH=false;
-function attHTML(){const s=st.streak,k=((s-1)%7)+1,got=st.badges||[];const nb=BADGES.find(b=>b[0]>s&&!got.includes(b[0]));
- return '<div class="att"><h3>출석 도장판 · '+s+'일째</h3><div class="board">'+Array.from({length:7},(_,i)=>'<div class="'+(i<k?'on':'')+(FRESH&&i===k-1?' new':'')+'">'+(i<k?'출석':(i+1)+'일')+'</div>').join('')+'</div>'
- +(nb?'<div class="nextb">'+nb[1]+' <b>'+nb[2]+'</b>까지 <b>'+(nb[0]-s)+'일</b> 남았어요</div>':'<div class="nextb">모든 메달을 모았어요!</div>')
- +'<div class="badges">'+BADGES.map(b=>'<div class="'+(got.includes(b[0])?'got':'')+'"'+(got.includes(b[0])&&b[0]>=100?' onclick="certModal('+b[0]+')" style="cursor:pointer"':'')+'><span>'+b[1]+'</span>'+b[0]+'일</div>').join('')+'</div>'+(got.includes(100)?'<button class="share" style="background:#b8902f;color:#fff;margin-top:10px" onclick="certModal(100)">🏅 개근상 다시 받기</button>':'')+'</div>'}
-function checkBadge(){st.badges=st.badges||[];const b=BADGES.find(x=>x[0]===st.streak&&!st.badges.includes(x[0]));if(b){st.badges.push(b[0]);NEWB=b}FRESH=true;save()}
 function goldRain(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.id='fx';c.style.zIndex=31;document.body.appendChild(c);const x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight;const cols=['#f5c518','#ffdf6b','#e8a90c','#fff3b0','#c8442f'];const ps=[];for(let i=0;i<160;i++)ps.push({x:Math.random()*W,y:-Math.random()*H,v:3+Math.random()*4,r:5+Math.random()*7,c:cols[i%5],w:Math.random()*6});let t=0;(function f(){t++;x.clearRect(0,0,W,H);ps.forEach(p=>{p.y+=p.v;p.w+=.1;x.fillStyle=p.c;x.beginPath();x.ellipse(p.x+Math.sin(p.w)*8,p.y,p.r,p.r*Math.abs(Math.cos(p.w))+1,0,0,7);x.fill()});if(t<220)requestAnimationFrame(f);else c.remove()})()}
 function fanfare(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A();[[523.25,0],[659.25,.15],[783.99,.3],[1046.5,.45],[783.99,.7],[1046.5,.85]].forEach(([f,d],i)=>{const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;const t0=a.currentTime+d,len=i===5?.9:.25;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.2,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+len);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+len+.05)})}catch(e){}}
-function showMedal(){const b=NEWB;if(!b)return;NEWB=null;const m=document.createElement('div');m.className='medal';
- m.innerHTML='<div class="box"><div class="ic">'+b[1]+'</div><h2>'+b[0]+'일 연속 출석!</h2><p><b style="color:var(--ink)">'+b[2]+'</b>을 받았어요<br>'+b[3]+'</p>'+(b[0]>=100?'<button class="share" style="background:#b8902f;color:#fff" id="mCert">🏅 개근상 받기</button>':'')+'<button class="share" id="mShare">'+b[2]+' 자랑하기</button><button class="share" style="background:#fff;color:var(--ink);border:2px solid var(--ink)" id="mOk">확인</button></div>';
- document.body.appendChild(m);ev('badge',{days:b[0]});goldRain();fanfare();try{navigator.vibrate&&navigator.vibrate([100,60,100,60,250])}catch(e){}
- m.querySelector('#mOk').onclick=()=>m.remove();const mc=m.querySelector('#mCert');if(mc)mc.onclick=()=>{m.remove();certModal(b[0])};m.querySelector('#mShare').onclick=()=>{const u=location.protocol.startsWith('http')?location.origin+location.pathname:'';const t=document.title+'\n'+b[1]+' '+b[0]+'일 연속 출석해서 '+b[2]+'을 받았어요!\n너도 같이 하자\n'+u;try{if(navigator.share){navigator.share({text:t}).catch(()=>{});return}}catch(e){}try{navigator.clipboard.writeText(t).then(()=>toast('복사했어요. 카톡에 붙여 넣으세요'),()=>{m.remove();showShareBox(t)})}catch(e){m.remove();showShareBox(t)}}}
-function afterEnd(win){if(NEWB)setTimeout(showMedal,win?2100:700)}
+const START=Date.UTC(2026,11,22); // 2026-12-22 = 1번 (시험판)
+function kstDay(){const n=new Date(Date.now()+9*3600e3);return Math.floor((Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())-START)/864e5)+1}
+const qp=new URLSearchParams(location.search);
+const TEST=qp.get('test')==='1';
+const KEY=TEST?'sd1test':'sd1';
+// 예전 속담 앱(dq1)의 연속 출석·배지 이어받기
+try{if(!localStorage.getItem(KEY)){const o=JSON.parse(localStorage.getItem(TEST?'dq1test':'dq1')||'null');if(o)localStorage.setItem(KEY,JSON.stringify({days:{},streak:o.streak||0,last:o.last?o.last-5:0,best:o.best||o.streak||0,badges:o.badges||[],big:!!o.big,me:o.me||'',freeze:o.freeze}))}}catch(e){}
+if(location.protocol==='file:'&&!qp.get('d')&&!TEST){}
+const LIB='https://www.youtube.com/@%EB%93%B1%EB%B6%88%EB%8F%84%EC%84%9C%EA%B4%80';
+const TODAY=(TEST&&parseInt(qp.get('day'))>0)?parseInt(qp.get('day')):Math.max(1,kstDay());
+// 도전장: ?d=판번호&s=점수&n=보낸사람
+const CD=parseInt(qp.get('d')),CS=parseInt(qp.get('s')),CN=(qp.get('n')||'').slice(0,10);
+const DARE=(CD>0&&CD<=TODAY&&CS>=0&&CS<=6)?{d:CD,s:CS,n:CN||'가족'}:null;
+const DAY=DARE?DARE.d:TODAY;
+const SK=DARE&&DARE.d!==TODAY?'c'+DAY:String(DAY);
+let st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+st=st||{days:{},streak:0,last:0,badges:[],big:false,me:''};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let cur=st.days[SK]||{a:[],end:false};
+const STAGE=['1단계 쉬움','2단계 보통','3단계 어려움'];
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function blank(a){return '<span class="bl">'+'○'.repeat(a.length)+'</span>'}
+function sent(p,fill){return (p[0]?p[0]+' ':'')+(fill?'<b style="color:var(--acc)">'+p[1]+'</b>':blank(p[1]))+(p[2]?(/^[가-힣]/.test(p[2])&&!p[0]&&p[2].length<4?'':' ')+p[2]:'')}
+function full(p){return (p[0]?p[0]+' ':'')+p[1]+(p[2]?' '+p[2]:'')}
+function opts4(p,r){const A=p[1],L=A.length,all=[...new Set(P.map(x=>x[1]))].filter(a=>a!==A);
+ let pool=all.filter(a=>a.length===L);if(pool.length<3)pool=pool.concat(all.filter(a=>Math.abs(a.length-L)===1));
+ return shuf([A,...shuf(pool,r).slice(0,3)],r)}
+function build(day){const r=rng(day*7919),out=[];
+ [SE,SM,SH].forEach((S,s)=>{for(let k=0;k<2;k++){const p=P[S[((day-1)*2+k)%S.length]];const o=opts4(p,r);
+  out.push({k:'p',s,word:sent(p,false),opts:o,ans:o.indexOf(p[1]),aw:full(p),note:p[3],key:full(p),
+   head:'<div class="p">빈칸에 들어갈 말은?</div><div class="d" style="font-size:26px;font-weight:800;color:var(--ink);line-height:1.6;word-break:keep-all">'+sent(p,false)+'</div>',
+   say:(p[0]?p[0]+', 빈칸, ':'빈칸, ')+(p[2]||'')+'. 빈칸에 들어갈 말은?',rev:sent(p,true)+'<br><span style="font-size:16px;color:var(--sub)">'+p[3]+'</span>'})}});return out}
+const QS=build(DAY);
+let qi=Math.min(cur.a.length,5);
+function render(){
+ $('no').textContent=(DARE&&DARE.d!==TODAY?'도전 판 · ':'')+DAY+'번째 판';
+ if(DARE)$('dare').innerHTML=`<div class="dare">💌 <b>${esc(DARE.n)}</b>님의 도전장!<br>6문제 중 <b style="color:var(--acc);font-size:26px">${DARE.s}개</b> 맞혔대요<small>이길 수 있을까요? 아래에서 바로 풀어 보세요</small></div>`;
+ if(cur.end){$('play').classList.add('hide');$('dare').innerHTML='';return renderDone()}
+ const q=QS[qi],answered=cur.a.length>qi;
+ $('steps').innerHTML=STAGE.map((t,s)=>`<div class="${s===q.s?'on':(s<q.s?'ok':'')}">${s<q.s?'✓ ':''}${t}</div>`).join('');
+ $('qno').textContent=`${qi+1} / 6 문제`;
+ $('qc').innerHTML=q.head;
+ $('opts').innerHTML=q.opts.map((o,j)=>{let c='';if(answered){if(j===q.ans)c='right';else if(j===cur.a[qi])c='wrong'}return `<button ${answered?'disabled':''} class="${c}" onclick="pick(${j})"><i>${j+1}</i><span>${o}</span></button>`}).join('');
+ $('after').innerHTML=answered?`<div class="note"><b>${cur.a[qi]===q.ans?'⭕ 맞았어요!':'❌ 아쉬워요'}</b>정답: ${q.aw}<br>${q.note}</div><button class="nextq" onclick="next()">${qi<5?(QS[qi+1].s>q.s?'다음 단계로 ›':'다음 문제 ›'):'결과 보기 ›'}</button>`:'';
+}
+let COMBO=0;
+function stampFx(txt,sub,bad){const s=document.createElement('div');s.className='stamp'+(bad?' bad':'');s.innerHTML=txt+'<small>'+sub+'</small>';document.body.appendChild(s);setTimeout(()=>s.remove(),2300)}
+function buzz(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A();[[196,0],[147,.16]].forEach(([f,d])=>{const o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=f;const t0=a.currentTime+d;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.08,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+.28);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+.3)})}catch(e){}}
+function pick(j){if(RM)return rpick(j);if(cur.a.length>qi)return;cur.a.push(j);st.days[SK]=cur;const ok=j===QS[qi].ans;if(ok)addDex(QS[qi]);save();
+ render();
+ if(ok){COMBO++;const w=['딩동댕!','훌륭해요!','잘하셨어요!','척척박사!','대단해요!','완벽해요!'];stampFx('정답! '+(COMBO>=3?'🔥':'👏'),w[Math.min(COMBO-1,5)]);confetti();chime();try{navigator.vibrate&&navigator.vibrate([60,40,120])}catch(e){}
+  if(COMBO>=2){const c=document.createElement('div');c.className='combo';c.textContent=COMBO+'연속 정답! '+'🔥'.repeat(Math.min(COMBO-1,3));document.body.appendChild(c);setTimeout(()=>c.remove(),2000)}}
+ else{COMBO=0;stampFx('땡! 😢','정답을 확인해 보세요',true);buzz();try{navigator.vibrate&&navigator.vibrate([80,50,80])}catch(e){}
+  [$('qc'),document.querySelectorAll('#opts button')[j]].forEach(e=>{if(!e)return;e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')})}
+ setTimeout(()=>$('after').scrollIntoView({behavior:'smooth',block:'nearest'}),ok?900:500)}
+function next(){if(qi>=5)return finish();const s0=QS[qi].s;qi++;render();window.scrollTo({top:0,behavior:'smooth'});
+ if(QS[qi].s>s0){const got=cur.a.filter((a,i)=>QS[i].s===s0&&a===QS[i].ans).length;const m=document.createElement('div');m.className='clear';
+  m.innerHTML='<div class="box"><div class="ic">'+(got===2?'🎉':got===1?'👍':'💪')+'</div><h2>'+(s0+1)+'단계 통과!</h2><p>'+(got===2?'두 문제 다 맞혔어요!':got===1?'한 문제 맞혔어요!':'괜찮아요, 다음 단계에서 만회해요!')+'</p><div class="lv">다음: '+STAGE[s0+1]+'</div><button class="share" style="background:var(--th);color:#fff">도전하기 ›</button></div>';
+  m.querySelector('button').onclick=()=>m.remove();document.body.appendChild(m);if(got)confetti();fanfare();try{navigator.vibrate&&navigator.vibrate([100,60,200])}catch(e){}}}
+
+let FROZE=0,RM=null,NEWDEX=[];
+const ALL=P.map(full);
+const keyOf=q=>q.key;
+function addDex(q){st.got=st.got||[];const k=keyOf(q);if(!st.got.includes(k)){st.got.push(k);NEWDEX.push(k)}}
+// 3) 틀린 문제 다시 도전 (점수는 그대로, 맞히면 도감에 들어감)
+function startRetry(){const w=QS.map((q,i)=>i).filter(i=>cur.a[i]!==QS[i].ans);if(!w.length)return;RM={list:w,pos:0,a:[]};$('done').classList.add('hide');$('play').classList.remove('hide');rrender();window.scrollTo({top:0})}
+function rrender(){const i=RM.list[RM.pos],q=QS[i],ans=RM.a.length>RM.pos;
+ $('steps').innerHTML='<div class="on" style="background:var(--acc);border-color:var(--acc)">🔁 틀린 문제 다시 도전 '+(RM.pos+1)+' / '+RM.list.length+'</div>';
+ $('qno').textContent='점수는 그대로예요. 맞히면 사전에 들어가요';
+ $('qc').innerHTML=q.head;
+ const order=RM.order||(RM.order={});const ord=order[i]||(order[i]=shuf([0,1,2,3],Math.random));
+ $('opts').innerHTML=ord.map(j=>{let c='';if(ans){if(j===q.ans)c='right';else if(j===RM.a[RM.pos])c='wrong'}return '<button '+(ans?'disabled':'')+' class="'+c+'" onclick="pick('+j+')"><i>'+(ord.indexOf(j)+1)+'</i><span>'+q.opts[j]+'</span></button>'}).join('');
+ $('after').innerHTML=ans?'<div class="note"><b>'+(RM.a[RM.pos]===q.ans?'⭕ 만회했어요!':'❌ 한 번 더 기억해 두세요')+'</b>정답: '+q.aw+'<br>'+q.note+'</div><button class="nextq" onclick="rnext()">'+(RM.pos<RM.list.length-1?'다음 ›':'결과로 돌아가기 ›')+'</button>':'';}
+function rpick(j){if(RM.a.length>RM.pos)return;RM.a.push(j);const q=QS[RM.list[RM.pos]],ok=j===q.ans;if(ok){addDex(q);save();stampFx('만회! 💪','사전에 들어갔어요');confetti();chime()}else{stampFx('땡! 😢','정답을 기억해 두세요',true);buzz()}rrender();setTimeout(()=>$('after').scrollIntoView({behavior:'smooth',block:'nearest'}),600)}
+function rnext(){if(RM.pos<RM.list.length-1){RM.pos++;rrender();window.scrollTo({top:0,behavior:'smooth'})}else{RM.done=true;const keep=RM;RM=null;$('play').classList.add('hide');renderDone();RM=null;window.scrollTo({top:0})}}
+// 4) 모으기 화면: 못 받은 것이 보이게 (잠긴 칸 + 진행도)
+function dexHTML(){const got=st.got||[],n=got.length,T=ALL.length;
+ return '<div class="dex"><h3>📖 내 속담 사전 '+n+' / '+T+'</h3><div class="bar"><i style="width:'+Math.round(n/T*100)+'%"></i></div><div class="dexg">'+ALL.map(k=>got.includes(k)?'<div class="on'+(NEWDEX.includes(k)?' new':'')+'" onclick="toast(\''+k+'\')">'+k+'</div>':'<div class="off">🔒</div>').join('')+'</div><div class="nextb">맞힌 속담이 여기에 모여요. 틀린 건 다시 도전해서 채워요</div></div>'}
+const ACH=[['📜','첫 판',s=>[Math.min(s.plays||0,1),1]],['💌','도전장 보내기',s=>[Math.min(s.sent||0,1),1]],['🌱','3일 연속',s=>[Math.min(s.best||0,3),3]],['📖','사전 10개',s=>[Math.min((s.got||[]).length,10),10]],['🔥','3단계 둘 다 정답',s=>[Math.min(s.hard||0,1),1]],['💯','만점',s=>[Math.min(s.perfect||0,1),1]],['🥉','7일 연속',s=>[Math.min(s.best||0,7),7]],['👑','가족 대결 승리',s=>[Math.min(s.wins||0,1),1]],['📚','사전 절반',s=>[Math.min((s.got||[]).length,30),30]]];
+function achHTML(){return '<div class="ach"><h3>🎖 모은 배지 '+ACH.filter(a=>{const[p,t]=a[2](st);return p>=t}).length+' / '+ACH.length+'</h3><div class="achg">'+ACH.map(a=>{const[p,t]=a[2](st),ok=p>=t;return '<div class="'+(ok?'on':'off')+'"><span>'+a[0]+'</span>'+a[1]+(ok?'':'<small>'+p+' / '+t+'</small>')+'</div>'}).join('')+'</div></div>'}
+// 5) 내일 맛보기 + 아침 알림
+function peekHTML(){const nq=build(TODAY+1)[4];return '<div class="peek"><small>👀 내일 3단계 문제 미리 보기</small><b style="font-size:21px">'+nq.word+'</b><small>빈칸이 뭔지 아세요? 내일 0시에 확인!</small><a class="alarm" target="_blank" rel="noopener" onclick="ev(\'alarm\')" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('📜 오늘의 속담 풀기')+'&details='+encodeURIComponent(url())+'&recur=RRULE:FREQ%3DDAILY&dates=20261223T080000/20261223T080500&ctz=Asia/Seoul">⏰ 매일 아침 8시 알림 받기</a></div>'}
+let NEWB=null;
+function finish(){cur.end=true;st.days[SK]=cur;
+ if(SK===String(TODAY)){if(st.last!==TODAY){const gap=st.last?TODAY-st.last-1:0;if(st.freeze==null)st.freeze=2;if(!st.last||gap===0)st.streak=(st.streak||0)+1;else if(gap<=st.freeze){st.freeze-=gap;st.streak++;FROZE=gap}else st.streak=1;st.last=TODAY;st.best=Math.max(st.best||0,st.streak);if(st.streak%7===0&&st.freeze<2)st.freeze++}checkBadge()}st.plays=(st.plays||0)+1;if(sc()===6)st.perfect=(st.perfect||0)+1;if(cur.a[4]===QS[4].ans&&cur.a[5]===QS[5].ans)st.hard=(st.hard||0)+1;if(DARE&&sc()>DARE.s)st.wins=(st.wins||0)+1;
+ save();ev('finish',{score:sc(),dare:DARE?1:0});if(sc()===6){goldRain();fanfare()}else if(sc()>=4){confetti();fanfare()}else chime();try{navigator.vibrate&&navigator.vibrate([100,60,100,60,250])}catch(e){}render();window.scrollTo({top:0});if(NEWB)setTimeout(showMedal,1500);else if(FROZE)setTimeout(()=>toast('🧊 지킴이 '+FROZE+'개로 연속 '+st.streak+'일을 지켰어요!'),1500)}
+const sc=()=>cur.a.filter((a,i)=>a===QS[i].ans).length;
+function grade(n){return n===6?['🏆','속담 박사님!']:n>=4?['🥇','말솜씨 9단!']:n>=2?['🙂','반쯤 아는 사이']:['🐣','요즘 사람이시네요']}
+function marks(h){return cur.a.map((a,i)=>{const m=a===QS[i].ans?'🟩':'🟥';return h?'<span style="animation-delay:'+(0.3+i*0.15)+'s">'+m+'</span>':m}).join('')}
+function renderDone(){const d=$('done');d.classList.remove('hide');const n=sc(),[ic,gt]=grade(n);
+ let vs='';if(DARE){const w=n>DARE.s?'🎉 제가 이겼어요!':n<DARE.s?`😅 ${esc(DARE.n)}님 승!`:'🤝 무승부!';vs=`<div class="vs"><div>나<b>${n}</b></div><div class="x">:</div><div>${esc(DARE.n)}<b>${DARE.s}</b></div></div><div class="grade">${w}</div>`}
+ d.innerHTML=`<div class="grade">${ic} ${gt}</div><div class="big1">${n} / 6</div><div class="marks">${marks(1)}</div>${vs}
+ <div class="duel">${DARE?`<h3>결과를 알려 주세요</h3><p>${esc(DARE.n)}님께 내 점수를 보내요</p><button class="share" onclick="sendBack()">💬 카톡으로 결과 보내기</button>`:`<h3>👵 엄마·아빠는 몇 개 맞힐까요?</h3><p>같은 6문제를 풀고 나랑 점수를 겨뤄요. 정답은 가려서 보내요</p><input id="me" maxlength="10" placeholder="내 이름 (예: 큰딸)" value="${esc(st.me||'')}"><button class="share" onclick="sendDare()">💌 카톡으로 도전장 보내기</button>`}<button class="share band" onclick="sendBand()">밴드로 보내기</button></div>
+ ${cur.a.some((a,i)=>a!==QS[i].ans)?`<button class="share retry" onclick="startRetry()">🔁 틀린 문제 다시 도전 (${cur.a.filter((a,i)=>a!==QS[i].ans).length}개)</button>`:''}
+ ${SK===String(TODAY)?attHTML()+`<div style="text-align:center"><span class="frz">🧊 쉬는 날 지킴이 ${st.freeze==null?2:st.freeze}개 · 하루 빠져도 연속 기록을 지켜 줘요</span></div>`:''}
+ ${peekHTML()}${dexHTML()}${achHTML()}
+ <div class="tmr">내일 0시에 새 6문제가 열려요<b id="cd"></b></div>
+ <details class="rev"><summary>오늘 문제·정답 다시 보기</summary><ol>${QS.map((q,i)=>`<li>${cur.a[i]===q.ans?'⭕':'❌'} ${q.rev}</li>`).join('')}</ol></details>
+ <a class="lib" href="${LIB}" target="_blank" rel="noopener" onclick="ev('lib')"><b>📜 옛 속담이 살아 있는 조선 이야기</b><br>잠들기 전 듣는 야담, 등불 도서관에서 들어 보세요 ›</a>
+ ${TEST?`<a class="tbtn" href="?test=1&day=${DAY+1}">시험용: 다음 판 ›</a><a class="tbtn" href="#" onclick="localStorage.removeItem(KEY);location.reload();return false">시험용: 기록 지우기</a>`:''}`;
+ d.classList.add('rise');tick()}
+function tick(){const e=$('cd');if(!e)return;const n=new Date(Date.now()+9*3600e3);const s=86400-(n.getUTCHours()*3600+n.getUTCMinutes()*60+n.getUTCSeconds());e.textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,'0')).join(':');if(!TEST&&kstDay()!==TODAY&&!DARE){location.reload();return}setTimeout(tick,1000)}
+function url(){return location.protocol==='file:'?'(주소 준비 중)':location.origin+location.pathname}
+function dareText(){const me=($('me')&&$('me').value.trim())||'';if(me){st.me=me;save()}
+ const link=url()+(url().startsWith('(')?'':`?d=${DAY}&s=${sc()}`+(me?'&n='+encodeURIComponent(me):''));
+ return `📜 오늘의 속담 6문제\n${me?me+'는 ':'나는 '}${sc()}개 맞혔어요 ${marks()}\n「${QS[4].word.replace(/<[^>]+>/g,'')}」 빈칸, 아세요?\n엄마(아빠)는 몇 개 맞힐까요? 👇\n${link}`}
+function backText(){return `📜 도전장 결과!\n${DARE.n} ${DARE.s}개 : 나 ${sc()}개 ${marks()}\n${sc()>DARE.s?'내가 이겼다 😄':sc()<DARE.s?'이번엔 졌네 😅 내일 다시!':'무승부 🤝'}\n내일 새 문제로 또 겨뤄요 👇\n${url()}`}
+function out(t,to){ev('share',{to,dare:DARE?1:0});try{if(to==='kakao'&&navigator.share){navigator.share({text:t}).catch(()=>copy(t));return}}catch(e){}copy(t)}
+function copy(t){try{navigator.clipboard.writeText(t).then(()=>toast('복사했어요. 카톡 대화창에 붙여 넣으세요'),()=>toast('길게 눌러 복사해 주세요'))}catch(e){toast('길게 눌러 복사해 주세요')}}
+function sendDare(){st.sent=(st.sent||0)+1;save();out(dareText(),'kakao')}
+function sendBack(){out(backText(),'kakao')}
+function sendBand(){const t=DARE?backText():dareText();ev('share',{to:'band'});window.open('https://band.us/plugin/share?body='+encodeURIComponent(t)+'&route='+encodeURIComponent(url()),'_blank')}
+function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2200)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function applyBig(){document.body.classList.toggle('big',!!st.big);$('bigBtn').textContent=st.big?'글자 작게':'글자 크게'}
+function toggleBig(){st.big=!st.big;save();applyBig()}
+function speak(){try{const ss=window.speechSynthesis;if(!ss){toast('이 휴대폰은 읽어 주기를 지원하지 않아요');return}ss.cancel();let t;
+ if(cur.end)t=`6문제 중 ${sc()}개 맞혔어요.`;else{const q=QS[qi];t=q.say+' '+q.opts.map((o,j)=>['일 번','이 번','삼 번','사 번'][j]+', '+o).join('. ')}
+ const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.85;const v=ss.getVoices().find(x=>/ko/i.test(x.lang));if(v)u.voice=v;ss.speak(u)}catch(e){}}
+function keepTest(a){if(TEST){location.href=a.getAttribute('href')+'?test=1';return false}return true}
+const BADGES=[[3,'🌱','새싹','사흘 연속! 좋은 습관이 싹텄어요.'],[7,'🥉','동메달','일주일 내내 오셨어요!'],[14,'🥈','은메달','2주 연속! 정말 꾸준하세요.'],[30,'🥇','금메달','한 달 개근! 대단하세요.'],[100,'👑','왕관','100일 개근! 속담 박사님이에요.']];
+function attHTML(){const s=st.streak,k=((s-1)%7)+1,got=st.badges||[];const nb=BADGES.find(b=>b[0]>s);
+ return `<div class="att"><h3>📅 연속 ${s}일째 출석${(st.best||0)>s?` <small style="font-size:15px;color:var(--mut)">(최고 ${st.best}일)</small>`:''}</h3><div class="board">${[1,2,3,4,5,6,7].map(i=>`<div class="${i<=k?'on':''}${i===k?' new':''}">${i<=k?'참':i}</div>`).join('')}</div>${nb?`<div class="nextb">${nb[0]-s}일 더 오시면 <b>${nb[1]} ${nb[2]}</b></div>`:''}<div class="badges">${BADGES.slice(0,4).map(b=>`<div class="${got.includes(b[0])?'got':''}"><span>${b[1]}</span>${b[0]}일</div>`).join('')}</div></div>`}
+function checkBadge(){st.badges=st.badges||[];const b=BADGES.find(x=>x[0]===st.streak&&!st.badges.includes(x[0]));if(b){st.badges.push(b[0]);NEWB=b}}
+function showMedal(){const b=NEWB;if(!b)return;NEWB=null;const m=document.createElement('div');m.className='medal';m.innerHTML=`<div class="box"><div class="ic">${b[1]}</div><h2>${b[0]}일 연속 출석!</h2><p><b style="color:var(--ink)">${b[2]}</b>을 받으셨어요. ${b[3]}</p><button class="share" style="background:var(--th);color:#fff">고마워요</button></div>`;m.querySelector('button').onclick=()=>m.remove();document.body.appendChild(m);try{goldRain();fanfare()}catch(e){}}
 function ev(n,p){try{if(!TEST&&window.gtag)gtag('event',n,Object.assign({quiz:'속담',day:DAY},p||{}))}catch(e){}}
-
-const ansOf=p=>p[1],bLine=()=>PZ[0]+' '+ANS+(PZ[2]?(/^(까지|부터|에서|에도|에는|에게|처럼|보다|만|도|의|를|을|은|는|이|가|에|로|와|과)( |$)/.test(PZ[2])?'':' ')+PZ[2]:''),bMean=()=>PZ[3];
-function bonusList(){const L=P.length,base=(DAY-1)%L,out=[];let i=(base*7+DAY*5+Math.floor(L/3))%L,g=0;while(out.length<NB&&g<L*3){if(i!==base&&(i-base+L)%L>3&&!out.includes(i))out.push(i);i=(i+11)%L;if(g===L)i=(i+1)%L;g++}return out}
-function bonusDone(){let c=0;for(let k=1;k<=NB;k++){const b=st.days['b'+DAY+'_'+k];if(b&&b.end)c++}return c}
-function bonusBtn(){if(BONUS)return '';const c=bonusDone();if(c>=NB)return '<div class="bdone">🎁 오늘 보너스 '+NB+'문제를 다 풀었어요! 내일 또 만나요</div>';return '<button class="share bonus" onclick="goBonus('+(c+1)+')">🎁 보너스 문제 더 풀기 <small>('+c+' / '+NB+')</small></button>'}
-function goBonus(k){const idx=bonusList()[k-1];BONUS=k;PZ=P[idx];ANS=ansOf(PZ);cur=st.days['b'+DAY+'_'+k]||{g:[],end:false,win:false};$('done').classList.add('hide');$('done').classList.remove('rise');$('done').innerHTML='';$('msg').textContent='';$('inp').value='';render();window.scrollTo(0,0);try{0}catch(e){}}
-function backToday(){goDay(DAY);setTimeout(()=>$('done').scrollIntoView({block:'start'}),50)}
-function renderBonusDone(){const d=$('done');const k=BONUS;
- d.innerHTML='<h2>'+(cur.win?(cur.g.length===1?'한 번에 맞혔어요!':cur.g.length+'번 만에 맞혔어요!'):'아쉬워요! 정답은 이거예요')+'</h2><div style="font-size:24px;font-weight:800">'+bLine()+'</div><div class="mean">'+bMean()+'</div>'
- +(k<NB?'<button class="share bonus" onclick="goBonus('+(k+1)+')">🎁 다음 보너스 문제 <small>('+(k+1)+' / '+NB+')</small></button>':'<div class="bdone">🎁 오늘 보너스 '+NB+'문제를 다 풀었어요! 내일 또 만나요</div>')
- +'<button class="share" style="background:#fff;color:var(--ink);border:2px solid var(--ink)" onclick="backToday()">오늘의 문제 결과로 돌아가기</button>'}
-
-function certImg(name,days){const c=document.createElement('canvas');c.width=1080;c.height=1440;const x=c.getContext('2d');
- x.fillStyle='#fbf6e8';x.fillRect(0,0,1080,1440);
- x.strokeStyle='#b8902f';x.lineWidth=14;x.strokeRect(40,40,1000,1360);x.lineWidth=4;x.strokeRect(70,70,940,1300);
- x.fillStyle='#b8902f';[[70,70],[1010,70],[70,1370],[1010,1370]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,16,0,7);x.fill()});
- const F='"Pretendard","Apple SD Gothic Neo","Malgun Gothic",serif';x.textAlign='center';x.fillStyle='#2a2118';
- x.font='800 120px '+F;x.fillText('개 근 상',540,280);
- x.font='700 34px '+F;x.fillStyle='#8a6b22';x.fillText('제 '+days+'일 연속 출석',540,350);
- x.fillStyle='#2a2118';x.font='800 64px '+F;x.fillText(name,540,520);
- x.strokeStyle='#2a2118';x.lineWidth=3;x.beginPath();x.moveTo(300,545);x.lineTo(780,545);x.stroke();
- const kind=document.title.includes('트로트')?'트로트':'속담';
- const body=['위 사람은 「오늘의 '+kind+' 한 문제」를','하루도 빠짐없이 '+days+'일 동안 풀어','꾸준함의 본보기가 되었기에','이 상장을 드립니다.'];
- x.font='600 46px '+F;body.forEach((l,i)=>x.fillText(l,540,700+i*82));
- const n=new Date(Date.now()+9*3600e3);const ds=(st.certAt&&st.certAt[days])||(n.getUTCFullYear()+'년 '+(n.getUTCMonth()+1)+'월 '+n.getUTCDate()+'일');st.certAt=st.certAt||{};st.certAt[days]=ds;x.font='600 40px '+F;x.fillText(ds,540,1100);
- x.font='800 54px '+F;x.fillText('오늘의 문제',500,1230);
- x.save();x.translate(760,1212);x.rotate(-.12);x.strokeStyle='#c8442f';x.fillStyle='rgba(200,68,47,.08)';x.lineWidth=7;x.beginPath();x.arc(0,0,68,0,7);x.fill();x.stroke();x.fillStyle='#c8442f';x.font='800 30px '+F;x.fillText('오늘의',0,-6);x.fillText('문제',0,30);x.restore();
- x.font='500 26px '+F;x.fillStyle='#8a7d6a';x.fillText('oneul-sokdam.netlify.app',540,1330);
- return c}
-function certModal(days){const m=document.createElement('div');m.className='cert';
- m.innerHTML='<div class="box"><h3>🏅 '+days+'일 개근상</h3><p>상장에 넣을 이름을 적어 주세요</p><input id="cName" maxlength="10" placeholder="예: 김순자" value="'+(st.name||'')+'"><button class="share" id="cMake">상장 만들기</button><button class="share" style="background:#fff;color:var(--ink);border:2px solid var(--ink)" id="cClose">닫기</button></div>';
- document.body.appendChild(m);m.querySelector('#cClose').onclick=()=>m.remove();
- m.querySelector('#cMake').onclick=()=>{const nm=(m.querySelector('#cName').value||'').trim();if(!nm){toast('이름을 적어 주세요');return}st.name=nm;save();
-  const c=certImg(nm,days);const url=c.toDataURL('image/png');ev('cert',{days});
-  m.querySelector('.box').innerHTML='<h3>🏅 축하드려요!</h3><p>사진을 꾹 눌러 저장하거나, 아래 버튼으로 보내 보세요</p><img src="'+url+'" alt="개근상"><button class="share" id="cSend">카톡으로 상장 보내기</button><a class="share" style="display:block;background:var(--ink);color:#fff;text-decoration:none;margin-top:8px" download="개근상.png" href="'+url+'">휴대폰에 저장하기</a><button class="share" style="background:#fff;color:var(--ink);border:2px solid var(--ink)" id="cClose2">닫기</button>';
-  m.querySelector('#cClose2').onclick=()=>m.remove();
-  m.querySelector('#cSend').onclick=()=>{c.toBlob(b=>{const f=new File([b],'개근상.png',{type:'image/png'});const t=nm+'님이 '+days+'일 연속 출석해서 개근상을 받았어요!\n'+(location.protocol.startsWith('http')?location.origin:'');
-   try{if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:t}).catch(()=>{});return}}catch(e){}toast('사진을 꾹 눌러 저장한 뒤 카톡에서 보내 주세요')})}}}
-applyBig();render();if(!st.seen)showHow(true);
+applyBig();render();
 </script>
-<script>
-function goHome(){location.href='home.html'+(TEST?'?test=1':'')}
-(function(){const _r=render;render=function(){_r();$('fire').textContent='🔥 '+(st.streak||0);$('ts').textContent=(BONUS?'보너스 '+BONUS+' / '+NB:DAY+'번째 문제')+' · 기회 '+Math.max(0,MAX-cur.g.length)+'번';if(cur.end&&!BONUS){try{localStorage.setItem('qd_sd'+(TEST?'t':''),new Date(Date.now()+9*3600e3).toISOString().slice(0,10))}catch(e){}}};render()})();
-</script>
-<script>(function(){const lb=()=>{const b=document.getElementById('bigBtn2');if(b)b.textContent=document.body.classList.contains('big')?'글자 작게':'글자 크게'};const tb=toggleBig;toggleBig=function(){tb();lb()};lb()})();</script>
-<script src="flow.js?v=4"></script>
-<script>(function qfInject(){const _rd=renderDone;renderDone=function(){_rd();if(BONUS||!window.QFLOW)return;try{localStorage.setItem('qd_sd'+(TEST?'t':''),new Date(Date.now()+9*3600e3).toISOString().slice(0,10))}catch(e){}const d=$('done');const old=d.querySelector('.qf');old&&old.remove();const h=d.querySelector('h2');const box=document.createElement('div');box.innerHTML=QFLOW.html('sd');const m=d.querySelector('.mean');(m||h).after(box.firstChild)};if(cur.end&&!BONUS)renderDone()})();</script>
-<script src="voice.js?v=4"></script>
+<script>const GAME={"id":"sd","title":"오늘의 속담","lib":"📜 옛 속담이 살아 있는 조선 이야기","dex":"📖 사전"};</script>
+<script src="flow.js?v=5"></script>
+<script src="game6.js?v=5"></script>
+<script src="voice.js?v=5"></script>
 </body>
 </html>

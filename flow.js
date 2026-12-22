@@ -1,7 +1,7 @@
 /* 오늘의 문제 · 다음 판 이어 풀기 (세 판 공통) */
 window.QFLOW=(function(){
 const T=new URLSearchParams(location.search).get('test')==='1'?'t':'';
-const G=[['ym','🏮','오늘의 옛날 말','옛 물건 그림·옛말 6문제','yetmal-v3.html'],['tr','🎵','오늘의 트로트','가수·제목 맞히기 6문제','trot-v3.html'],['sd','📜','오늘의 속담','빈칸 한 문제','sokdam-v3.html']];
+const G=[['ym','🏮','오늘의 옛날 말','옛 물건 그림·옛말 6문제','yetmal-v3.html'],['tr','🎵','오늘의 트로트','가수·제목 맞히기 6문제','trot-v3.html'],['sd','📜','오늘의 속담','빈칸 채우기 6문제','sokdam-v3.html']];
 const today=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
 const done=k=>{try{return localStorage.getItem('qd_'+k+T)===today()}catch(e){return false}};
 function html(cur){const n=G.filter(g=>done(g[0])||g[0]===cur).length;const i=G.findIndex(g=>g[0]===cur);
