@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <script>/* 합친 판 시작: 예전 기록 한 번만 지우기 (이름은 남김) */try{if(localStorage.getItem('qreset')!=='r1'){Object.keys(localStorage).filter(k=>k!=='qme'&&k!=='qmet').forEach(k=>localStorage.removeItem(k));localStorage.setItem('qreset','r1')}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>옳거니 | 무릎을 탁! 치는 하루 10문제</title>
 <meta property="og:title" content="옳거니 · 오늘의 문제 10개">
 <meta property="og:description" content="무릎을 탁! 치는 하루 10문제. 옛 물건·옛날 말·속담·트로트, 3분이면 끝나요.">
-<meta property="og:image" content="https://wjdeogus8-lgtm.github.io/oneul-quiz-test/img/og.jpg?v=32">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:image" content="https://wjdeogus8-lgtm.github.io/oneul-quiz-test/img/og.jpg?v=33">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="description" content="어르신이 더 잘 아는 하루 10문제. 단체방에서 같이 풀고 순위를 겨뤄요.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23B4461A%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2226%22%20fill%3D%22none%22%20stroke%3D%22%23FFF6E6%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFF6E6%22%20font-family%3D%22serif%22%3E%EC%98%B3%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -272,7 +272,7 @@ body.th-y .opts{gap:8px;margin-top:10px}body.th-y .opts button{min-height:58px;p
 .ytb{display:block;margin-top:10px;background:#ff0033;color:#fff!important;text-decoration:none;font-weight:900;font-size:19px;text-align:center;padding:12px;border-radius:12px}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="ui.css?v=32">
+<link rel="stylesheet" href="ui.css?v=33">
 </head>
 <body class="th-y v3">
 <div class="wrap">
@@ -1043,7 +1043,7 @@ function ev(n,p){try{if(!TEST&&window.gtag)gtag('event',n,Object.assign({quiz:'�
 applyBig();render();
 </script>
 <script>const GAME={"id":"td","title":"오늘의 문제","lib":"🏮 옛말·옛 노래가 가득한 조선 이야기","dex":"📖 모은 것"};const IMGS=['맷돌','다듬잇돌','물레','요강','똬리','베틀','지게','가마솥','절구','장독','호롱','화로','키','인두','소쿠리','체','조리','등잔','함지박','멍석','두레박','양동이','물지게','대야','소반','빨래판','책보','다리미','삿갓','숯','바가지','풍로','물동이','나막신'];QS.forEach(q=>{if(q.k==='t'&&IMGS.includes(q.key))q.head='<img class="obj" src="img/'+q.key+'.jpg" alt="">'+'<div class="p" style="color:var(--ink);font-size:24px;font-weight:800">이 물건 이름은?</div><div class="d" style="font-size:18px;color:var(--sub);margin-top:4px">'+q.desc+'</div>'});</script>
-<script src="flow10.js?v=32"></script>
+<script src="flow10.js?v=33"></script>
 <script>/* 공용 순위 (서버 v2): 여러 단체방 + 전체 */
 (function(){const API='https://script.google.com/macros/s/AKfycbzuHOPq4zLd3qETX0WUNn7R7aWxPiN5VNjt3JUSzKFD-LT0AnQa4WoqBzfG3JqSgPwvaA/exec';const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const rid=n=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<n;i++)s+=c[Math.floor(Math.random()*c.length)];return s};
@@ -1060,13 +1060,22 @@ const myName=()=>{try{return JSON.parse(LS('qme'+(TEST?'t':''))||'""')}catch(e){
 const setDef=v=>{v=cl(v);if(!v)return;const cur0=myName();if(!cur0||(FAM.includes(cur0)&&!FAM.includes(v)))LSS('qme'+(TEST?'t':''),JSON.stringify(v))};
 const SD=TEST?5000+DAY:DAY;let PER='day',B=null,TAB=qr||(ROOMS[0]&&ROOMS[0].id)||'ALL',busy=false;
 const isFam=r=>/가족/.test(r.n);
-function call(a,extra){busy=true;paint();const u=API+'?a='+a+'&day='+SD+'&dev='+dev+'&rooms='+ROOMS.map(r=>r.id).join('.')+(extra||'');return fetch(u).then(r=>r.json()).then(j=>{busy=false;if(j&&j.ok)B=j;paint();return j}).catch(()=>{busy=false;paint()})}
+function call(a,extra){busy=true;paint();const u=API+'?a='+a+'&day='+SD+'&dev='+dev+'&rooms='+ROOMS.map(r=>r.id).join('.')+(extra||'');return fetch(u).then(r=>r.json()).then(j=>{busy=false;if(j&&j.ok){B=j;gotClaps(j.claps)}paint();return j}).catch(()=>{busy=false;paint()})}
 function subAll(){if(!(cur.end&&SK===String(TODAY)))return call('get');let p=call('sub','&s='+sc()+'&name='+encodeURIComponent(myName()||''));ROOMS.forEach(r=>{p=p.then(()=>call('sub','&s='+sc()+'&room='+r.id+'&rn='+encodeURIComponent(r.me||'')))});return p}
 const MED=r=>r===1?'🏵️장원':r===2?'📜방안':r===3?'🌸탐화':r+'등';
 const MEDH=(r,t)=>r<=3?'<span class="gw g'+r+'">'+['장원','방안','탐화'][r-1]+'<i>'+(t?'공동 ':'')+r+'등</i></span>':'<span class="gw gn">'+(t?'<small>공동</small>':'')+r+'등</span>';
 const hasN=x=>!!x.n&&x.n!=='이름 없음'&&x.n!=='손님';
 function keepN(L){let k=0,prev=null,out=[];(L||[]).filter(x=>x.me||hasN(x)).forEach(x=>{if(prev===null||x.s!==prev){k++;prev=x.s}out.push(Object.assign({},x,{rank:k}))});out.forEach(x=>{x.tie=out.filter(y=>y.rank===x.rank).length>1});return out}
-function rowH(x){return '<div class="rk-r r'+x.rank+(x.me?' me':'')+(x.rank<=3?' top':'')+'"><span class="m">'+MEDH(x.rank,x.tie)+'</span><b>'+(hasN(x)?esc(x.n)+(x.me?' (나)':''):'나 <small>(이름 없음)</small>')+'</b><span class="s">'+x.s+'점'+(x.d?'<small> · '+x.d+'일</small>':'')+'</span></div>'}
+function rowH(x){return '<div class="rk-r r'+x.rank+(x.me?' me':'')+(x.rank<=3?' top':'')+'"><span class="m">'+MEDH(x.rank,x.tie)+'</span><b>'+(hasN(x)?esc(x.n)+(x.me?' (나)':''):'나 <small>(이름 없음)</small>')+'</b><span class="s">'+x.s+'점'+(x.d?'<small> · '+x.d+'일</small>':'')+'</span>'+clapBtn(x)+'</div>'}
+const CK='qclap'+(TEST?'t':''),IK='qclapin'+(TEST?'t':'');
+const sent=()=>{try{const o=JSON.parse(LS(CK)||'{}');return o.d===SD?o.k:[]}catch(e){return []}};
+function clapBtn(x){if(x.me||!x.k||!hasN(x))return '<span class="clap none"></span>';const on=sent().includes(x.k);return '<button class="clap'+(on?' on':'')+'" aria-label="'+esc(x.n)+'님에게 박수 보내기" onclick="RK2.clap(\''+x.k+'\')">👏'+(on?'<i>✓</i>':'')+'</button>'}
+function clap(k){const L=sent();if(L.includes(k)){toast('오늘은 이미 박수를 보냈어요');return}L.push(k);LSS(CK,JSON.stringify({d:SD,k:L}));paint();const r=ROOMS.find(r=>r.id===TAB);
+ const undo=()=>{LSS(CK,JSON.stringify({d:SD,k:sent().filter(y=>y!==k)}));paint();toast('박수를 못 보냈어요. 잠시 뒤 다시 눌러 주세요')};
+ fetch(API+'?a=clap&day='+SD+'&dev='+dev+'&to='+k+(r?'&room='+r.id:'')).then(a=>a.json()).then(j=>{if(j&&j.ok){toast('👏 박수를 보냈어요');try{ev('clap')}catch(e){}}else undo()}).catch(undo)}
+function gotClaps(list){if(!list||!list.length)return;let seen;try{seen=JSON.parse(LS(IK)||'[]')}catch(e){seen=[]}const nw=list.filter(c=>!seen.includes(c.d+':'+c.k));if(!nw.length)return;LSS(IK,JSON.stringify(seen.concat(nw.map(c=>c.d+':'+c.k)).slice(-200)));
+ const names=[...new Set(nw.map(c=>c.n||'누군가'))];const who=names.slice(0,3).map(esc).join('·')+(names[0]==='누군가'&&names.length===1?'가':names.length>3?'님 등이':'님이');
+ const m=document.createElement('div');m.className='medal clapin';m.innerHTML='<div class="box"><div class="ic">👏</div><h2>박수 '+nw.length+'개를 받았어요!</h2><p><b style="color:var(--ink)">'+who+'</b> 박수를 보냈어요.</p><button class="share" style="background:var(--th);color:#fff">고마워요</button></div>';m.querySelector('button').onclick=()=>m.remove();document.body.appendChild(m)}
 function table(){const tabs=!ROOMS.length?'<div class="rk-h">🏆 오늘 전체 순위</div>':'<div class="rk-tabs">'+ROOMS.map(r=>'<button class="'+(TAB===r.id?'on':'')+'" onclick="RK2.tab(\''+r.id+'\')">'+esc(r.n)+'</button>').join('')+'<button class="'+(TAB==='ALL'?'on':'')+'" onclick="RK2.tab(\'ALL\')">🌏 전체</button></div>';
  const per='<div class="rk-per"><button class="'+(PER==='day'?'on':'')+'" onclick="RK2.per(\'day\')">오늘 순위</button><button class="'+(PER==='tot'?'on':'')+'" onclick="RK2.per(\'tot\')">누적 순위</button></div>';
  if(!B)return '<div class="rk">'+tabs+per+'<div class="rk-f">'+(busy?'순위 불러오는 중…':'순위를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요')+'</div></div>';
@@ -1103,7 +1112,7 @@ function share(){const r=PICK,d=new Date(Date.now()+9*3600e3);let t;
  try{navigator.clipboard.writeText(t).then(()=>toast('복사했어요. 단체방에 붙여 넣으세요'),()=>toast('길게 눌러 복사해 주세요'))}catch(e){}}
 function askMe(){PICK=null;modal('<h3>순위에 쓸 내 이름</h3><div class="rkm-why">전체 순위에 이 이름으로 나와요</div><input id="rkm-nm" class="me-in show" maxlength="10" placeholder="예: 김순자" value="'+esc(myName())+'"><button class="btn kakao" style="width:100%;margin-top:10px" onclick="RK2.setName(document.getElementById(\'rkm-nm\').value)">이 이름으로 정하기</button>')}
 function askWho(){PICK=null;const W=['엄마','아빠','할머니','할아버지','딸','아들','며느리','사위'];modal('<h3>순위에 누구로 나갈까요?</h3><div class="rkm-l">눌러서 골라 주세요</div><div class="chips">'+W.map(w=>'<button onclick="RK2.setName(\''+w+'\')">'+w+'</button>').join('')+'</div><div class="rkm-l">또는 직접 쓰기</div><input id="rkm-nm" class="me-in show" maxlength="10" placeholder="예: 김순자"><button class="btn kakao" style="width:100%;margin-top:10px" onclick="RK2.setName(document.getElementById(\'rkm-nm\').value)">이 이름으로 정하기</button>')}
-window.RK2={per:p=>{PER=p;paint()},askWho,hasName:()=>!!myName(),modal,askMe,paint,dev,link,open,close,newRoom,pickRoom,setName,tab:i=>{TAB=i;paint()},get:()=>call('get'),B:()=>B,rooms:()=>ROOMS};
+window.RK2={clap,per:p=>{PER=p;paint()},askWho,hasName:()=>!!myName(),modal,askMe,paint,dev,link,open,close,newRoom,pickRoom,setName,tab:i=>{TAB=i;paint()},get:()=>call('get'),B:()=>B,rooms:()=>ROOMS};
 // 기존 QRANK 를 새 순위로 바꾸기
 const _sv=QRANK.save;QRANK.save=function(id,s){try{_sv(id,s)}catch(e){}subAll()};
 QRANK.rows=function(){if(!B)return [];for(const r of ROOMS){const L=keepN(B.rooms&&B.rooms[r.id]);if(L.length>=2)return L.map(x=>({n:x.n,s:x.s,c:1,me:x.me,rank:x.rank}))}return []};
@@ -1113,7 +1122,7 @@ QRANK.send=function(){open('rank')};
 setTimeout(()=>{if(cur.end&&SK===String(TODAY)&&NEWJOIN){const r=ROOMS.find(x=>x.id===NEWJOIN);PICK=r;subAll()}else subAll()},0);
 })();</script>
 <script>(function(){try{if(cur.end||!QRANK.rows().length)return;const p=$("play");const d=document.createElement("div");d.id="hrk";d.className="hrk";d.innerHTML=QRANK.tableHTML()+'<div class="rk-wait">다 풀면 나도 순위에 들어가요 👇</div>';p.parentNode.insertBefore(d,p)}catch(e){}})();</script>
-<script src="game10.js?v=32"></script>
+<script src="game10.js?v=33"></script>
 <style>#home10{position:fixed;inset:0;z-index:40;background:var(--bg,#F6F1EA);overflow:auto;-webkit-overflow-scrolling:touch}#hrk,.intro{display:none!important}.rk-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.rk-tabs button{flex:1 1 30%}.big-send{width:100%;font-size:22px!important;min-height:64px;margin:14px 0 4px}.rk-sub{text-align:center;font-size:16px;color:#5F574E;margin-bottom:10px}#rkm{position:fixed;inset:0;z-index:60}.rkm-bg{position:absolute;inset:0;background:rgba(0,0,0,.45)}.rkm-box{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#FBF8F2;border-radius:22px 22px 0 0;padding:20px 16px 24px}.rkm-box h3{font-size:23px;margin:0 0 12px;text-align:center}.rkm-l{font-size:17px;font-weight:800;color:#5F574E;margin:12px 0 6px}.rkm-room{display:flex;justify-content:space-between;align-items:center;width:100%;font:inherit;background:#FFF8E6;border:2px solid #E8C45A;border-radius:14px;padding:14px;margin:6px 0;font-size:20px;color:#1F1D1A}.rkm-room small{font-size:16px;color:#A8461A;font-weight:800}.rkm-types{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rkm-types button{font:inherit;font-size:19px;font-weight:800;background:#fff;border:2px solid #E4DDD2;border-radius:14px;padding:14px 6px;color:#1F1D1A}.rkm-types i{font-style:normal;margin-right:6px}.rkm-x{display:block;width:100%;margin-top:14px;font:inherit;font-size:18px;font-weight:800;background:#EEE8DE;border:0;border-radius:14px;padding:14px;color:#1F1D1A}#rkm .me-in{margin-top:10px;width:100%}#rkm-new{display:none!important}#rkm-new.show{display:block!important}.rk-tabs button{font:inherit;font-size:18px;font-weight:900;padding:12px 4px;border-radius:12px;border:2px solid #E8C45A;background:#fff;color:#5C4A1E}.rk-tabs button.on{background:#A8461A;border-color:#A8461A;color:#fff}.rk-me{background:#fff;border-radius:12px;padding:12px;text-align:center;font-size:19px;margin-bottom:6px}.rk-me b{color:#A8461A}.rk-gap{text-align:center;font-size:22px;color:#5F574E;line-height:1}.achg div{font-size:16px!important}.achg small{font-size:16px!important}.achg .off{opacity:1!important;color:#5F574E!important;filter:grayscale(1)}
 .todayk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.todayk div{background:#fff;border-radius:16px;padding:12px 6px;text-align:center;font-size:17px;font-weight:800;line-height:1.35}.todayk i{display:block;font-style:normal;font-size:30px;margin-bottom:4px}.todayk small{display:block;font-size:16px;color:#5F574E;font-weight:700}</style>
 <script>
@@ -1241,7 +1250,7 @@ window.juiceDone=function(){const d=document.getElementById('done');if(!d)return
  d.querySelectorAll('.sum .marks span').forEach((s,i)=>{if(s.textContent.indexOf('🟩')<0)return;const dl=(parseFloat(s.style.animationDelay)||0)*1000+250;setTimeout(()=>{const [x,y]=ctr(s);burst(x,y,6,50);tone(784*Math.pow(2,i/12),0,.12,'triangle',.06)},dl)})};
 })();
 </script>
-<script src="voice.js?v=32"></script>
+<script src="voice.js?v=33"></script>
 <style>#bk b{display:none}.home-link{display:block!important;width:100%;font-size:20px!important;min-height:58px;margin:14px 0 0}.rk-per{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 0 10px;background:#EEE8DE;border-radius:12px;padding:4px}.rk-per button{font:inherit;font-size:18px;font-weight:900;border:0;border-radius:10px;padding:10px 4px;background:transparent;color:#5F574E}.rk-per button.on{background:#fff;color:#1F1D1A;box-shadow:0 1px 3px rgba(0,0,0,.15)}.rk-r .s small{font-size:16px;color:#5F574E;font-weight:700}.rk-name{display:block;width:100%;margin-top:10px;font:inherit;font-size:18px;font-weight:800;background:#fff;border:2px dashed #C9A54A;border-radius:14px;padding:14px;color:#5C4A1E}.rkm-why{text-align:center;font-size:17px;color:#5F574E;margin:-4px 0 10px}details.rec{margin-top:16px;background:#fff;border-radius:18px;padding:4px 14px}details.rec>summary{font-size:19px;font-weight:900;padding:14px 0;cursor:pointer;list-style:none}details.rec>summary::after{content:" ▾";color:#A8461A}details.rec[open]>summary::after{content:" ▴"}.intro{background:#FFF8E6;border:1.5px solid #E8C45A;border-radius:12px;padding:6px 10px;margin:0 0 8px;font-size:17px;white-space:nowrap;font-weight:800;text-align:center;color:#4A3B12}.fixok{color:#1d6b3a!important}#prog .seg{display:flex!important;gap:4px}#prog .seg i{flex:1;min-width:0}</style>
 <script>(function(){const dp=drawProg;drawProg=function(){dp();if(!cur.end&&!RM&&qi===0&&cur.a.length===0){const p=$('prog');if(p&&!p.querySelector('.intro'))p.insertAdjacentHTML('afterbegin','<div class="intro">오늘 '+N+'문제 · 3분 · 🎤 말로도 대답</div>')}};drawProg()})();</script>
 <style>/* 옳거니 메인 */
