@@ -8,5 +8,5 @@ function html(cur){const n=G.filter(g=>done(g[0])||g[0]===cur).length;const i=G.
  const nx=[...G.slice(i+1),...G.slice(0,i)].find(g=>!done(g[0])&&g[0]!==cur);
  const dots='<div class="qf-dots">'+G.map(g=>'<span class="'+((done(g[0])||g[0]===cur)?'on':'')+'">'+((done(g[0])||g[0]===cur)?'✓ ':'')+g[2].replace('오늘의 ','')+'</span>').join('')+'</div>';
  if(!nx)return '<div class="qf all">'+dots+'<b>🎉 오늘 세 판 다 푸셨어요!</b><small>내일 0시에 새 문제가 열려요</small></div>';
- return '<div class="qf">'+dots+'<div class="qf-t">오늘 '+n+' / 3판 · 다음 판도 이어서 풀어요</div><a class="qf-go" href="'+nx[4]+(T?'?test=1':'')+'" onclick="try{ev(\'next_game\',{to:\''+nx[0]+'\'})}catch(e){}"><span class="ic">'+nx[1]+'</span><span><b>▶ '+nx[2].replace('오늘의 ','')+' 이어서 풀기</b><small>'+nx[3]+'</small></span></a></div>'}
+ return '<div class="qf">'+dots+'<div class="qf-t">오늘 '+n+' / 3판 · 다음 판도 이어서 풀어요</div><a class="qf-go" href="'+nx[4]+(T?'?test=1':'')+'" onclick="try{ev(\'next_game\',{to:\''+nx[0]+'\'})}catch(e){}"><span class="ic">'+nx[1]+'</span><span><b>▶ '+nx[2].replace('오늘의 ','')+' 풀기</b><small>'+nx[3]+'</small></span></a></div>'}
 return {html,done};})();

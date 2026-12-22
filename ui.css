@@ -176,3 +176,4 @@ body.v3.sd #done small{font-size:16px!important}
 .qf-go b{display:block;font-size:22px;letter-spacing:-.02em}.qf-go small{display:block;font-size:16px;opacity:.95;font-weight:700;margin-top:2px}
 .qf.all{text-align:center}.qf.all b{display:block;font-size:22px;color:#5A3A00}.qf.all small{display:block;font-size:17px;color:#5E554B;margin-top:4px}
 .home-link{display:block;width:100%;margin-top:12px;min-height:52px;border:2px solid var(--line2);border-radius:16px;background:#fff;color:var(--ink);font-family:inherit;font-size:18px;font-weight:800;cursor:pointer}
+.qf-go b{white-space:nowrap}
