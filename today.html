@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>오늘의 문제 | 엄마는 몇 개 맞힐까?</title>
+<meta property="og:title" content="오늘의 문제 10문제">
+<meta property="og:description" content="갈수록 어려워지는 옛날 말·옛 물건 퀴즈. 엄마는 몇 개 맞힐까?">
+
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}if(new URLSearchParams(location.search).get('test')!=='1'){gtag('js',new Date());gtag('config','G-F0JPFSFYWG')}</script>
+<style>
+
+:root{--bg:#fbf8f2;--ink:#1f1d1a;--mut:#77706a;--line:#e4ddd2;--ok:#3a9d5d;--near:#d9a521;--no:#b9b2a8;--acc:#c8442f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:520px;margin:0 auto;padding:18px 18px 40px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+header h1{font-size:22px;margin:0;letter-spacing:-.02em}
+header small{display:block;font-size:13px;color:var(--mut);font-weight:600}
+body.big{zoom:1.2}
+.tools{display:flex;gap:6px;margin-left:auto}
+.ib{white-space:nowrap}
+.ib{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:15px;font-weight:700;cursor:pointer;color:var(--ink)}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 18px;font-size:25px;line-height:1.7;font-weight:700;text-align:center;word-break:keep-all}
+.blank{display:inline-flex;gap:4px;vertical-align:middle;margin:0 4px}
+.blank span{display:inline-flex;align-items:center;justify-content:center;width:38px;height:42px;border:2px dashed var(--acc);border-radius:8px;color:var(--acc);font-size:22px;background:#fff7f4}
+.blank.solved span{border-style:solid;border-color:var(--ok);background:#eef8f1;color:var(--ok)}
+.hints{margin:16px 0 6px;display:flex;flex-direction:column;gap:8px}
+.hint{background:#fff;border-left:5px solid var(--near);border-radius:8px;padding:10px 14px;font-size:17px;line-height:1.5}
+.hint b{color:var(--mut);font-size:14px;display:block}
+.rows{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.row{display:flex;gap:6px;justify-content:center;align-items:center}
+.row .n{width:26px;color:var(--mut);font-size:14px;font-weight:700}
+.cell{width:46px;height:50px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff}
+.cell.ok{background:var(--ok)}.cell.near{background:var(--near)}.cell.no{background:var(--no)}
+.cell.empty{background:#fff;border:2px solid var(--line)}
+.inrow{display:flex;gap:8px;margin-top:8px}
+input{flex:1;font-size:22px;padding:14px 14px;border-radius:12px;border:2px solid var(--ink);font-family:inherit;min-width:0}
+button.go{font-size:20px;font-weight:800;padding:0 22px;border-radius:12px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.left{text-align:center;color:var(--mut);font-size:16px;margin-top:10px;font-weight:600}
+.msg{text-align:center;font-size:16px;color:var(--acc);min-height:24px;margin-top:8px;font-weight:700}
+.done{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:20px;text-align:center;margin-top:16px}
+.done h2{margin:0 0 6px;font-size:26px}
+.done .mean{font-size:17px;color:var(--mut);margin:6px 0 14px;line-height:1.5}
+.share{width:100%;font-size:21px;font-weight:800;padding:16px;border-radius:12px;border:0;background:#fee500;color:#191600;cursor:pointer;margin-top:6px}
+.share.band{background:#06c755;color:#fff;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
+.stats div{font-size:13px;color:var(--mut)}.stats b{display:block;font-size:24px;color:var(--ink)}
+.next{font-size:16px;color:var(--mut);margin-top:12px}
+.next b{color:var(--ink);font-variant-numeric:tabular-nums}
+.dist{text-align:left;margin-top:10px}
+.dist div{display:flex;align-items:center;gap:6px;font-size:14px;margin:3px 0}
+.dist i{display:inline-block;height:18px;background:var(--no);border-radius:4px;min-width:18px;color:#fff;font-style:normal;font-size:12px;text-align:right;padding-right:5px;line-height:18px}
+.dist i.me{background:var(--ok)}
+.tmr{background:#f3efe6;border-radius:12px;padding:14px;margin:4px 0 12px;font-size:17px;font-weight:700}
+.tmr b{display:block;font-size:34px;font-variant-numeric:tabular-nums;margin:4px 0}
+.tmr span{font-size:15px;color:var(--mut)}
+.lib{display:block;margin-top:10px;padding:14px;border-radius:12px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-size:16px;line-height:1.5}
+.lib b{color:var(--acc);font-size:18px}
+.tbtn{display:block;margin-top:10px;padding:14px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:17px;border:2px solid var(--ink)}
+.how{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:18px;z-index:9}
+.how .box{background:#fff;border-radius:16px;padding:22px;max-width:440px;font-size:17px;line-height:1.65}
+.how h3{margin:0 0 8px;font-size:22px}
+.how .ex{display:flex;gap:5px;margin:6px 0}
+.how .ex .cell{width:36px;height:40px;font-size:19px}
+.sw{display:flex;gap:6px;margin-bottom:12px}.sw a{flex:1;text-align:center;padding:10px;border-radius:10px;border:2px solid var(--ink);font-weight:800;font-size:17px;text-decoration:none;color:var(--ink);background:#fff}.sw a.on{background:var(--ink);color:#fff}
+.hide{display:none!important}
+.share.bonus{background:var(--th,#3a9d5d);color:#fff;margin-top:8px}.share.bonus small{font-size:16px;opacity:.9;white-space:nowrap}.share.bonus{font-size:21px;padding:16px 8px}
+.bdone{background:#fff8e6;border:2px solid #efd99a;border-radius:14px;padding:14px;font-size:19px;font-weight:800;margin:8px 0;word-break:keep-all}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;font-size:16px;opacity:0;transition:.3s;pointer-events:none}
+
+/* 어르신용 큰 글씨 디자인 */
+:root{--mut:#55504a;--line:#d6cdbf;--acc:#b8361f}
+html,body{font-size:19px;line-height:1.6}
+.wrap{padding:16px 16px 48px}
+.sw a{font-size:20px;padding:13px 8px;border-radius:14px}
+header{border-bottom-width:3px;padding-bottom:12px;margin-bottom:20px}
+header h1{font-size:27px}
+header small{font-size:16px;color:var(--mut)}
+.tools{gap:8px;width:100%;margin-left:0}
+.ib{flex:1;font-size:18px;padding:12px 6px;border:2px solid var(--line);border-radius:12px;min-height:50px}
+.q{font-size:30px;padding:26px 16px;border:2px solid var(--line);border-radius:18px;line-height:1.6}
+.who{font-size:19px;color:var(--mut)}.who b{font-size:24px}
+.blank span{width:44px;height:50px;font-size:26px;border-width:3px}
+.blank span.ch{color:#a9604c;font-size:23px;font-weight:800}
+.long .blank span{width:38px;height:46px;font-size:22px}
+.hint{font-size:20px;padding:14px 16px;border-left-width:6px;line-height:1.55}
+.hint b{font-size:16px;margin-bottom:2px}
+.chs button{font-size:23px;padding:16px 6px;min-height:60px}
+.cell{width:52px;height:56px;font-size:27px;border-radius:10px}
+.long .cell{width:42px;height:50px;font-size:23px}
+.row .n{font-size:16px}
+input{font-size:24px;padding:16px;border-width:3px;border-radius:14px}
+input::placeholder{color:#8c857d}
+button.go{font-size:23px;padding:0 24px;border-radius:14px;min-height:62px}
+.left{font-size:19px;color:var(--mut)}
+.msg{font-size:20px;min-height:30px}
+.done{padding:22px 16px;border-width:3px;border-radius:18px}
+.done h2{font-size:30px}
+.done .mean{font-size:20px;color:var(--mut)}
+.tmr{font-size:20px}.tmr b{font-size:40px}.tmr span{font-size:18px}
+.share{font-size:23px;padding:18px;border-radius:14px}
+.lib,.tbtn{font-size:19px;padding:16px;border-radius:14px}.lib b{font-size:21px}
+.stats div{font-size:16px}.stats b{font-size:28px}
+.dist{display:none}
+.done,.done *,.hint,.left,.msg{word-break:keep-all}
+.how .box{font-size:20px;line-height:1.7;max-height:90vh;overflow:auto}.how h3{font-size:26px}
+.toast{font-size:19px;padding:14px 20px}
+
+/* 맞힘 효과 */
+@keyframes flipIn{0%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+@keyframes popIn{0%{transform:translate(-50%,-50%) scale(.2) rotate(-12deg);opacity:0}55%{transform:translate(-50%,-50%) scale(1.15) rotate(3deg);opacity:1}75%{transform:translate(-50%,-50%) scale(.95)}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes fadeOut{to{opacity:0;transform:translate(-50%,-60%) scale(1.05)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
+@keyframes rise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.blank.solved span{animation:flipIn .45s ease-out both}
+.blank.solved span:nth-child(2){animation-delay:.12s}.blank.solved span:nth-child(3){animation-delay:.24s}.blank.solved span:nth-child(4){animation-delay:.36s}.blank.solved span:nth-child(5){animation-delay:.48s}
+.stamp{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);text-align:center;z-index:20;background:var(--ok);color:#fff;font-size:44px;font-weight:900;padding:18px 34px;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.25);white-space:nowrap;animation:popIn .6s cubic-bezier(.2,.9,.3,1.2) both, fadeOut .5s ease-in 1.6s forwards;pointer-events:none}
+.stamp small{display:block;font-size:20px;font-weight:700;text-align:center;opacity:.95}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:19}
+.shake{animation:shake .45s}
+.done.rise{animation:rise .6s ease-out both}
+@media (prefers-reduced-motion:reduce){.blank.solved span,.stamp,.done.rise{animation:none}}
+
+/* 출석 보상 */
+.att{background:#fff8e6;border:2px solid #efd99a;border-radius:16px;padding:14px 12px;margin:4px 0 12px}
+.att h3{margin:0 0 10px;font-size:21px}
+.board{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.board div{aspect-ratio:1;border-radius:50%;border:2px dashed #d9c48a;display:flex;align-items:center;justify-content:center;font-size:14px;color:#b5a26a;font-weight:800;background:#fff}
+.board div.on{border:3px solid var(--acc);color:var(--acc);background:#fff1ec;font-size:15px;transform:rotate(-8deg)}
+.board div.new{animation:thump .7s cubic-bezier(.2,.9,.3,1.3) .3s both}
+@keyframes thump{0%{transform:scale(2.6) rotate(-30deg);opacity:0}60%{transform:scale(.9) rotate(-6deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}
+.nextb{font-size:18px;margin-top:10px;color:var(--mut)}.nextb b{color:var(--ink)}
+.badges{display:flex;justify-content:space-between;margin-top:10px}
+.badges div{flex:1;text-align:center;font-size:13px;color:var(--mut);font-weight:700}
+.badges span{display:block;font-size:30px;filter:grayscale(1);opacity:.3}
+.badges .got span{filter:none;opacity:1}.badges .got{color:var(--ink)}
+.medal{position:fixed;inset:0;background:rgba(20,15,5,.6);display:flex;align-items:center;justify-content:center;z-index:30;padding:20px}
+.medal .box{background:#fff;border-radius:22px;padding:26px 20px;text-align:center;max-width:360px;width:100%;animation:popBox .55s cubic-bezier(.2,.9,.3,1.25) both}
+.medal .ic{font-size:92px;line-height:1.1;animation:spinIn 1s ease-out both}
+.medal h2{font-size:30px;margin:8px 0 4px}.medal p{font-size:20px;margin:0 0 16px;color:var(--mut);word-break:keep-all}
+@keyframes popBox{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes spinIn{0%{transform:rotateY(0) scale(.3)}70%{transform:rotateY(720deg) scale(1.15)}100%{transform:rotateY(720deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.board div.new,.medal .box,.medal .ic{animation:none}}
+
+/* 문제 종류별 색 */
+body.th-s{--th:#1d6b57;--thl:#e6f3ee;--thm:#bfe0d3}
+body.th-t{--th:#a8285f;--thl:#fbe9f0;--thm:#f1c2d6}
+html,body.th-s,body.th-t{background:var(--thl)}
+.sw{gap:8px}
+.sw a{display:flex;align-items:center;justify-content:center;gap:6px;font-size:21px;padding:14px 6px;border-width:3px}
+.sw a.s{border-color:#1d6b57;color:#1d6b57}.sw a.t{border-color:#a8285f;color:#a8285f}
+.sw a.s.on{background:#1d6b57;color:#fff}.sw a.t.on{background:#a8285f;color:#fff}
+.sw a:not(.on){opacity:.85}
+.sw a i{font-style:normal;font-size:20px}
+.sw a{white-space:nowrap;font-size:19px;gap:4px;padding:13px 4px;min-width:0}
+.board{grid-template-columns:repeat(7,minmax(0,1fr))}.board div{min-width:0;font-size:13px}.board div.on{font-size:13px}.badges div{min-width:0}
+body.big .sw a{font-size:16px;padding:12px 2px}body.big .sw a i{font-size:16px}
+.kind{display:flex;align-items:center;gap:12px;background:var(--th);color:#fff;border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.kind i{font-style:normal;font-size:40px;line-height:1}
+.kind b{display:block;font-size:28px;letter-spacing:-.02em}
+.kind small{display:block;font-size:16px;opacity:.9;font-weight:600}
+header{border-bottom-color:var(--th)}
+header h1{display:none}
+.q{border-color:var(--thm);border-width:3px;background:#fff}
+button.go{background:var(--th)}
+input{border-color:var(--th)}
+.done{border-color:var(--th)}
+
+/* 100일 상장 */
+.cert{position:fixed;inset:0;background:rgba(20,15,5,.7);display:flex;align-items:center;justify-content:center;z-index:40;padding:14px}
+.cert .box{background:#fff;border-radius:20px;padding:18px 16px;width:100%;max-width:420px;max-height:94vh;overflow:auto;text-align:center}
+.cert h3{margin:0 0 6px;font-size:24px}.cert p{margin:0 0 12px;font-size:18px;color:var(--mut);word-break:keep-all}
+.cert input{width:100%;text-align:center;font-size:24px;margin-bottom:10px}
+.cert img{width:100%;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.2);margin:6px 0 10px}
+.trotad{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:#fde8f0;border:3px solid #a8285f;border-radius:18px;padding:10px 8px 12px;margin:0 0 10px;text-decoration:none;color:#7a1b44;box-shadow:0 4px 0 #a8285f;word-break:keep-all}
+.trotad b{font-size:23px;line-height:1.2;white-space:nowrap}.trotad small{font-size:19px;color:#8a4a66;font-weight:700}
+.twokind{background:#fdf3e1;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:18px;word-break:keep-all;line-height:1.5}
+.att .badges>div{font-size:16px!important}
+body.big .trotad b{font-size:23px!important}body.big .trotad small{font-size:18px!important;white-space:nowrap}.trotad small{white-space:nowrap}
+body.big .kind{padding-top:10px!important;padding-bottom:10px!important}
+.ret{display:grid;gap:8px;margin:0 0 12px}.ret a,.ret summary{display:block;background:#fff;border:2px solid var(--th,#3a9d5d);color:var(--ink,#222);border-radius:14px;padding:14px 10px;font-size:19px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;list-style:none}.ret summary::-webkit-details-marker{display:none}.ret details[open] summary{border-radius:14px 14px 0 0}.ret ol{margin:0;background:#fff;border:2px solid var(--th,#3a9d5d);border-top:0;border-radius:0 0 14px 14px;padding:12px 14px 12px 34px;font-size:18px;line-height:1.6;text-align:left;word-break:keep-all}.ret .g{font-size:16px;border-width:1px;padding:10px;font-weight:700}.tz{display:block;margin-top:10px;padding-top:10px;border-top:1px dashed #cfc6b0;font-size:18px;word-break:keep-all}.bnote{display:block;margin-top:6px;color:var(--th,#3a9d5d);font-weight:800}
+
+/* 오늘의 옛날 말 */
+body.th-y{--th:#8a4b14;--thl:#fbf1e4;--thm:#ecd2b0;background:var(--thl)}
+.sw a.y{border-color:#8a4b14;color:#8a4b14}.sw a.y.on{background:#8a4b14;color:#fff}
+.sw a{font-size:17px}
+.dare{background:#fff;border:3px dashed var(--acc);border-radius:16px;padding:14px;margin:0 0 14px;font-size:20px;font-weight:800;text-align:center;word-break:keep-all;line-height:1.5}
+.dare small{display:block;font-size:17px;color:var(--mut);font-weight:700}
+.steps{display:flex;gap:6px;margin:0 0 12px}
+.steps div{flex:1;text-align:center;border-radius:12px;padding:8px 2px;font-size:16px;font-weight:800;background:#fff;border:2px solid var(--line);color:var(--mut);white-space:nowrap}
+.steps div.on{background:var(--th);border-color:var(--th);color:#fff}
+.steps div.ok{border-color:var(--th);color:var(--th)}
+.qno{font-size:17px;color:var(--mut);font-weight:700;text-align:center;margin:0 0 6px}
+.qc{background:#fff;border:3px solid var(--thm);border-radius:18px;padding:20px 14px;text-align:center;word-break:keep-all}
+.qc .w{font-size:40px;font-weight:900;color:var(--th);letter-spacing:-.02em;line-height:1.25}
+.qc .p{font-size:24px;font-weight:800;line-height:1.5}
+.qc .d{font-size:23px;font-weight:700;line-height:1.55}
+.opts{display:grid;gap:10px;margin:14px 0 0}
+.opts button{font-family:inherit;text-align:left;font-size:21px;font-weight:700;line-height:1.4;padding:15px 14px;min-height:62px;border-radius:14px;border:3px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;word-break:keep-all;display:flex;gap:10px;align-items:center}
+.opts button i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;background:var(--thl);color:var(--th);display:flex;align-items:center;justify-content:center;font-weight:900}
+.opts button.right{border-color:var(--ok);background:#eaf7ef}.opts button.right i{background:var(--ok);color:#fff}
+.opts button.wrong{border-color:var(--acc);background:#fdecea}.opts button.wrong i{background:var(--acc);color:#fff}
+.opts button:disabled{cursor:default}
+.note{margin:12px 0 0;background:#fff8e6;border-left:6px solid var(--near);border-radius:10px;padding:12px 14px;font-size:19px;line-height:1.55;word-break:keep-all}
+.note b{display:block;font-size:21px}
+.nextq{display:block;width:100%;margin-top:12px;font-family:inherit;font-size:23px;font-weight:900;padding:17px;border:0;border-radius:14px;background:var(--th);color:#fff;cursor:pointer}
+.big1{font-size:56px;font-weight:900;color:var(--th);line-height:1.1;margin:4px 0}
+.grade{font-size:24px;font-weight:900;margin:0 0 4px}
+.marks{font-size:30px;letter-spacing:2px;margin:6px 0 10px}
+.vs{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--thl);border-radius:14px;padding:12px;margin:8px 0 12px;font-size:20px;font-weight:800}
+.vs b{display:block;font-size:40px;color:var(--th)}
+.vs .x{font-size:26px;color:var(--mut)}
+.duel{background:#fff;border:3px solid var(--th);border-radius:16px;padding:14px;margin:12px 0;text-align:center;word-break:keep-all}
+.duel h3{margin:0 0 6px;font-size:23px}
+.duel p{margin:0 0 10px;font-size:18px;color:var(--mut)}
+.duel input{width:100%;text-align:center;font-size:22px;padding:12px;border:3px solid var(--line);border-radius:12px;margin-bottom:8px}
+.rev{text-align:left;margin:8px 0 12px}
+.rev summary{font-size:20px;font-weight:800;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;list-style:none;text-align:center}
+.rev ol{margin:8px 0 0;padding-left:28px;font-size:18px;line-height:1.55}
+.rev li{margin-bottom:6px}.rev li b{color:var(--th)}
+/* 첫 화면에 보기 4개 */
+body.th-y .wrap{padding-top:10px}body.th-y .sw{margin-bottom:8px}body.th-y .sw a{padding:9px 4px}
+body.th-y .kind{padding:9px 14px;margin-bottom:8px}body.th-y .kind i{font-size:30px}body.th-y .kind b{font-size:24px}body.th-y .kind small{font-size:15px;word-break:keep-all}
+body.th-y header{border:0;margin:0 0 8px;padding:0;flex-wrap:nowrap}body.th-y header small{font-size:15px;white-space:nowrap}body.th-y .tools{width:auto;margin-left:auto}body.th-y .ib{min-height:42px;padding:6px 12px;font-size:17px;flex:none}
+body.th-y .steps{margin-bottom:8px}body.th-y .steps div{padding:6px 2px;font-size:15px}body.th-y .qno{margin-bottom:4px;font-size:16px}
+body.th-y .qc{padding:14px 12px}body.th-y .qc .p{font-size:22px}body.th-y .qc .w{font-size:38px}body.th-y .qc .d{font-size:22px}
+body.th-y.big .kind{display:none}body.th-y.big .sw a{padding:7px 2px}body.th-y.big .qc{padding:10px}body.th-y.big .qc .w{font-size:34px}body.th-y.big .steps div{font-size:14px}body.th-y.big .opts button{min-height:52px;padding:9px 10px}body.th-y.big .opts{gap:6px}
+body.th-y .opts{gap:8px;margin-top:10px}body.th-y .opts button{min-height:58px;padding:12px}
+
+/* 효과 다시 넣기 */
+.stamp.bad{background:var(--acc);font-size:38px}
+.combo{position:fixed;left:50%;top:24%;transform:translateX(-50%);z-index:21;background:#ff7a1a;color:#fff;font-size:24px;font-weight:900;padding:10px 20px;border-radius:30px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:popIn2 .5s cubic-bezier(.2,.9,.3,1.3) both,fadeOut2 .4s ease-in 1.5s forwards;pointer-events:none}
+@keyframes popIn2{from{transform:translateX(-50%) scale(.3);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+@keyframes fadeOut2{to{opacity:0;transform:translateX(-50%) translateY(-20px)}}
+.opts button.right{animation:pulse .6s ease-out}
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
+.note{animation:rise .45s ease-out both}
+.clear{position:fixed;inset:0;background:rgba(40,20,5,.65);display:flex;align-items:center;justify-content:center;z-index:30;padding:20px}
+.clear .box{background:#fff;border-radius:24px;padding:26px 20px;text-align:center;max-width:360px;width:100%;animation:popBox .55s cubic-bezier(.2,.9,.3,1.25) both}
+.clear .ic{font-size:84px;line-height:1.1;animation:spinIn 1s ease-out both}
+.clear h2{font-size:32px;margin:6px 0 2px;color:var(--th)}.clear p{font-size:21px;margin:0 0 16px;font-weight:700;word-break:keep-all}
+.clear .lv{display:inline-block;background:var(--th);color:#fff;border-radius:12px;padding:4px 12px;font-size:22px;font-weight:900;margin:2px 0 14px}
+.big1{animation:popBox .6s cubic-bezier(.2,.9,.3,1.3) both}
+.marks span{display:inline-block;animation:thump .5s cubic-bezier(.2,.9,.3,1.3) both}
+@media (prefers-reduced-motion:reduce){.combo,.opts button.right,.note,.clear .box,.clear .ic,.big1,.marks span{animation:none}}
+
+/* 다시 오게 만드는 장치 */
+.retry{background:#fff1ec;border:3px solid var(--acc);color:var(--acc)!important}
+.frz{display:inline-block;background:#e8f1fb;border:2px solid #7aa7d9;color:#2c5d93;border-radius:20px;padding:3px 10px;font-size:16px;font-weight:800;margin-top:6px}
+.dex{background:#fff;border:3px solid var(--thm);border-radius:16px;padding:14px 10px;margin:12px 0}
+.dex h3{margin:0 0 4px;font-size:22px}.dex .bar{height:14px;background:#f1e6d6;border-radius:7px;overflow:hidden;margin:6px 4px 10px}.dex .bar i{display:block;height:100%;background:var(--th);border-radius:7px}
+.dexg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.dexg div{border-radius:9px;padding:7px 2px;font-size:14px;font-weight:800;text-align:center;word-break:keep-all;line-height:1.25;min-height:40px;display:flex;align-items:center;justify-content:center}
+.dexg .on{background:var(--thl);color:var(--th);border:2px solid var(--thm);cursor:pointer}.dexg .off{background:#f3f0eb;color:#b8b0a5;border:2px dashed #d8d0c4}
+.dexg .new{animation:thump .6s cubic-bezier(.2,.9,.3,1.3) .4s both;background:#fff3c4;border-color:#e0b93a}
+.ach{background:#fff;border:3px solid var(--line);border-radius:16px;padding:14px 10px;margin:12px 0}
+.ach h3{margin:0 0 8px;font-size:22px}
+.achg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.achg div{border-radius:12px;padding:8px 4px;text-align:center;font-size:14px;font-weight:800;line-height:1.3;word-break:keep-all}
+.achg div span{display:block;font-size:30px}
+.achg .on{background:#fff8e6;border:2px solid #efd99a}.achg .off{background:#f6f3ee;border:2px dashed #d8d0c4;color:#9a9188}.achg .off span{filter:grayscale(1);opacity:.35}
+.achg small{display:block;font-size:13px;font-weight:700;color:var(--mut)}
+.peek{background:#2b2118;color:#fff;border-radius:16px;padding:16px;margin:12px 0;text-align:center;word-break:keep-all}
+.peek b{display:block;font-size:34px;color:#ffd27a;margin:4px 0}.peek small{font-size:17px;opacity:.85}
+.alarm{display:block;margin-top:10px;padding:13px;border-radius:12px;background:#fff;color:#2b2118;text-decoration:none;font-weight:800;font-size:18px}
+.ytb{display:block;margin-top:10px;background:#ff0033;color:#fff!important;text-decoration:none;font-weight:900;font-size:19px;text-align:center;padding:12px;border-radius:12px}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="ui.css?v=7">
+</head>
+<body class="th-y v3">
+<div class="wrap">
+ <div class="appbar"><button class="bk" id="bk" onclick="goHome()" aria-label="처음 화면으로"><b>‹</b>처음</button><div class="tt" id="tt">오늘의 옛날 말<small id="ts"></small></div><span class="pill fire" id="fire" aria-label="연속 출석">🔥 0</span><button class="pill" id="bigBtn2" onclick="toggleBig()" >글자 크게</button></div>
+ <div class="prog" id="prog"></div>
+ <nav class="sw"><a href="./" class="s" onclick="return keepTest(this)"><i>📜</i>속담</a><a href="trot2.html" class="t" onclick="return keepTest(this)"><i>🎵</i>트로트</a><a href="yetmal.html" class="y on" onclick="return keepTest(this)"><i>🏮</i>옛날 말</a></nav>
+ <div class="kind"><i>🏮</i><div><b>오늘의 문제</b><small>옛날 말·속담·트로트 10문제 · 누르기만 하면 돼요</small></div></div>
+ <div id="dare"></div>
+ <header><div><h1>오늘의 옛날 말</h1><small id="no"></small></div><div class="tools"><button class="ib" onclick="speak()">듣기</button><button class="ib" id="bigBtn" onclick="toggleBig()">글자 크게</button></div></header>
+ <div id="play">
+  <div class="steps" id="steps"></div>
+  <div class="qno" id="qno"></div>
+  <div class="qc" id="qc"></div>
+  <div class="opts" id="opts"></div>
+  <div id="after"></div>
+ </div>
+ <div class="done hide" id="done"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+// 오늘의 옛날 말 문제 은행 (2026-12-22)
+// W = 옛날 말 [낱말, 뜻, 한 줄 풀이]  T = 옛 물건 [이름, 설명, 한 줄 풀이]
+// 하루 한 판: 1단계 WE+TE, 2단계 WM+TM, 3단계 WH+TH (같은 번호끼리)
+const WE=[
+["마실","이웃에 놀러 가는 일","\"마실 다녀올게\"의 그 마실이에요."],
+["고뿔","감기","\"고뿔 들었다\"는 감기에 걸렸다는 말이에요."],
+["주전부리","때 없이 군것질을 하는 일","끼니 사이에 이것저것 집어 먹는 것이에요."],
+["곳간","곡식이나 물건을 넣어 두는 창고","\"광에서 인심 난다\"는 속담도 있지요(광은 곳간이에요)."],
+["아궁이","방이나 솥에 불을 때려고 낸 구멍","여기에 장작을 넣어 밥도 짓고 방도 데웠어요."],
+["부뚜막","아궁이 위 솥을 걸어 놓은 평평한 자리","\"부뚜막의 소금도 집어넣어야 짜다\"는 속담이 있어요."],
+["반짇고리","바늘·실·골무를 담아 두는 그릇","어머니 바느질 상자가 바로 반짇고리예요."],
+["툇마루","방 바깥쪽에 덧붙여 놓은 좁은 마루","볕 좋은 날 앉아 콩 고르던 자리예요."],
+["뒷간","변소(화장실)","\"뒷간과 사돈집은 멀어야 한다\"는 속담이 있어요."],
+["새참","일하다가 쉬면서 먹는 음식","들일하다 먹는 국수와 막걸리가 새참이에요."],
+["장날","정해진 날마다 장이 서는 날","보통 닷새마다 서던 날. \"가는 날이 장날\""],
+["설빔","설을 맞아 새로 장만한 옷이나 신","설날 아침 아이들이 새로 입고 뽐내던 옷"],
+["섣달","음력으로 한 해의 맨 끝 달","동짓달 다음 달. 한 해를 마무리하던 때"],
+["그믐","음력으로 그달의 마지막 날","달이 보이지 않는 날. 그믐밤은 캄캄했지요"],
+["아랫목","방에서 아궁이 가까운 쪽 바닥","가장 따뜻해서 어른 자리, 밥그릇도 묻어 두던 곳"],
+["사랑방","바깥주인이 지내며 손님을 맞던 방","동네 남자들이 모여 이야기꽃을 피우던 방"],
+["군불","방을 덥히려고만 아궁이에 때는 불","밥 짓는 불이 아니라 방 데우려 따로 때던 불"],
+["누룽지","솥 바닥에 눌어붙은 밥","박박 긁어 먹던 고소한 간식거리"],
+["숭늉","밥 푼 솥에 물을 부어 데운 물","밥 먹고 마시던 구수한 물. \"우물에 가 숭늉 찾는다\""],
+["꼬까옷","알록달록 곱게 만든 아이의 옷","아이 말로 고운 옷. 명절에 입히던 옷"],
+["쌈짓돈","쌈지에 넣어 둔 적은 돈","할머니가 손주 몰래 쥐여 주던 작은 돈"],
+["새색시","갓 결혼한 여자를 이르는 말","시집온 지 얼마 안 되어 수줍던 새댁"],
+["시집살이","시집에 들어가 살림을 하는 일","시부모 모시고 살며 고생하던 그 시절의 삶"],
+["친정","결혼한 여자의 부모가 사는 집","시집간 딸이 늘 그리워하던 부모님 댁"],
+["서당","예전에 한문을 가르치던 곳","\"서당 개 삼 년이면 풍월을 읊는다\""],
+["훈장","글방에서 아이들을 가르치던 선생","서당에서 회초리 들고 천자문을 가르치던 분"],
+["머슴","남의 집 농사일을 해 주던 일꾼","한 해 품삯을 받고 부잣집에 살며 일하던 사내"],
+["나무꾼","산에서 땔감을 해 오던 사람","산에서 나무를 해 지고 오던 사람. 옛이야기 단골"],
+["김매기","논밭의 잡초를 뽑아 주는 일","뙤약볕 아래 호미 들고 풀을 뽑던 고된 일"],
+["모내기","모를 논으로 옮겨 심는 일","온 동네가 모여 줄 맞춰 심던 봄철 농사일"],
+["타작","곡식을 떨어 낟알을 거두는 일","가을에 벼·보리 이삭을 털어 알곡을 거두던 일"],
+["한나절","하룻낮의 반쯤 되는 동안","\"그 일 하느라 한나절이 걸렸네\"처럼 쓰는 말"],
+["빨래터","냇가에 마련해 둔 옷 씻는 곳","아낙들이 방망이 두드리며 수다 떨던 자리"],
+["마중","오는 사람을 나가서 맞이하는 일","\"아버지 오신다, 마중 나가자\" 하던 말"],
+["배웅","떠나는 손님을 따라 나가 보내는 일","동구 밖까지 따라 나가 손 흔들어 보내던 일"],
+["품팔이","품삯을 받고 남의 일을 하는 일","남의 집 일을 거들고 삯을 받아 살림하던 일"],
+["윷놀이","가락 네 짝을 던져 말을 옮기는 놀이","도·개·걸·윷·모, 설날 온 가족이 하던 놀이"],
+["널뛰기","긴 판 양 끝에서 번갈아 뛰는 놀이","설·단오에 여자들이 담 너머 보려 뛰던 놀이"],
+["씨암탉","알을 받으려고 따로 기르는 어미 닭","\"사위 오면 씨암탉 잡는다\"는 말로 유명"],
+["세배","설에 웃어른께 인사로 하는 절","절 올리고 덕담과 세뱃돈을 받던 설날 아침"],
+["성묘","조상의 산소를 찾아가 돌보는 일","설·추석·한식에 산소에 가서 풀 베고 절하던 일"],
+["차례","명절 낮에 조상께 지내는 제사","설과 추석 아침 차례상을 차려 지내는 제사"],
+["단오","음력 오월 초닷새의 명절","창포물에 머리 감고 그네 뛰고 씨름하던 날"],
+["대보름","음력 정월 보름날을 이르는 말","부럼 깨고 오곡밥 먹고 달맞이하던 날"],
+["엿장수","엿을 팔며 마을을 돌던 사람","가위 철컥이며 헌 고무신과 엿을 바꿔 주던 사람"],
+["동무","늘 친하게 어울리는 사람","\"동무들아 놀자\" 하던 어릴 적 친구를 이르는 말"],
+["진지","'밥'을 높여 이르는 말","\"할아버지, 진지 잡수세요\" 하고 여쭙던 말"],
+["행주치마","부엌일 할 때 덧입는 작은 치마","어머니가 늘 허리에 두르고 손을 닦던 치마"],
+["곗돈","모임에 들어 다달이 붓는 돈","동네 아주머니들이 모아 차례로 타 가던 돈"],
+["외상","값을 나중에 치르기로 하고 사는 일","\"외상이면 소도 잡아먹는다\"는 말이 있지요"],
+["흥정","값을 정하려고 서로 의논하는 일","\"흥정은 붙이고 싸움은 말리랬다\""],
+["사돈","혼인한 두 집안끼리 서로 이르는 말","\"사돈 남 말 하네\"라는 말로도 자주 쓰임"]
+];
+const WM=[
+["고샅","시골 마을의 좁은 골목길","\"고샅길\"이라고도 해요."],
+["삯","일을 해 주고 받는 돈이나 물건","품삯, 뱃삯, 찻삯의 그 삯이에요."],
+["품앗이","힘든 일을 서로 거들며 품을 주고받는 일","오늘 우리 모내기, 내일 너희 모내기."],
+["보릿고개","묵은 곡식은 떨어지고 보리는 아직 여물지 않은 봄철","먹을 것이 가장 귀하던 때예요."],
+["시렁","물건을 얹어 두려고 벽에 건너질러 놓은 긴 나무","방 벽 위쪽에 이불이나 바구니를 얹었어요."],
+["뒤주","쌀 같은 곡식을 담아 두는 나무 궤","쌀독 대신 쓰던 큰 나무 상자예요."],
+["동냥","돌아다니며 돈이나 먹을 것을 비는 일","\"동냥은 안 주고 쪽박만 깬다\"는 속담이 있어요."],
+["해거름","해가 질 무렵","해거름에 소 몰고 집에 오던 때예요."],
+["에누리","물건값을 깎는 일","\"좀 에누리해 주세요\" 하며 값을 깎았지요."],
+["데릴사위","처가에서 데리고 사는 사위","장가들어 처가살이하는 사위예요."],
+["들밥","논밭에서 일하다가 그 자리에서 먹는 밥","광주리에 이고 논두렁까지 내가던 점심밥"],
+["두레","농사일을 함께 하려 만든 마을 조직","바쁜 철에 마을 사람들이 모여 함께 일하던 모임"],
+["보부상","봇짐장수와 등짐장수를 이르는 말","전국 장터를 돌며 물건을 팔던 옛 장사꾼"],
+["방물장수","여자 용품을 팔러 다니던 장수","분·빗·바늘 같은 것을 이고 집집이 다니던 장수"],
+["소작","남의 땅을 빌려 농사짓는 일","땅 주인에게 소출 일부를 바치고 짓던 농사"],
+["바깥양반","집안의 남자 주인을 이르는 말","아내가 남에게 남편을 \"우리 바깥양반\"이라 하던 말"],
+["맏며느리","맏아들의 아내를 이르는 말","제사와 집안 살림을 도맡던 큰며느리"],
+["동서","시아주버니나 시동생의 아내","형제의 아내끼리 서로 부르는 사이"],
+["상투","장가든 남자가 머리를 틀어 맨 것","정수리에 머리를 감아올리고 망건·갓을 쓰던 차림"],
+["댕기","땋은 머리 끝에 드리는 헝겊이나 끈","처녀가 길게 땋은 머리에 매던 빨간 천"],
+["비녀","쪽 찐 머리가 풀리지 않게 꽂는 것","시집간 여자가 쪽머리에 꽂던 장신구"],
+["삼짇날","음력 삼월 초사흗날","강남 갔던 제비가 돌아온다는 봄날"],
+["한식","동지 뒤 백오일째 되는 명절","불을 피우지 않고 찬 음식을 먹으며 성묘하던 날"],
+["백중","음력 칠월 보름에 쉬며 놀던 날","김매기를 마친 머슴들이 하루 쉬며 놀던 날"],
+["까치설","설날의 전날인 섣달그믐날","\"까치까치 설날은 어저께고요\" 노래 속 그날"],
+["괴나리봇짐","먼 길 떠날 때 어깨에 메는 작은 보따리","과거 보러 가는 선비가 메고 가던 보따리"],
+["천렵","냇물에서 고기잡이를 하는 일","여름날 냇가에서 고기 잡아 매운탕 끓이던 놀이"],
+["쥐불놀이","정월에 논둑·밭둑에 불을 놓는 놀이","깡통에 불 담아 빙빙 돌리던 정월 놀이"],
+["자치기","막대로 나무토막을 쳐 보내는 놀이","작은 막대를 쳐서 멀리 보내고 자로 재던 놀이"],
+["고누","말밭을 그려 놓고 말을 겨루는 놀이","땅바닥에 금 긋고 돌멩이로 두던 놀이"],
+["폐백","신부가 시부모께 올리는 대추·포","혼례 뒤 대추·밤을 올리고 큰절하던 예식"],
+["사주단자","혼인 전 신랑 생년월일시를 적어 보낸 종이","혼인이 정해지면 보자기에 싸서 보내던 것"],
+["민며느리","며느리 삼으려 어려서 데려다 기르던 아이","어린 나이에 시집에 들어가 자라던 며느리"],
+["행랑채","대문간 곁에 있는 집채","대갓집 대문 옆, 하인들이 지내던 집"],
+["부럼","대보름 새벽에 깨무는 딱딱한 열매","땅콩·호두를 깨물며 부스럼 막기를 빌던 풍속"],
+["더위팔기","대보름날 남에게 여름 탈을 넘기는 풍속","이름 불러 대답하면 \"내 더위 사 가라!\" 하던 장난"],
+["달포","한 달이 조금 넘는 동안","\"달포 만에 고향에 다녀왔다\"처럼 쓰는 말"],
+["이레","일곱 날을 이르는 말","아기 낳고 첫 이레, 세이레 지나면 금줄을 걷었지요"],
+["글피","모레의 다음 날을 이르는 말","오늘·내일·모레·글피, 사흘 뒤가 바로 이날"],
+["볼멘소리","서운하거나 성나서 퉁명스럽게 하는 말","\"왜 나만 시켜요\" 하고 툴툴대는 말투"],
+["너스레","수다스럽게 떠벌려 늘어놓는 말이나 짓","\"너스레 그만 떨고 일이나 해\"처럼 쓰는 말"],
+["끝물","그해 맨 나중에 나는 과일이나 채소","철 끝에 나와 값은 싸고 맛은 덜하던 것"],
+["주막","길가에서 밥과 술을 팔고 재워 주던 집","나그네가 국밥 먹고 하룻밤 묵어 가던 곳"],
+["돌잡이","아기 생일상의 물건을 골라잡게 하는 일","실을 잡으면 오래 살고 붓을 잡으면 공부 잘한다던 풍속"],
+["기별","다른 곳에 있는 사람에게 소식을 전함","\"도착하면 기별해라\" 하던 말. 요즘 말로 연락"],
+["뒷배","뒤에서 남몰래 보살펴 주는 일","\"든든한 뒷배가 있다\", 뒤를 봐주는 힘"],
+["갈무리","물건을 잘 정리해 간수하는 일","가을걷이한 곡식을 곳간에 잘 넣어 두던 일"],
+["우수리","물건값을 치르고 거슬러 받는 잔돈","\"우수리는 됐소\" 하며 잔돈을 안 받던 말"]
+];
+const WH=[
+["시앗","남편의 첩","\"시앗을 보면 길가의 돌부처도 돌아앉는다\"는 속담이 있어요."],
+["도롱이","짚이나 띠로 엮어 만든 비옷","비 오는 날 논에 나갈 때 어깨에 걸쳤어요."],
+["마름","지주 대신 소작 땅을 관리하던 사람","땅 주인 대신 소작료를 걷던 사람이에요."],
+["마수걸이","장사를 시작해 처음으로 물건을 파는 일","가게 문 열고 첫 손님에게 파는 것이에요."],
+["고명딸","아들 많은 집의 외딸","음식 위에 얹는 고명처럼 귀한 딸이라는 뜻이에요."],
+["금줄","아기를 낳은 집 대문에 치던 새끼줄","아들이면 고추와 숯, 딸이면 숯과 솔가지를 끼웠어요."],
+["길쌈","실을 뽑아 옷감을 짜는 일","삼베·무명을 집에서 직접 짜던 일이에요."],
+["뜨내기","일정한 거처 없이 떠돌아다니는 사람","\"뜨내기손님\"은 단골이 아닌 손님이에요."],
+["바지랑대","빨랫줄을 받치는 긴 장대","빨래가 땅에 안 닿게 줄을 높이 받쳤어요."],
+["너울","옛날 여인이 나들이할 때 얼굴을 가리던 쓰개","조선 시대 양반집 여인이 썼어요."],
+["반보기","친척 여인들이 중간에서 만나 노는 일","시집간 딸과 친정 식구가 길 중간쯤에서 만나던 풍속"],
+["근친","시집간 딸이 친정에 가 부모를 뵘","농사철 끝나고 허락받아 친정 나들이 가던 일"],
+["신행","혼인 때 신랑이나 신부가 상대 집에 감","신부가 가마 타고 시집으로 들어가던 길"],
+["초례","전통적으로 치르는 혼례식","초례청에서 맞절하고 표주박 잔을 나누던 예식"],
+["반빗아치","반찬 만드는 일을 맡던 여자 하인","대갓집 부엌에서 반찬을 도맡던 사람"],
+["침모","남의 집에 매여 바느질을 하던 여자","부잣집에 살며 식구들 옷을 짓던 바느질꾼"],
+["어름사니","남사당패에서 줄을 타는 줄꾼","부채 들고 외줄 위에서 재주 부리던 광대"],
+["사당패","노래·춤·재주를 팔며 떠돌던 무리","장터를 돌며 판을 벌이던 옛 떠돌이 놀이패"],
+["드팀전","온갖 피륙을 팔던 가게","무명·삼베·비단 같은 옷감을 늘어놓고 팔던 곳"],
+["싸전","쌀과 곡식을 파는 가게","장터에서 됫박으로 쌀을 되어 팔던 가게"],
+["장리","봄에 꾸고 가을에 절반을 더 갚던 빚","보릿고개에 곡식 꾸고 가을에 절반을 더 얹어 갚던 빚이에요."],
+["고수레","음식을 조금 떼어 귀신에게 던지는 일","들에서 밥 먹기 전 \"고수레!\" 하고 한 술 던지던 일"],
+["산통","점칠 때 쓰던 산가지를 넣은 통","\"산통 깨다\"는 잘되던 일을 뒤틀어 버린다는 말"],
+["노루잠","깊이 못 들고 자꾸 놀라 깨는 잠","노루처럼 작은 소리에도 깨는 얕은 잠"],
+["그루잠","깨었다가 다시 든 잠","새벽에 깼다가 다시 스르르 드는 잠"],
+["개밥바라기","저녁 서쪽 하늘에 뜨는 금성","개밥 줄 무렵 뜬다 해서 붙은 이름"],
+["매나니","아무 도구 없이 맨손뿐인 것","\"연장도 없이 매나니로 덤볐다\"처럼 쓰는 말"],
+["가납사니","쓸데없는 말을 좋아하는 수다쟁이","이 말 저 말 옮기며 떠들기 좋아하는 사람"],
+["안다미로","그릇에 넘치도록 많이","\"밥을 안다미로 퍼 주셨다\", 넘치게 담는 모양"],
+["너나들이","서로 너니 나니 하며 허물없는 사이","말 놓고 지낼 만큼 아주 가까운 사이"],
+["떠꺼머리","혼인할 나이에 땋아 늘인 머리","장가 못 간 떠꺼머리총각으로 많이 쓰던 말"],
+["겨끔내기","서로 번갈아 하는 일","두 사람이 겨끔내기로 노를 저었다처럼 쓰는 말"],
+["배냇저고리","깃과 섶을 달지 않은 갓난아이 웃옷","아기가 태어나 처음 입던 부드러운 저고리"],
+["해동갑","해가 넘어갈 때까지의 동안","아침부터 해동갑으로 밭에서 일했다는 말"],
+["동살","새벽에 동이 틀 때 비치는 햇살","동살이 잡히면 일어나 들로 나가던 시골 아침"],
+["새경","머슴이 한 해 일하고 받는 대가","한 해 머슴살이를 마치면 쌀 몇 섬으로 받던 품삯"],
+["여리꾼","가게 앞에서 손님을 끌어들이던 사람","손님을 끌어 사게 하고 주인에게 삯을 받던 사람"],
+["거간","사고파는 사이에 들어 흥정을 붙임","소·땅 거래를 붙여 주고 구전을 받던 일"],
+["상두꾼","장례 때 상여를 메고 가던 사람","상엿소리에 맞춰 상여를 메고 가던 동네 사람들"],
+["도붓장수","이리저리 돌아다니며 물건을 팔던 사람","마을마다 다니며 물건을 팔던 떠돌이 장수"],
+["매파","혼인을 중매하던 할멈","양쪽 집을 오가며 혼처를 이어 주던 사람"],
+["봉놋방","주막에서 나그네가 함께 자던 큰 방","길손들이 한데 섞여 자던 주막의 가장 큰 방"],
+["객주","다른 고장 상인을 재우고 물건을 맡던 집","장사꾼을 재우고 물건 거래를 붙여 주던 곳"],
+["놉","품삯과 밥을 받고 하루 일하던 일꾼","농번기에 \"놉을 얻는다\"며 하루 일꾼을 부르던 말"],
+["해포","한 해가 조금 넘는 동안","\"떠난 지 해포가 되었다\"처럼 쓰는 말"],
+["맏물","그해 맨 처음 나는 과일이나 채소","제철 처음 나와 귀하고 값도 비싸던 것"]
+];
+const TE=[
+["맷돌","둥근 돌 두 짝을 포개고 손잡이를 돌려 콩이나 곡식을 가는 도구","두부 만들 콩을 이걸로 갈았어요."],
+["요강","밤에 방 안에 두고 오줌을 누던 그릇","추운 겨울밤 마당 끝 뒷간 대신 썼어요."],
+["지게","등에 지고 짐을 나르던 나무 도구","나무 한 짐, 볏단 한 짐을 졌어요."],
+["가마솥","아궁이에 걸어 밥을 짓던 크고 우묵한 무쇠 솥","누룽지와 숭늉이 여기서 나왔어요."],
+["절구","곡식을 넣고 공이로 찧던 우묵한 통","떡쌀이나 고추를 여기서 찧었어요."],
+["장독","간장·된장·고추장을 담아 두는 독","장독대에 줄지어 놓았지요."],
+["바가지","박을 반으로 쪼개 말려 만든 물 뜨는 그릇","\"바가지를 긁는다\"는 말도 여기서 왔어요."],
+["호롱","석유를 담아 심지에 불을 붙이던 작은 등","전기 들어오기 전 밤을 밝혔어요."],
+["화로","숯불을 담아 방을 덥히거나 불씨를 두던 그릇","화롯불에 밤과 고구마를 구웠어요."],
+["멍석","짚으로 엮어 곡식을 널어 말리거나 바닥에 깔던 큰 자리","\"멍석을 깔아 준다\"는 말도 여기서 나왔어요."],
+["물동이","물을 길어 머리에 이고 나르던 배 불룩한 질그릇","우물가에서 물을 가득 채워 이고 왔어요."],
+["양동이","함석이나 양은으로 만든 손잡이 달린 들통","펌프 물을 받아 부엌까지 날랐지요."],
+["대야","세수하거나 발을 씻을 때 물을 담던 넓적한 그릇","아침마다 찬물 받아 세수했어요."],
+["빨래판","겉에 골을 파 놓아 옷을 올려 문지르던 널빤지","냇가에 앉아 비누칠하며 문질렀지요."],
+["다리미","숯불을 담아 바닥으로 천의 구김을 펴던 쇠 그릇","어머니와 마주 잡고 이불 홑청을 폈어요."],
+["숯","나무를 가마에 넣고 구워 낸 검은 땔감","화로와 다리미에 넣어 불을 지폈지요."],
+["장작","통나무를 길쭉하게 잘라 쪼갠 땔나무","아버지가 도끼로 패서 처마 밑에 쌓으셨죠."],
+["성냥","가는 나뭇개비 끝의 약을 갑에 그어 불을 붙이던 것","아궁이 불 붙일 때 한 개비 그었지요."],
+["연탄","구멍이 여럿 뚫린 둥근 기둥 모양의 석탄 땔감","겨울 앞두고 광에 수백 장 들였어요."],
+["연탄집게","구멍 난 둥근 땔감을 끼워 들어 나르던 긴 쇠 도구","불 꺼질까 밤중에 일어나 갈아 끼웠지요."],
+["난로","교실 가운데 두고 장작이나 석탄을 때던 쇠 화덕","도시락을 층층이 올려 데워 먹었어요."],
+["도시락","밥과 반찬을 담아 학교나 일터에 들고 가던 그릇","양은 그릇에 김치 국물이 배었지요."],
+["주전자","물이나 술을 담아 따르던 손잡이와 귀때 달린 그릇","아버지 막걸리 심부름 길에 들고 갔어요."],
+["뚝배기","찌개나 국을 끓이던 투박하고 검붉은 오지그릇","\"뚝배기보다 장맛\"이라는 말이 있지요."],
+["시루","바닥에 구멍이 여럿 뚫린, 떡을 찌던 질그릇","콩나물도 여기 담아 물 주며 길렀어요."],
+["솥뚜껑","무쇠 가마 위를 덮던 손잡이 달린 둥근 덮개","\"자라 보고 놀란 가슴 솥뚜껑 보고 놀란다\"지요."],
+["재봉틀","발판을 밟거나 손잡이를 돌려 옷감을 박던 기계","어머니가 밤늦게 드르륵 옷을 지으셨어요."],
+["괘종시계","벽에 걸려 추가 흔들리고 정시마다 땡땡 울리던 것","태엽 감는 일은 아버지 몫이었어요."],
+["라디오","전파로 오는 방송을 소리로 들려주던 상자 모양 기계","연속극 시간이면 온 식구가 모였어요."],
+["고무신","물이 새지 않고 질긴, 흰색·검정색의 값싼 신발","닳으면 엿장수에게 엿과 바꿔 먹었지요."],
+["짚신","벼 줄기를 꼬아 엮어 만든 옛 신발","할아버지가 겨울밤 사랑방에서 삼으셨어요."],
+["버선","천을 발 모양으로 지어 신던 한복 양말","설빔으로 새하얀 것을 신었지요."],
+["저고리","한복에서 위에 입는 옷, 깃·섶·고름이 있음","색동 소매 단 것이 설빔이었지요."],
+["갓","대오리로 엮고 옻칠해 어른 남자가 쓰던 검은 쓰개","할아버지가 장에 가실 때 쓰셨지요."],
+["포대기","아기를 업을 때 둘러 감싸던 작은 이불","엄마 등에 업혀 이걸 두르고 잤지요."],
+["팽이","끈을 감아 던지거나 채로 쳐서 빙빙 돌리던 놀잇감","얼음판에서 채찍질하며 돌렸어요."],
+["제기","구멍 난 동전을 종이나 천에 싸서 발로 차던 놀잇감","설날이면 몇 번 차나 내기했지요."],
+["연","종이에 대살을 붙이고 실을 매어 하늘에 띄우던 것","정월 대보름에 멀리 날려 보냈어요."],
+["딱지","종이를 네모나게 접어 바닥에 쳐서 넘기던 놀잇감","넘어가면 상대 것을 따먹었지요."],
+["허수아비","새를 쫓으려고 논밭에 세워 둔 사람 모양 인형","헌 옷 입혀 논 한가운데 세웠지요."],
+["낫","풀이나 벼를 베던, ㄱ자 모양으로 휜 날붙이","\"낫 놓고 기역 자도 모른다\"고 했지요."],
+["호미","김을 맬 때 쓰던 끝이 뾰족한 세모 날의 작은 농기구","밭매는 어머니 손에 늘 들려 있었지요."],
+["가마니","짚을 촘촘히 쳐서 만든, 곡식 담는 큰 자루","쌀 한 가마니면 큰 재산이었어요."],
+["엽전","가운데 네모 구멍이 뚫린 둥근 옛날 쇠돈","할머니 반짇고리 속에 몇 닢 있었지요."],
+["주판","알을 손가락으로 올리고 내려 셈을 하던 도구","학교에서 주산 시간에 튕겼지요."],
+["부채","손에 쥐고 흔들어 바람을 일으키던 납작한 물건","여름밤 평상에서 모기 쫓으며 부쳤어요."],
+["병풍","그림·글씨를 붙인 여러 폭을 이어 접었다 펴던 가리개","제사 지낼 때 뒤에 둘러 쳤지요."],
+["모기장","여름밤 벌레를 막으려 방 안에 치던 그물 천막","온 식구가 그 안에 나란히 누워 잤지요."]
+];
+const TM=[
+["다듬잇돌","옷감을 올려놓고 방망이로 두드려 반드럽게 펴던 돌","밤마다 똑딱똑딱 다듬이 소리가 났어요."],
+["똬리","물동이를 머리에 일 때 머리 위에 받치던 둥근 고리","짚이나 헝겊을 둥글게 틀어 만들었어요."],
+["키","곡식을 담아 까불러 쭉정이와 티끌을 골라내던 도구","오줌 싼 아이가 이걸 쓰고 소금 얻으러 갔지요."],
+["인두","불에 달궈 옷 구김을 펴거나 솔기를 꺾던 쇠 도구","화로에 꽂아 두고 달궈 썼어요."],
+["소쿠리","대나 싸리를 엮어 만든 테 있는 그릇","나물이나 채소를 담아 씻었어요."],
+["체","가루를 곱게 거르거나 국물을 받아 내던 도구","쳇바퀴에 그물을 메워 만들었어요."],
+["조리","쌀을 일어 돌을 골라내던, 대오리로 엮은 도구","설날 대문에 거는 복조리가 이것이에요."],
+["등잔","기름을 담아 심지에 불을 켜던 그릇","\"등잔 밑이 어둡다\"의 그 등잔이에요."],
+["함지박","통나무 속을 파서 만든 크고 둥근 그릇","떡이나 김장 배추를 담았어요."],
+["풍로","바람구멍을 내어 불이 잘 붙게 만든 작은 화로","숯을 넣고 부채질하며 음식을 데웠어요."],
+["두레박","줄을 매달아 우물 속 물을 퍼 올리던 그릇","줄을 휙 흔들어 물을 가득 떴지요."],
+["물지게","양쪽 끝에 물통을 매달아 어깨에 메던 나무 막대","공동 우물에서 집까지 물을 날랐어요."],
+["소반","음식을 차려 나르던 다리 달린 작은 밥상","할아버지 진지는 따로 여기에 차렸지요."],
+["책보","학용품을 싸서 어깨나 허리에 매고 학교 가던 천","뛰어가면 필통이 달그락거렸지요."],
+["삿갓","대오리나 갈대로 엮어 비와 볕을 가리던 원뿔 모양 쓰개","김삿갓이 쓰고 떠돌았다는 그것이에요."],
+["나막신","나무를 파서 앞뒤에 높은 굽을 단 비 오는 날 신","진흙 길에서 또각또각 소리가 났대요."],
+["꽃신","꽃무늬나 고운 빛깔로 꾸민, 아이나 여자가 신던 신","명절에 신고 아까워 들고 다녔지요."],
+["참빗","대쪽으로 살을 아주 촘촘하게 만든 머리 손질 도구","머리 서캐를 훑어 낼 때 썼어요."],
+["경대","거울을 달고 작은 서랍에 화장품을 넣던 화장대","어머니가 앉아 동백기름 바르셨지요."],
+["문갑","문서나 문방구를 넣어 두던 길고 낮은 서랍 가구","사랑방 벽 아래 나란히 놓였지요."],
+["목침","나무토막을 깎아 만든 딱딱한 베개","할아버지가 대청에서 베고 낮잠 주무셨어요."],
+["죽부인","대오리로 길쭉하게 엮어 여름밤 껴안고 자던 것","안고 자면 바람이 솔솔 통했어요."],
+["홍두깨","옷감을 감아 다듬이질하던 굵고 둥근 나무 방망이","\"아닌 밤중에 홍두깨\"의 그것이에요."],
+["석쇠","철사를 그물처럼 엮어 불 위에서 고기·생선을 굽던 기구","연탄불에 고등어를 올려 구웠지요."],
+["표주박","조롱박을 반으로 쪼개 만든 작은 물 뜨는 그릇","샘가에 매어 두고 물을 떠 마셨지요."],
+["괭이","자루 끝에 넓적한 쇠날을 ㄱ자로 박아 땅을 파던 농기구","밭두둑을 만들 때 휘둘렀지요."],
+["고무래","丁자 모양으로 생겨 곡식을 펴 널고 재를 긁던 나무 도구","멍석에 벼를 고루 펴 말렸어요."],
+["쇠스랑","긴 쇠발 서너 개가 달려 거름을 쳐내고 땅을 파던 농기구","외양간 두엄을 뒤집어 퍼냈어요."],
+["삼태기","흙·거름·쓰레기를 담아 나르던, 앞이 트인 짚 그릇","아궁이 재를 담아 텃밭에 뿌렸지요."],
+["달구지","소나 말이 끌던 바퀴 달린 짐수레","소가 끄는 걸 얻어 타고 장에 갔지요."],
+["상여","죽은 사람을 묘지까지 메고 가던 꽃 장식 가마","요령 소리 따라 여럿이 메고 갔지요."],
+["족두리","혼례 때 신부가 머리에 얹던 검은 비단 관","연지 곤지 찍고 이걸 썼지요."],
+["노리개","한복 고름이나 허리에 차던 술 달린 장신구","할머니 혼수함에 곱게 들어 있었지요."],
+["마고자","저고리 위에 덧입던 깃 없고 단추 단 웃옷","호박 단추 단 것이 귀했지요."],
+["토시","추위를 막거나 소매를 보호하려 팔뚝에 끼던 통","사무실 아저씨들 팔에 늘 끼워져 있었죠."],
+["풍금","발판을 밟아 바람을 넣고 건반을 눌러 소리 내던 악기","음악 시간에 선생님이 치며 노래했지요."],
+["구유","소나 말 먹이를 담아 주던 길쭉한 나무·돌 그릇","쇠죽을 쑤어 여기에 부어 줬어요."],
+["코뚜레","소의 코청을 뚫어 끼우던 둥근 나무 고리","송아지가 크면 이걸 꿰어 길들였지요."],
+["통발","대를 엮어 물고기가 들어가면 못 나오게 만든 그릇","개울에 놓아 두면 미꾸라지가 들었어요."],
+["작두","발로 디뎌 짚이나 풀을 써는 큰 칼","쇠죽 쑬 여물을 썽둥썽둥 썰었어요."],
+["굴렁쇠","둥근 쇠테를 막대 끝으로 밀며 굴리던 놀잇감","골목을 굴리며 끝까지 달렸지요."],
+["얼레","연줄을 감고 풀던 손잡이 달린 나무틀","줄을 풀어 주면 연이 높이 올랐어요."],
+["인력거","사람이 끌어 손님을 태워 나르던 두 바퀴 수레","옛 서울 거리를 손님 태우고 달렸대요."],
+["축음기","태엽을 감고 판 위 바늘로 소리를 내던 나팔 달린 기계","유행가 판을 걸고 둘러앉아 들었지요."],
+["부싯돌","쇳조각에 부딪쳐 불똥을 일으키던 단단한 돌","성냥이 귀할 때 이렇게 불을 붙였어요."],
+["쌈지","담배나 돈을 넣어 지니던 헝겊·가죽 작은 주머니","할아버지가 꺼내 손주 용돈 주셨지요."],
+["망태기","새끼나 노끈으로 엮어 어깨에 메던 그물 주머니","\"망태 할아버지 온다\"며 겁주었지요."],
+["골무","바느질할 때 바늘에 찔리지 않게 손끝에 끼던 것","할머니 손가락에 늘 끼워져 있었지요."],
+["갈퀴","끝이 휜 살을 부채꼴로 달아 낙엽·검불을 긁던 도구","솔잎을 긁어모아 땔감으로 썼어요."],
+["은장도","여인이 노리개처럼 몸에 지니던 작은 칼","노리개처럼 차고 다녔다지요."],
+["물레방아","개울가에서 바퀴가 돌며 곡식을 찧던 시설","개울가에서 쿵덕쿵덕 돌아갔지요."],
+["탈곡기","발판을 밟아 원통을 돌려 벼 이삭을 훑던 기계","와롱와롱 소리 내며 타작했지요."]
+];
+const TH=[
+["물레","솜이나 털에서 실을 자아내던 바퀴 달린 틀","손잡이를 돌리면 실이 감겨 나왔어요."],
+["베틀","실로 삼베나 무명 같은 옷감을 짜던 틀","\"베틀 노래\"를 부르며 옷감을 짰어요."],
+["디딜방아","발로 디뎌 곡식을 찧던 방아","두세 사람이 발을 맞춰 디뎠어요."],
+["도리깨","휘둘러 내리쳐 곡식 낟알을 떨던 농기구","콩이나 보리 타작할 때 썼어요."],
+["쟁기","소에 메워 논밭을 갈던 농기구","봄이 오면 소가 이걸 끌었어요."],
+["곰방대","길이가 짧은 담뱃대","할아버지가 허리춤에 차고 다니셨지요."],
+["채반","싸리 등으로 엮은 넓고 납작한 그릇","전을 부쳐 식히거나 나물을 말렸어요."],
+["맷방석","맷돌질할 때 맷돌 밑에 까는 짚 방석","갈린 가루가 여기에 떨어졌어요."],
+["풍구","곡식의 쭉정이와 먼지를 바람으로 날려 보내던 기구","손잡이를 돌리면 바람이 나왔어요."],
+["풀무","대장간에서 불을 세게 피우려 바람을 불어 넣던 기구","대장장이가 밀고 당기면 불꽃이 일었지요."],
+["써레","소에 메워 갈아 놓은 논의 흙덩이를 부수고 고르던 농기구","모내기 전 논바닥을 평평히 했어요."],
+["멍에","수레나 쟁기를 끌 때 소 목에 얹던 구부정한 나무","이걸 얹으면 소가 일할 채비 끝이었죠."],
+["망건","상투 튼 머리에 갓 쓰기 전 이마에 두르던 말총 띠","할아버지 머리를 단정히 조였지요."],
+["반닫이","앞판 위쪽 절반을 문으로 열던 나무 궤","시집올 때 혼수로 들여왔지요."],
+["번철","솥뚜껑을 뒤집은 듯 생긴, 전을 부치던 무쇠 판","명절엔 하루 종일 전 부치는 냄새였죠."],
+["고리짝","버들가지나 대를 엮어 만든, 옷가지를 넣던 상자","시집갈 때 옷가지를 여기 담았지요."],
+["씨아","목화솜을 두 굴대 사이에 물려 돌려 알맹이를 빼던 기구","솜 타기 전에 이걸 먼저 돌렸지요."],
+["바디","베틀에서 날실을 고르고 씨실을 쳐 짜던 빗살 모양 틀","탁탁 치는 소리가 베 짜는 소리였지요."],
+["연자방아","소나 말이 큰 둥근 돌을 굴려 곡식을 찧던 기구","마을에 하나 있어 돌아가며 썼어요."],
+["똥장군","거름으로 쓸 뒷간 오물을 담아 지게로 나르던 통","냄새 나도 밭에는 귀한 거름이었지요."],
+["워낭","소나 말의 목에 달아 딸랑 소리 나게 하던 방울","딸랑 소리로 소가 어디 있는지 알았지요."],
+["족대","양쪽에 막대를 댄 그물로 개울 물고기를 몰아 잡던 것","발로 풀숲을 툭툭 차며 고기를 몰았지요."],
+["횃대","옷을 걸쳐 두려고 방 벽에 가로로 매달아 둔 막대","두루마기를 걸쳐 두던 자리예요."],
+["등사기","원지에 긁은 글씨를 잉크로 한 장씩 찍어 내던 기계","선생님이 밀대로 밀어 시험지를 찍었죠."],
+["연적","벼루에 부을 물을 담아 두던 작은 그릇","복숭아 모양 백자가 귀했어요."],
+["화문석","꽃무늬를 넣어 왕골로 짠 돗자리","강화도에서 나는 것이 이름났지요."],
+["남포등","석유를 넣고 유리 갓을 씌워 불을 밝히던 램프","호롱불보다 훨씬 환해 신기했지요."],
+["상모","농악 때 머리에 쓰고 돌려 긴 끈을 휘날리던 모자","고개를 돌리면 흰 끈이 원을 그렸지요."],
+["가래","삽날에 줄을 매어 여럿이 당기며 흙을 퍼 던지던 농기구","\"호미로 막을 것을 가래로 막는다\"지요."],
+["떡살","절편에 꽃무늬를 눌러 찍던 나무나 사기 도장","집집마다 무늬가 달랐대요."],
+["안반","떡을 칠 때 밑에 놓던 두껍고 넓은 나무판","그 위에 찐 쌀을 놓고 메로 쳤어요."],
+["이남박","안쪽에 여러 줄 골이 지게 판, 쌀 씻는 함지박","쌀을 일면 돌이 골에 걸렸지요."],
+["뒤웅박","박을 쪼개지 않고 구멍만 뚫어 속을 파낸 그릇","씨앗을 담아 처마에 매달았지요."],
+["얼레빗","살이 굵고 성기게 난 반달 모양 머리 손질 도구","엉킨 머리를 먼저 이걸로 빗었지요."],
+["도투마리","베 짤 때 날실을 감아 베틀 앞에 얹어 두던 틀","날실을 가득 감아 놓고 베를 짰어요."],
+["길마","짐을 싣거나 수레를 끌게 소 등에 얹던 안장","나뭇짐을 실은 소가 이걸 졌어요."],
+["소줏고리","술을 끓여 오른 김을 식혀 독한 술을 받아 내던 질그릇","명절 앞두고 집에서 술을 내렸지요."],
+["용수","술독에 박아 맑은 술을 떠내던 싸리·대 원통","청주를 걸러 낼 때 썼지요."],
+["패랭이","댓개비로 엮어 보부상 등이 쓰던 갓","장돌뱅이 머리 위에 있던 거예요."],
+["미투리","삼 껍질로 짚신처럼 곱게 삼은 신","짚신보다 고와 나들이 때 신었지요."],
+["행전","바지 정강이에 감아 무릎 아래에 매던 헝겊","먼 길 떠날 때 바짓단을 여몄지요."],
+["대님","한복 바짓가랑이 끝을 발목에 졸라매던 끈","할아버지가 아침마다 꼭 매셨지요."],
+["멱서리","짚으로 날을 촘촘히 엮어 곡식을 담던 그릇","곡식을 담아 광에 쌓아 두었지요."],
+["떡메","찐 찹쌀을 내리쳐 차지게 만들던 큰 나무 망치","영차 하고 내리치면 인절미가 됐지요."],
+["매통","굵은 나무토막 두 짝을 포개 돌려 벼 겉껍질을 벗기던 기구","맷돌처럼 돌려 벼 껍질을 벗겼지요."]
+];
+
+</script>
+<script>
+const $=id=>document.getElementById(id);
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.id='fx';document.body.appendChild(c);const x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight;
+ const cols=['#3a9d5d','#d9a521','#c8442f','#fee500','#2f6fd6','#ff8fb1'];const ps=[];for(let i=0;i<140;i++){const a=-Math.PI/2+(Math.random()-.5)*1.6,s=9+Math.random()*9;ps.push({x:W/2,y:H*.45,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:5+Math.random()*6,c:cols[i%cols.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4})}
+ let t=0;(function f(){t++;x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.rot);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(t<150)requestAnimationFrame(f);else c.remove()})()}
+function chime(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A();[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;const t0=a.currentTime+i*.11;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.18,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+.45);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+.5)})}catch(e){}}
+function goldRain(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.id='fx';c.style.zIndex=31;document.body.appendChild(c);const x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight;const cols=['#f5c518','#ffdf6b','#e8a90c','#fff3b0','#c8442f'];const ps=[];for(let i=0;i<160;i++)ps.push({x:Math.random()*W,y:-Math.random()*H,v:3+Math.random()*4,r:5+Math.random()*7,c:cols[i%5],w:Math.random()*6});let t=0;(function f(){t++;x.clearRect(0,0,W,H);ps.forEach(p=>{p.y+=p.v;p.w+=.1;x.fillStyle=p.c;x.beginPath();x.ellipse(p.x+Math.sin(p.w)*8,p.y,p.r,p.r*Math.abs(Math.cos(p.w))+1,0,0,7);x.fill()});if(t<220)requestAnimationFrame(f);else c.remove()})()}
+function fanfare(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A();[[523.25,0],[659.25,.15],[783.99,.3],[1046.5,.45],[783.99,.7],[1046.5,.85]].forEach(([f,d],i)=>{const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;const t0=a.currentTime+d,len=i===5?.9:.25;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.2,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+len);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+len+.05)})}catch(e){}}
+const START=Date.UTC(2026,11,22); // 2026-12-22 = 1번 (시험판)
+function kstDay(){const n=new Date(Date.now()+9*3600e3);return Math.floor((Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())-START)/864e5)+1}
+const qp=new URLSearchParams(location.search);
+const TEST=qp.get('test')==='1';
+const KEY=TEST?'td1test':'td1';
+if(location.protocol==='file:'&&!qp.get('d')&&!TEST){}
+const LIB='https://www.youtube.com/@%EB%93%B1%EB%B6%88%EB%8F%84%EC%84%9C%EA%B4%80';
+const TODAY=(TEST&&parseInt(qp.get('day'))>0)?parseInt(qp.get('day')):Math.max(1,kstDay());
+// 도전장: ?d=판번호&s=점수&n=보낸사람
+const CD=parseInt(qp.get('d')),CS=parseInt(qp.get('s')),CN=(qp.get('n')||'').slice(0,10);
+const DARE=(CD>0&&CD<=TODAY&&CS>=0&&CS<=10)?{d:CD,s:CS,n:CN||'가족'}:null;
+const DAY=DARE?DARE.d:TODAY;
+const SK=DARE&&DARE.d!==TODAY?'c'+DAY:String(DAY);
+let st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+st=st||{days:{},streak:0,last:0,badges:[],big:false,me:''};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let cur=st.days[SK]||{a:[],end:false};
+const STAGE=['1단계 쉬움','2단계 보통','3단계 어려움'];
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const TP=[
+["동백아가씨","이미자","1964년","같은 이름 영화의 주제곡. 이미자를 국민 가수로 만든 노래예요."],
+["남행열차","김수희","1980년대","남쪽으로 가는 밤기차가 나오는 노래. 노래방과 야구장 단골이에요."],
+["님과 함께","남진","1972년","사랑하는 사람과 살 집을 꿈꾸는 밝은 노래. 잔치마다 빠지지 않아요."],
+["어머나","장윤정","2000년대","장윤정을 단숨에 스타로 만든 노래. 제목이 감탄사예요."],
+["해뜰날","송대관","1975년","오랜 무명 끝에 송대관을 스타로 만든 희망의 노래예요."],
+["목포의 눈물","이난영","1935년","항구 도시 목포의 이별을 노래한 1930년대 대표곡이에요."],
+["봉선화 연정","현철","1988년","현철이 20년 무명 끝에 가요대상을 받은 노래. 꽃 이름이 들어가요."],
+["안동역에서","진성","2010년대 크게 유행","경상북도 기차역에서 오지 않는 사람을 기다리는 노래예요."],
+["고향역","나훈아","1972년","명절에 고향으로 돌아가는 사람의 마음을 담은 기차역 노래예요."],
+["그때 그 사람","심수봉","1978년","대학가요제에서 처음 부른 노래. 지나간 인연을 그리워해요."],
+["아모르 파티","김연자","2013년","외국말 제목의 신나는 노래. 젊은 사람들도 따라 불러요."],
+["신라의 달밤","현인","1940년대 후반","해방 뒤에 나온 노래. 신라의 옛 수도 경주의 밤 풍경이 떠올라요."],
+["네 박자","송대관","1998년","인생을 노래 장단에 빗댄 송대관의 노래예요."],
+["사랑의 배터리","홍진영","2009년","홍진영의 솔로 데뷔곡. 휴대폰에 들어가는 물건 이름이 제목에 있어요."],
+["소양강 처녀","김태희","1970년 무렵","강원도 춘천의 강가에서 님을 기다리는 아가씨 노래예요."],
+["옥경이","태진아","1989년","태진아를 오랜 무명에서 꺼내 준 노래. 제목이 여자 이름이에요."],
+["섬마을 선생님","이미자","1960년대","섬마을에 왔다 떠나는 젊은 총각을 좋아한 섬 처녀 이야기예요."],
+["무조건","박상철","2000년대","행사장마다 떼창이 나오는 신나는 노래. 제목이 '어떤 경우에도'라는 뜻이에요."],
+["다함께 차차차","설운도","1991년","춤 이름이 들어간 설운도의 신나는 노래예요."],
+["테스형","나훈아","2020년","옛 그리스 철학자를 형이라 부르며 묻는 노래예요."],
+["신사동 그 사람","주현미","1988년","서울 강남 동네 이름이 들어간 주현미의 노래예요."],
+["타향살이","고복수","1934년","고향을 떠나 사는 설움을 노래한 1930년대 노래예요."],
+["초혼","장윤정","2010년","떠난 사람의 넋을 부르는 마음을 담은 노래. 두 글자예요."],
+["가슴 아프게","남진","1967년","남진을 대표하는 이별 노래예요."],
+["내 나이가 어때서","오승근","2012년","나이는 숫자일 뿐이라는 노래. 어르신들 애창곡이에요."],
+["비 내리는 영동교","주현미","1985년","주현미 데뷔곡. 서울 강남의 다리 위에 비가 내려요."],
+["막걸리 한잔","영탁","2020년 큰 인기","강진의 노래를 영탁이 다시 불러 2020년 큰 인기를 얻었어요."],
+["여자의 일생","이미자","1968년","한 여자가 참고 견디며 사는 삶을 노래한 이미자 노래예요."],
+["굳세어라 금순아","현인","1950년대","한국전쟁 피란길에 헤어진 사람을 그리는 노래. 여자 이름이 들어가요."],
+["찐이야","영탁","2020년","'진짜'를 요즘 말로 줄인 제목의 신나는 노래예요."],
+["영암 아리랑","하춘화","1972년","전라남도 고장 이름과 우리 민요 이름이 합쳐진 제목이에요."],
+["대동강 편지","나훈아","1981년","북녘의 강 이름이 들어간, 헤어진 사람에게 마음을 전하는 노래예요."],
+["이제 나만 믿어요","임영웅","2020년대","임영웅이 '나를 믿으라'고 약속하는 노래예요."],
+["빈잔","남진","1982년","비어 있는 술잔을 노래한 남진의 노래. 두 글자예요."],
+["마포종점","은방울 자매","1968년","옛 서울 전차가 끝나는 정류장을 노래했어요."],
+["갈색 추억","한혜진","1993년","색깔 이름이 들어간 한혜진의 노래예요."],
+["빨간 구두 아가씨","남일해","1960년대","빨간 신발을 신은 젊은 여인이 나오는 경쾌한 노래예요."],
+["사랑의 이름표","현철","1998년","가슴에 다는 물건 이름이 들어간 현철의 노래예요."],
+["돌아가는 삼각지","배호","1967년","서울 용산의 교차로 이름이 들어간 배호의 노래예요."],
+["꽃을 든 남자","최석준","1999년","꽃다발을 들고 다가오는 사람을 노래한 1990년대 노래예요."],
+["멍에","김수희","1982년","소 목에 얹는 나무 이름이 제목인 김수희 노래. 두 글자예요."],
+["눈물 젖은 두만강","김정구","1930년대","나라 북쪽 국경의 강을 배경으로 떠난 사람을 그리는 노래예요."],
+["당돌한 여자","서주경","1996년","먼저 다가가는 씩씩한 사람을 노래한 1990년대 노래예요."],
+["서울 탱고","방실이","1990년","도시 이름과 춤 이름이 들어간 방실이의 노래예요."],
+["미워도 다시 한번","남진","1960년대 후반","사랑한 사람과 헤어지며 부르는 남진의 노래예요."],
+["너무합니다","김수희","1976년","떠난 사람을 원망하는 김수희의 노래. 다섯 글자예요."],
+["바다가 육지라면","조미미","1970년","바다 때문에 만나지 못하는 사람을 그리는 노래예요."],
+["몰래한 사랑","김지애","1990년","남몰래 키운 마음을 노래한 김지애의 노래예요."],
+["황성옛터","이애리수","1932년","무너진 옛 성터를 바라보는 쓸쓸한 노래예요."],
+["애수의 소야곡","남인수","1930년대","남인수의 대표곡. 밤에 부르는 노래를 뜻하는 세 글자 말이 들어가요."],
+["나그네 설움","백년설","1940년","떠도는 나그네의 서러운 마음을 노래했어요."],
+["전선야곡","신세영","1950년대","제목은 '싸움터에서 부르는 밤 노래'라는 뜻이에요."],
+["단장의 미아리고개","이해연","1950년대","서울 고개 이름이 들어간 이별 노래예요."],
+["열아홉 순정","이미자","1959년","이미자 데뷔곡. 제목에 나이가 들어가요."],
+["이별의 부산정거장","남인수","1954년","부산 기차역에서의 이별을 노래했어요."],
+["돌아와요 부산항에","조용필","1970년대","항구 도시 부산으로 돌아오라고 부르는 노래예요."],
+["사랑은 눈물의 씨앗","나훈아","1969년","사랑이 눈물을 낳는다는 제목의 나훈아 노래예요."],
+["기러기 아빠","이미자","1969년","철새 이름이 들어간 이미자의 노래예요."],
+["동숙의 노래","문주란","1966년","문주란 데뷔곡. 여자 이름이 들어가요."],
+["갈대의 순정","박일남","1960년대","물가에 자라는 풀 이름이 들어가요."],
+["대머리 총각","김상희","1967년","머리카락 없는 젊은 남자를 노래한 재미있는 노래예요."],
+["안개 낀 장충단 공원","배호","1967년","서울 남산 아래 쉼터 이름이 들어간 배호의 노래예요."],
+["처녀농군","최정자","1968년","농사짓는 처녀를 노래했어요."],
+["아씨","이미자","1970년","젊은 부인을 높여 부르던 옛말이 제목이에요. 두 글자예요."],
+["비 내리는 명동거리","배호","1970년","서울 번화가 이름이 들어간 비 오는 날 노래예요."],
+["먼데서 오신 손님","조미미","1971년","멀리서 찾아온 반가운 사람을 노래했어요."],
+["흙에 살리라","홍세민","1973년","고향 땅에서 살겠다는 다짐의 노래예요."],
+["그대여 변치 마오","남진","1973년","마음이 바뀌지 말라고 부탁하는 남진의 노래예요."],
+["물레방아 도는데","나훈아","1970년대 초","물로 돌아가는 방아가 나오는 고향 노래예요."],
+["마음이 고와야지","남진","1960년대 후반","겉보다 마음씨가 중요하다는 노래예요."],
+["난생 처음","하춘화","1974년","태어나서 한 번도 없던 일이라는 뜻의 제목이에요."],
+["오동잎","최헌","1975년","나무 잎사귀 이름이 제목이에요."],
+["애정이 꽃피던 시절","나훈아","1977년","사랑이 한창이던 때를 그리워하는 노래예요."],
+["우연히 정들었네","박우철","1978년","뜻하지 않게 정이 들었다는 노래예요."],
+["타국에 계신 아빠에게","현숙","1979년","멀리 외국에 있는 아버지에게 보내는 노래예요."],
+["기다리는 여심","계은숙","1980년","기다리는 여자의 마음을 노래했어요."],
+["일편단심 민들레야","조용필","1981년","한결같은 마음을 들꽃에 빗댄 노래예요."],
+["진정인가요","김연자","1982년","정말이냐고 묻는 제목의 김연자 노래예요."],
+["부산 갈매기","문성재","1982년","부산 야구장에서 응원가로 많이 부르는 노래예요."],
+["앉으나 서나 당신 생각","현철","1982년","늘 그 사람이 떠오른다는 현철의 노래예요."],
+["못잊겠어요","김수희","1982년","잊을 수 없다는 마음을 노래했어요."],
+["사랑은 나비인가봐","현철","1980년대 초","사랑을 곤충에 빗댄 현철의 노래예요."],
+["울긴 왜 울어","나훈아","1982년","울지 말라고 달래는 나훈아의 노래예요."],
+["남자는 배 여자는 항구","심수봉","1984년","남자와 여자를 배와 배가 머무는 곳에 빗댄 노래예요."],
+["수은등","김연자","1984년","거리를 비추는 등 이름이 제목이에요."],
+["물레야","김지애","1980년대 중반","실을 잣는 옛 도구를 부르는 제목이에요."],
+["내 마음 별과 같이","현철","1987년","마음을 하늘의 별에 빗댄 노래예요."],
+["사랑밖엔 난 몰라","심수봉","1987년","사랑밖에 모른다는 심수봉의 노래예요."],
+["혼자랍니다","송대관","1988년","미국 생활을 마치고 돌아와 부른 송대관의 노래예요."],
+["사랑의 거리","문희옥","1989년","사랑이 오가는 길을 노래한 문희옥의 노래예요."],
+["거울도 안 보는 여자","태진아","1990년","꾸미지 않는 소박한 사람을 노래했어요."],
+["싫다 싫어","현철","1990년","싫다는 말이 두 번 나오는 현철의 노래예요."],
+["돌팔매","오은주","1989년","돌을 던지는 것을 뜻하는 제목이에요."],
+["미안 미안해","태진아","1991년","사과하는 말이 두 번 나오는 노래예요."],
+["타타타","김국환","1991년","인생을 노래한 김국환의 노래. 같은 글자가 세 번 나와요."],
+["성은 김이요","문희옥","1991년","성씨를 말하는 재미있는 제목이에요."],
+["부초","박윤경","1991년","물 위에 떠다니는 풀이라는 뜻이에요."],
+["또 만났네요","주현미","1992년","다시 만난 반가움을 노래한 주현미의 노래예요."],
+["찬찬찬","편승엽","1992년","같은 글자가 세 번 나오는 편승엽의 노래예요."],
+["노란 손수건","태진아","1992년","색깔과 작은 천이 들어간 태진아의 노래예요."],
+["사랑은 토요일 밤에","태진아","1992년","요일이 들어간 태진아의 노래예요."],
+["세상은 요지경","신신애","1993년","세상살이가 요상하다는 재미있는 노래예요."],
+["신토불이","배일호","1990년대 초","우리 땅에서 난 것이 몸에 좋다는 뜻의 네 글자 말이에요."],
+["비나리","심수봉","1994년","복을 비는 옛 노래를 뜻하는 말이 제목이에요."],
+["서울 대전 대구 부산","김혜연","1994년","도시 이름 네 개가 이어지는 노래예요."],
+["사랑하는 영자씨","현숙","1990년대","여자 이름이 들어간 현숙의 노래예요."],
+["고향이 남쪽이랬지","송대관","1995년","고향을 묻는 송대관의 노래예요."],
+["찰랑찰랑","이자연","1995년","물결이 흔들리는 모양을 흉내 낸 말이 제목이에요."],
+["공주는 외로워","김자옥","1996년","공주가 외롭다는 재미있는 노래예요."],
+["백만송이 장미","심수봉","1997년","꽃 이름과 아주 큰 숫자가 들어간 노래예요."],
+["유행가","송대관","2003년","제목이 '유행하는 노래'라는 뜻이에요."],
+["진또배기","이찬원","2020년 큰 인기","솟대를 뜻하는 강원도 말이 제목이에요. 원곡은 1990년 머루와 다래, 이찬원이 불러 2020년 큰 인기를 얻었어요."],
+["사랑은 늘 도망가","임영웅","2020년대","이문세의 노래를 임영웅이 다시 불러 큰 인기를 얻었어요."],
+["별빛 같은 나의 사랑아","임영웅","2020년대","사랑하는 사람을 밤하늘 빛에 빗댄 노래예요."],
+["우리들의 블루스","임영웅","2020년대","외국 음악 갈래 이름이 들어간 임영웅의 노래예요."],
+["울려고 내가 왔나","남진","1960년대","남진이 처음 이름을 알린 노래예요."],
+["다시 만날 수 있을까","임영웅","2022년","이적이 작사·작곡한 첫 정규앨범 타이틀곡, 떠난 연인을 그리는 발라드"],
+["모래 알갱이","임영웅","2023년","영화 '소풍' 엔딩에 흐른 자작곡, 직접 분 휘파람 소리가 담긴 노래"],
+["온기","임영웅","2024년","직접 작사·작곡에 참여한 싱글, 지친 어른에게 따뜻함을 건네는 발라드"],
+["엄마 아리랑","송가인","2019년","미스트롯 우승 뒤 첫 정규앨범 타이틀곡, 국악 가락에 담은 어머니 사랑"],
+["트로트가 나는 좋아요","송가인","2020년","정규 2집 타이틀곡, 90년대 복고 댄스풍 멜로디로 만든 신나는 노래"],
+["비 내리는 금강산","송가인","2022년","'동백아가씨' 작곡가 고 백영호의 곡으로 만든 정규 3집 타이틀곡"],
+["꼰대라떼","영탁","2020년","2020년 MBC 직장 드라마 OST 첫 곡, 미스터트롯 선(2위)이 불렀다"],
+["신사답게","영탁","2022년","데뷔 17년 만에 낸 첫 정규앨범 타이틀곡, 12곡 중 9곡 직접 참여"],
+["폼미쳤다","영탁","2023년","'남보다 뛰어나다'는 뜻의 요즘 유행어에서 따온 정규 2집 타이틀곡"],
+["시절인연","이찬원","2020년","드라마 OST, 오고 가는 인연엔 때가 있으니 울지 말라는 위로 노래"],
+["편의점","이찬원","2021년","정통 트로트, '삼각김밥, 라면 하나' 가사로 고된 인생사를 위로하는 노래"],
+["풍등","이찬원","2023년","첫 정규앨범 'ONE' 타이틀곡, 하늘에 띄우는 등불에 사랑을 담은 노래"],
+["여백","정동원","2020년","미스터트롯 결승 신곡, 김종환 작곡, '전화기 충전은 잘 하면서' 가사"],
+["효도합시다","정동원","2019년","데뷔곡, 가사를 바꿔 2020년 '대한민국 동행세일' 캠페인 노래로도 쓰임"],
+["사랑 너였니","장민호","2022년","조용필 '바람의 노래' 작곡가 김정욱이 만든 정규 2집 타이틀곡"],
+["회초리","장민호","2022년","어머니 그리움을 담은 싱글, '이젠 때려줄 사람이 없어요' 가사"],
+["사는 맛","양지은","2021년","미스트롯2 우승 특전곡, 조영수가 굿거리장단으로 만든 데뷔곡"],
+["그 강을 건너지 마오","양지은","2021년","미스트롯2 결승 1라운드 작곡가 미션 신곡, 이 경연 우승자가 불렀다"],
+["오라","홍지윤","2021년","2021년 미스트롯2 결승 1라운드 작곡가 미션에서 공개된 신곡"],
+["새벽차","홍지윤","2023년","첫 정규앨범 더블 타이틀곡, 추가열과 함께 만든 아픈 이별 노래"],
+["따라따라와","김희재","2021년","영탁이 프로듀싱한 첫 디지털 싱글, 춤선이 돋보이는 트렌디 트롯"],
+["은인","안성훈","2023년","미스터트롯2 우승 특전곡, 내 편이 되어 준 모든 이에게 바치는 감사"],
+["참 좋은 사람","손태진","2023년","불타는 트롯맨 우승 특전곡, 설운도가 작사·작곡해 선물한 팬 헌정곡"],
+["꽃이 핍니다","박서진","2021년","데뷔 8년 만에 낸 첫 정규앨범 '닻별가'의 신나는 타이틀곡"],
+["나비야","전유진","2024년","현역가왕 초대 우승 특전곡, '여백' 작곡가 김종환이 선물한 노래"],
+["어제도 너였고 오늘도 너여서","김용빈","2025년","미스터트롯3 우승 특전곡, 마스터 영탁이 만들어 선물한 고백 노래"],
+["그대가 웃으면 좋아","박지현","2024년","미스터트롯2 선(2위) 가수의 첫 디지털 싱글, 펑키한 리듬의 흥겨운 곡"],
+["어떻게 살아","홍자","2019년","미스트롯 3위 뒤 낸 첫 정규앨범 선공개곡, 배우 이미숙이 뮤비 출연"],
+["인연이라 슬펐노라","김다현","2021년","미스트롯2 결승 1라운드 작곡가 미션 7곡 가운데 한 곡으로 공개"],
+["내 인생 꽃이 피었다","마이진","2026년","오랜 굴곡을 지나 찾아온 인생의 행복한 순간을 노래한 디지털 싱글"]
+];
+const EASY=[0,1,2,3,4,6,7,8,9,10,12,13,14,15,17,18,19,20,24,25,26,29,32,37,39,55,94,109,111,112,116,117,119,122,125,126,128,129],MED=[5,11,16,22,23,27,28,30,31,33,35,40,42,43,45,46,47,53,56,57,60,64,71,76,78,79,87,90,97,98,99,101,103,104,106,107,108,110,113,114,118,120,121,123,124,127,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145],HARD=TP.map((x,i)=>i).filter(i=>!EASY.includes(i)&&!MED.includes(i));
+const DEXALL=TP.map(x=>x[0]);
+const ERAS=['1950년 이전','1950·60년대','1970·80년대','1990년 이후'];
+function yr(s){if(/인기|유행|무렵/.test(s))return 0;const m=s.match(/(\d{4})/);return m?+m[1]:0}
+function era(y){return y<1950?0:y<1970?1:y<1990?2:3}
+const yt=x=>'https://www.youtube.com/results?search_query='+encodeURIComponent(x[0]+' '+x[1]);
+function card(x){return '<span style="display:block;margin:4px 0">🎤 <b style="display:inline;font-size:19px">'+x[1]+'</b> · 📅 '+x[2]+'</span>'+x[3]+'<a class="ytb" href="'+yt(x)+'" target="_blank" rel="noopener" onclick="ev(\'listen\')">▶ 유튜브에서 이 노래 듣기</a>'}
+const ORD=(()=>{const r=rng(20261222);return [shuf(EASY,r),shuf(MED,r),shuf(HARD,r)]})();
+// 오늘의 속담 문제 은행 (2026-12-22) P = [앞, 정답, 뒤, 뜻]
+const P=[["세 살 버릇","여든","까지 간다","어릴 때 든 버릇은 늙어서도 고치기 어렵다."],
+["소 잃고","외양간","고친다","일이 다 틀어진 뒤에야 손을 쓴다."],
+["","등잔","밑이 어둡다","가까이 있는 것을 오히려 잘 모른다."],
+["티끌 모아","태산","","작은 것도 모이면 크게 된다."],
+["","원숭이","도 나무에서 떨어진다","아무리 잘하는 사람도 실수할 때가 있다."],
+["고래 싸움에","새우","등 터진다","힘센 쪽끼리 싸우는 통에 약한 쪽이 피해를 본다."],
+["가는 날이","장날","","뜻밖의 일이 공교롭게 맞아떨어진다."],
+["","백지장","도 맞들면 낫다","쉬운 일이라도 함께 하면 더 쉽다."],
+["금강산도","식후경","","아무리 좋은 것도 배가 불러야 눈에 들어온다."],
+["","우물","안 개구리","넓은 세상을 모르고 좁은 데서 우쭐댄다."],
+["벼 이삭은 익을수록","고개","를 숙인다","잘난 사람일수록 겸손하다."],
+["","돌다리","도 두들겨 보고 건너라","잘 아는 일도 한 번 더 확인하라."],
+["","도토리","키 재기","서로 비슷비슷해서 견주어 봐도 별 차이가 없다."],
+["낮말은 새가 듣고","밤말","은 쥐가 듣는다","아무도 안 듣는 것 같아도 말은 새어 나가니 말조심하라."],
+["","호랑이","도 제 말 하면 온다","남 이야기를 하는데 마침 그 사람이 나타난다."],
+["","그림","의 떡","보기만 했지 가질 수 없다."],
+["믿는","도끼","에 발등 찍힌다","믿었던 사람에게 배신당한다."],
+["빈","수레","가 요란하다","속이 빈 사람일수록 더 떠든다."],
+["","개천","에서 용 난다","어려운 형편에서 훌륭한 사람이 나온다."],
+["","까마귀","날자 배 떨어진다","아무 상관 없는 일이 공교롭게 겹쳐 의심을 받는다."],
+["","시작","이 반이다","무슨 일이든 첫발을 떼기가 어렵지, 떼고 나면 절반은 한 셈이다."],
+["","사공","이 많으면 배가 산으로 간다","시키는 사람이 많으면 일이 엉뚱하게 된다."],
+["","수박","겉 핥기","속은 모르고 겉만 건드린다."],
+["","서당","개 삼 년에 풍월을 읊는다","오래 보고 들으면 저절로 할 줄 알게 된다."],
+["아니 땐","굴뚝","에 연기 날까","원인이 없으면 결과도 없다."],
+["","약방","에 감초","어디에나 빠지지 않고 끼는 사람이나 물건."],
+["","공든","탑이 무너지랴","정성 들인 일은 헛되지 않다."],
+["작은","고추","가 더 맵다","몸집이 작은 사람이 더 야무지다."],
+["낫 놓고","기역","자도 모른다","아주 무식하다."],
+["","꼬리","가 길면 밟힌다","나쁜 짓을 오래 하면 결국 들킨다."],
+["","바늘","도둑이 소도둑 된다","작은 나쁜 짓도 버릇되면 큰 죄가 된다."],
+["","하늘","이 무너져도 솟아날 구멍이 있다","아무리 어려워도 살아날 길은 있다."],
+["","짚신","도 제짝이 있다","누구에게나 짝은 있다."],
+["","가재","는 게 편","비슷한 처지끼리 서로 편을 든다."],
+["개구리","올챙이","적 생각 못 한다","형편이 나아진 뒤 어렵던 시절을 잊는다."],
+["","가랑비","에 옷 젖는 줄 모른다","작은 일도 거듭되면 크게 된다."],
+["닭 쫓던 개","지붕","쳐다보듯","애써 하던 일이 틀어져 멍하니 바라만 본다."],
+["될성부른 나무는","떡잎","부터 알아본다","잘될 사람은 어릴 때부터 다르다."],
+["","구더기","무서워 장 못 담글까","작은 걱정 때문에 할 일을 안 할 수는 없다."],
+["구슬이 서 말이라도","꿰어야","보배","좋은 것도 쓸모 있게 만들어야 값어치가 있다."],
+["","백문","이 불여일견","백 번 듣는 것보다 한 번 보는 게 낫다."],
+["","윗물","이 맑아야 아랫물이 맑다","윗사람이 바르면 아랫사람도 바르다."],
+["열 번 찍어 아니 넘어가는","나무","없다","아무리 뜻이 굳은 사람도 여러 번 권하면 마음이 바뀐다."],
+["","오르지","못할 나무는 쳐다보지도 마라","안 될 일은 처음부터 욕심내지 마라."],
+["","원님","덕에 나팔 분다","남 덕분에 덩달아 대접받는다."],
+["","뛰는","놈 위에 나는 놈 있다","아무리 잘해도 그보다 나은 사람이 있다."],
+["가는 말이 고와야","오는","말이 곱다","내가 남에게 좋게 해야 남도 나에게 좋게 한다."],
+["","쇠뿔","도 단김에 빼라","할 일은 마음먹었을 때 바로 해야 한다."],
+["","누워서","떡 먹기","아주 쉬운 일."],
+["","식은","죽 먹기","아주 쉬운 일."],
+["제 눈에","안경","","보잘것없어도 제 마음에 들면 좋아 보인다."],
+["","원수","는 외나무다리에서 만난다","미워하는 사람을 피할 수 없는 곳에서 만나게 된다."],
+["","친구","따라 강남 간다","남이 하니까 덩달아 따라 한다."],
+["","소문난","잔치에 먹을 것 없다","이름난 것이 막상 겪어 보면 실속이 없다."],
+["","고생","끝에 낙이 온다","어려움을 견디면 좋은 날이 온다."],
+["","보기","좋은 떡이 먹기도 좋다","겉모양이 좋으면 내용도 좋다."],
+["배보다","배꼽","이 더 크다","딸린 것이 원래 것보다 더 크다."],
+["","방귀","뀐 놈이 성낸다","잘못한 사람이 오히려 화를 낸다."],
+["","미운","아이 떡 하나 더 준다","싫은 사람일수록 더 잘해 주어 나쁜 감정을 쌓지 말라."],
+["","우는","아이 젖 준다","달라고 해야 얻을 수 있다."],
+["","도둑","이 제 발 저리다","잘못한 사람이 스스로 마음을 졸인다."],
+["","길고","짧은 것은 대어 보아야 안다","실제로 겨뤄 봐야 안다."],
+["","목마른","놈이 우물 판다","급한 사람이 먼저 서두른다."],
+["","선무당","이 사람 잡는다","서툰 사람이 일을 그르친다."],
+["","쥐구멍","에도 볕 들 날 있다","몹시 고생하는 사람도 좋은 때가 온다."],
+["잔 잡은 팔이","안으로","굽는다","가까운 사람 편을 들게 된다."],
+["같은 값이면","다홍치마","","같은 값이면 더 좋은 것을 고른다."],
+["","아는","길도 물어 가랬다","익숙한 일도 조심해서 하라."],
+["산","넘어","산이다","어려움이 갈수록 계속된다."],
+["","누이","좋고 매부 좋다","서로 다 이롭다."],
+["찬물도","위아래","가 있다","무슨 일에나 순서가 있다."],
+["","가랑잎","이 솔잎더러 바스락거린다고 한다","제 허물은 모르고 남을 나무란다."],
+["","개똥","도 약에 쓰려면 없다","흔한 것도 막상 필요하면 없다."],
+["말 많은 집은","장맛","도 쓰다","말이 많은 집은 살림이 잘 안된다."],
+["빛 좋은","개살구","","겉만 그럴듯하고 실속이 없다."],
+["","콩","심은 데 콩 나고 팥 심은 데 팥 난다","모든 일은 한 만큼 그대로 결과가 나온다."],
+["꾸어다 놓은","보릿자루","","여럿 속에 끼지 못하고 우두커니 있다."],
+["","굼벵이","도 구르는 재주가 있다","보잘것없어 보여도 재주 하나는 있다."],
+["","지렁이","도 밟으면 꿈틀한다","순한 사람도 너무 업신여기면 성낸다."],
+["","목구멍","이 포도청","먹고살기 위해 어쩔 수 없이 한다."],
+["","사촌","이 땅을 사면 배가 아프다","남 잘되는 것을 시기한다."],
+["","미꾸라지","한 마리가 온 웅덩이를 흐려 놓는다","한 사람이 여럿에게 해를 끼친다."],
+["","달면","삼키고 쓰면 뱉는다","제게 이로우면 취하고 불리하면 버린다."],
+["떡 줄 사람은 꿈도 안 꾸는데","김칫국","부터 마신다","남의 속도 모르고 지레 기대한다."],
+["","시장","이 반찬","배가 고프면 무엇이든 맛있다."],
+["","하나","를 보고 열을 안다","일부를 보면 전체를 짐작할 수 있다."],
+["물에 빠진 놈 건져 놓으니까 내","봇짐","내라 한다","은혜를 입고도 고마운 줄 모르고 도리어 트집을 잡는다."],
+["비 온 뒤에 땅이","굳어진다","","어려움을 겪은 뒤에 더 단단해진다."],
+["","도랑","치고 가재 잡는다","한 가지 일로 두 가지 이득을 본다."],
+["","고양이","목에 방울 달기","실제로 하기 어려운 일을 의논한다."],
+["우물에 가","숭늉","찾는다","성미가 몹시 급하다."],
+["","오뉴월","감기는 개도 아니 걸린다","여름에 감기 걸린 사람을 놀리는 말."],
+["","얌전한","고양이 부뚜막에 먼저 올라간다","겉으로 점잖은 척하는 사람이 먼저 엉뚱한 짓을 한다."],
+["썩어도","준치","","본래 좋은 것은 낡아도 값어치가 있다."],
+["","입에","쓴 약이 병에는 좋다","듣기 싫은 충고가 도움이 된다."],
+["먼 사촌보다 가까운","이웃","이 낫다","가까이 사는 남이 멀리 사는 친척보다 더 도움이 된다."],
+["","부뚜막","의 소금도 집어넣어야 짜다","쉬운 일도 손을 써야 이룬다."],
+["","궁하면","통한다","몹시 어려우면 오히려 길이 열린다."],
+["","굴러온","돌이 박힌 돌 뺀다","새로 온 사람이 원래 있던 사람을 밀어낸다."],
+["","광","에서 인심 난다","살림이 넉넉해야 남을 도울 수 있다."],
+["","모로","가도 서울만 가면 된다","방법이야 어떻든 목적만 이루면 된다."],
+["","자라","보고 놀란 가슴 솥뚜껑 보고 놀란다","한번 혼난 일과 비슷한 것만 봐도 겁낸다."],
+["","하늘의","별 따기","매우 이루기 어려운 일."],
+["","핑계","없는 무덤이 없다","무슨 일에나 둘러댈 말은 있다."],
+["","가지","많은 나무에 바람 잘 날이 없다","자식 많은 부모는 걱정이 그칠 날이 없다."],
+["","잘되면","제 탓 못되면 조상 탓","일이 잘 풀리면 제 공, 안 풀리면 남을 원망한다."],
+["","놓친","고기가 더 커 보인다","잃은 것이 더 아깝게 느껴진다."],
+["","수염","이 대 자라도 먹어야 양반이다","먹는 것이 가장 중요하다."],
+["열 길 물속은 알아도 한 길","사람","의 속은 모른다","남의 마음은 알기 어렵다."],
+["꿈보다","해몽","이 좋다","언짢은 일도 그럴듯하게 돌려 좋게 풀이한다."],
+["땅 짚고","헤엄치기","","아주 쉬운 일."],
+["","불난","집에 부채질한다","남의 어려움을 더 키운다."],
+["","뒷간","에 갈 적 마음 다르고 올 적 마음 다르다","급할 때와 일이 끝난 뒤의 마음이 다르다."],
+["","호박","이 넝쿨째로 굴러떨어졌다","뜻밖에 좋은 것을 얻었다."],
+["숭어가 뛰니까","망둥이","도 뛴다","남이 하니까 분별없이 따라 한다."],
+["","어물전","망신은 꼴뚜기가 시킨다","못난 한 사람이 여럿을 망신시킨다."],
+["","공자","앞에서 문자 쓴다","잘 아는 사람 앞에서 아는 척한다."],
+["","울며","겨자 먹기","싫은 일을 억지로 한다."],
+["옷이","날개","라","옷을 잘 입으면 사람이 돋보인다."],
+["부부 싸움은","칼로","물 베기","부부 싸움은 금방 풀린다."],
+["","고슴도치","도 제 새끼는 함함하다고 한다","자기 자식의 나쁜 점은 모르고 도리어 자랑으로 삼는다."],
+["","감나무","밑에 누워서 홍시 떨어지기를 기다린다","애쓰지 않고 좋은 일만 바란다."],
+["","구관","이 명관이다","먼저 있던 사람이 더 낫다."],
+["","노루","꼬리만 하다","매우 짧다."]];
+// 단계: 쉬움·보통·어려움 (P 번호)
+const SE=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20,21,22,23,24,27,28,29,30,31,46,48,49,50,56,57,75,102,109,110,111,113,117,118,119],SM=[19,25,26,32,34,35,36,37,41,42,43,45,51,52,54,55,58,59,60,62,65,67,68,74,78,80,83,84,85,87,89,95,97,98,103,104,105,108],SH=[33,38,39,40,44,47,53,61,63,64,66,69,70,71,72,73,76,77,79,81,82,86,88,90,91,92,93,94,96,99,100,101,106,107,112,114,115,116,120,121,122,123];
+function shuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function blank(a){return '<span class="bl">'+'○'.repeat(a.length)+'</span>'}
+const JOIN=s=>/^(까지|에서|부터|에|이|가|는|은|를|을|의|도|라)(\s|$)/.test(s);
+function sent(p,fill){return (p[0]?p[0]+' ':'')+(fill?'<b style="color:var(--acc)">'+p[1]+'</b>':blank(p[1]))+(p[2]?(JOIN(p[2])?'':' ')+p[2]:'')}
+function full(p){return (p[0]?p[0]+' ':'')+p[1]+(p[2]?(JOIN(p[2])?'':' ')+p[2]:'')}
+function opts4(p,r){const A=p[1],L=A.length,all=[...new Set(P.map(x=>x[1]))].filter(a=>a!==A);
+ let pool=all.filter(a=>a.length===L);if(pool.length<3)pool=pool.concat(all.filter(a=>Math.abs(a.length-L)===1));
+ return shuf([A,...shuf(pool,r).slice(0,3)],r)}
+// 오늘의 문제 10문제: 쉬움 3 · 보통 4 · 어려움 3 (옛날 말·옛 물건·속담·트로트 섞기)
+function build(day){const r=rng(day*7919),out=[],used=new Set();
+ const wQ=(W,s)=>{const w=W[(day-1)%W.length];const wOpt=shuf(W.filter(x=>x!==w),r).slice(0,3).map(x=>x[1]);const wo=shuf([w[1],...wOpt],r);
+  return {k:'w',s,word:w[0],opts:wo,ans:wo.indexOf(w[1]),aw:w[0]+' = '+w[1],note:w[2],key:w[0],head:'<div class="p">이 옛날 말,<br>무슨 뜻일까요?</div><div class="w">「'+w[0]+'」</div>',say:w[0]+'. 이 옛날 말, 무슨 뜻일까요?',rev:'<b>'+w[0]+'</b> = '+w[1],tease:'「'+w[0]+'」 무슨 뜻일까요?'}};
+ const tQ=(T,s)=>{const t=T[(day-1)%T.length];const pool=[...TE,...TM,...TH].filter(x=>x!==t);const same=T.filter(x=>x!==t);
+  const tOpt=shuf(same,r).slice(0,2).concat(shuf(pool.filter(x=>!same.includes(x)),r).slice(0,1)).map(x=>x[0]);const to=shuf([t[0],...tOpt],r);
+  return {k:'t',s,desc:t[1],opts:to,ans:to.indexOf(t[0]),aw:t[0]+' : '+t[1],note:t[2],key:t[0],head:'<div class="p">이 물건 이름은?</div><div class="d">'+t[1]+'</div>',say:'이 물건 이름은? '+t[1]+'.',rev:'<b>'+t[0]+'</b> ('+t[1]+')',tease:t[1]+' 이 물건 이름은?'}};
+ const pQ=(S,s)=>{const p=P[S[(day-1)%S.length]];const o=opts4(p,r);
+  return {k:'p',s,word:sent(p,false),opts:o,ans:o.indexOf(p[1]),aw:full(p),note:p[3],key:full(p),head:'<div class="p">빈칸에 들어갈 말은?</div><div class="d" style="font-size:26px;font-weight:800;color:var(--ink);line-height:1.6;word-break:keep-all">'+sent(p,false)+'</div>',
+   say:(p[0]?p[0]+', 빈칸, ':'빈칸, ')+(p[2]||'')+'. 빈칸에 들어갈 말은?',rev:sent(p,true)+'<br><span style="font-size:16px;color:var(--sub)">'+p[3]+'</span>',tease:sent(p,false)}};
+ const pick=(L)=>{const a=ORD[L];let k=(day-1)%a.length,g=0;while(used.has(a[k%a.length])&&g<a.length){k++;g++}const i=a[k%a.length];used.add(i);return i};
+ const singerQ=(i,s)=>{const x=TP[i];const others=shuf([...new Set(TP.map(y=>y[1]).filter(n=>n!==x[1]))],r).slice(0,3);const o=shuf([x[1],...others],r);
+  return {k:'a',s,opts:o,ans:o.indexOf(x[1]),key:x[0],aw:'「'+x[0]+'」 - '+x[1],note:card(x),head:'<div class="w">「'+x[0]+'」</div><div class="p">누가 불렀을까요?</div>',say:x[0]+'. 누가 불렀을까요?',rev:'<b>'+x[0]+'</b> - '+x[1],tease:'「'+x[0]+'」 누가 불렀을까요?'}};
+ const titleQ=(i,s)=>{const x=TP[i];const others=shuf(TP.filter(y=>y[1]!==x[1]&&y!==x),r).slice(0,3).map(y=>y[0]);const o=shuf([x[0],...others],r);
+  return {k:'b',s,opts:o,ans:o.indexOf(x[0]),key:x[0],aw:'「'+x[0]+'」 - '+x[1],note:card(x),head:'<div class="p">🎤 '+x[1]+'의 노래</div><div class="d" style="font-size:21px;margin-top:6px">'+x[3]+'</div><div class="p" style="margin-top:6px">어떤 노래일까요?</div>',say:x[1]+'의 노래. '+x[3]+' 어떤 노래일까요?',rev:'<b>'+x[0]+'</b> - '+x[1],tease:x[1]+'의 이 노래, 제목은?'}};
+ const blankQ=(s)=>{const pool=[...ORD[1],...ORD[2]].filter(i=>TP[i][0].includes(' ')&&!used.has(i));const i=pool[(day-1)%pool.length];used.add(i);const x=TP[i];const w=x[0].split(' '),last=w.pop(),front=w.join(' ');
+  const others=shuf([...new Set(TP.filter(y=>y[0].includes(' ')&&y!==x).map(y=>y[0].split(' ').pop()).filter(z=>z!==last))],r).slice(0,3);const o=shuf([last,...others],r);
+  return {k:'c',s,opts:o,ans:o.indexOf(last),key:x[0],aw:'「'+x[0]+'」 - '+x[1],note:card(x),head:'<div class="p">🎤 '+x[1]+'</div><div class="w">「'+front+' <span style="color:var(--acc)">○○</span>」</div><div class="p">빈칸에 들어갈 말은?</div>',say:x[1]+'의 노래. '+front+', 빈칸에 들어갈 말은?',rev:'<b>'+x[0]+'</b> - '+x[1],tease:'🎤 「'+front+' ○○」'}};
+ const eraQ=(s)=>{const pool=[...ORD[1],...ORD[2],...ORD[0]].filter(i=>yr(TP[i][2])&&!used.has(i));const i=pool[(day-1)%pool.length];used.add(i);const x=TP[i];const a=era(yr(x[2]));
+  return {k:'d',s,opts:ERAS,ans:a,key:x[0],aw:'「'+x[0]+'」 - '+x[1]+' ('+x[2]+')',note:card(x),head:'<div class="w">「'+x[0]+'」</div><div class="p">🎤 '+x[1]+'<br>언제 나온 노래일까요?</div>',say:x[1]+'의 '+x[0]+'. 언제 나온 노래일까요?',rev:'<b>'+x[0]+'</b> - '+x[2],tease:'「'+x[0]+'」 언제 나온 노래?'}};
+ out.push(tQ(TE,0),pQ(SE,0),singerQ(pick(0),0));
+ out.push(wQ(WM,1),pQ(SM,1),titleQ(pick(1),1),tQ(TM,1));
+ out.push(wQ(WH,2),pQ(SH,2),day%2?blankQ(2):eraQ(2));
+ return out}
+const QS=build(DAY),N=QS.length;
+let qi=Math.min(cur.a.length,N-1);
+function render(){
+ $('no').textContent=(DARE&&DARE.d!==TODAY?'도전 판 · ':'')+DAY+'번째 판';
+ if(DARE)$('dare').innerHTML=`<div class="dare">💌 <b>${esc(DARE.n)}</b>님의 도전장!<br>10문제 중 <b style="color:var(--acc);font-size:26px">${DARE.s}개</b> 맞혔대요<small>이길 수 있을까요? 아래에서 바로 풀어 보세요</small></div>`;
+ if(cur.end){$('play').classList.add('hide');$('dare').innerHTML='';return renderDone()}
+ const q=QS[qi],answered=cur.a.length>qi;
+ $('steps').innerHTML=STAGE.map((t,s)=>`<div class="${s===q.s?'on':(s<q.s?'ok':'')}">${s<q.s?'✓ ':''}${t}</div>`).join('');
+ $('qno').textContent=`${qi+1} / ${N} 문제`;
+ $('qc').innerHTML=q.head;
+ $('opts').innerHTML=q.opts.map((o,j)=>{let c='';if(answered){if(j===q.ans)c='right';else if(j===cur.a[qi])c='wrong'}return `<button ${answered?'disabled':''} class="${c}" onclick="pick(${j})"><i>${j+1}</i><span>${o}</span></button>`}).join('');
+ $('after').innerHTML=answered?`<div class="note"><b>${cur.a[qi]===q.ans?'⭕ 맞았어요!':'❌ 아쉬워요'}</b>정답: ${q.aw}<br>${q.note}</div><button class="nextq" onclick="next()">${qi<N-1?(QS[qi+1].s>q.s?'다음 단계로 ›':'다음 문제 ›'):'결과 보기 ›'}</button>`:'';
+}
+let COMBO=0;
+function stampFx(txt,sub,bad){const s=document.createElement('div');s.className='stamp'+(bad?' bad':'');s.innerHTML=txt+'<small>'+sub+'</small>';document.body.appendChild(s);setTimeout(()=>s.remove(),2300)}
+function buzz(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A();[[196,0],[147,.16]].forEach(([f,d])=>{const o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=f;const t0=a.currentTime+d;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.08,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+.28);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+.3)})}catch(e){}}
+function pick(j){if(RM)return rpick(j);if(cur.a.length>qi)return;cur.a.push(j);st.days[SK]=cur;const ok=j===QS[qi].ans;if(ok)addDex(QS[qi]);save();
+ render();
+ if(ok){COMBO++;const w=['딩동댕!','훌륭해요!','잘하셨어요!','척척박사!','대단해요!','완벽해요!'];stampFx('정답! '+(COMBO>=3?'🔥':'👏'),w[Math.min(COMBO-1,5)]);confetti();chime();try{navigator.vibrate&&navigator.vibrate([60,40,120])}catch(e){}
+  if(COMBO>=2){const c=document.createElement('div');c.className='combo';c.textContent=COMBO+'연속 정답! '+'🔥'.repeat(Math.min(COMBO-1,3));document.body.appendChild(c);setTimeout(()=>c.remove(),2000)}}
+ else{COMBO=0;stampFx('땡! 😢','정답을 확인해 보세요',true);buzz();try{navigator.vibrate&&navigator.vibrate([80,50,80])}catch(e){}
+  [$('qc'),document.querySelectorAll('#opts button')[j]].forEach(e=>{if(!e)return;e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')})}
+ setTimeout(()=>$('after').scrollIntoView({behavior:'smooth',block:'nearest'}),ok?900:500)}
+function next(){if(qi>=N-1)return finish();const s0=QS[qi].s;qi++;render();window.scrollTo({top:0,behavior:'smooth'});
+ if(QS[qi].s>s0){const got=cur.a.filter((a,i)=>QS[i].s===s0&&a===QS[i].ans).length,cn=QS.filter(x=>x.s===s0).length;const m=document.createElement('div');m.className='clear';
+  m.innerHTML='<div class="box"><div class="ic">'+(got===cn?'🎉':got>0?'👍':'💪')+'</div><h2>'+(s0+1)+'단계 통과!</h2><p>'+(got===cn?cn+'문제 다 맞혔어요!':got>0?cn+'문제 중 '+got+'개 맞혔어요!':'괜찮아요, 다음 단계에서 만회해요!')+'</p><div class="lv">다음: '+STAGE[s0+1]+'</div><button class="share" style="background:var(--th);color:#fff">도전하기 ›</button></div>';
+  m.querySelector('button').onclick=()=>m.remove();document.body.appendChild(m);if(got)confetti();fanfare();try{navigator.vibrate&&navigator.vibrate([100,60,200])}catch(e){}}}
+
+let FROZE=0,RM=null,NEWDEX=[];
+const ALL=[...WM,...WH].map(x=>x[0]).concat([...TE,...TM].map(x=>x[0]),TP.map(x=>x[0]),[...SE,...SM,...SH].map(i=>full(P[i])));
+const keyOf=q=>q.key;
+function addDex(q){st.got=st.got||[];const k=keyOf(q);if(!st.got.includes(k)){st.got.push(k);NEWDEX.push(k)}}
+// 3) 틀린 문제 다시 도전 (점수는 그대로, 맞히면 도감에 들어감)
+function startRetry(){const w=QS.map((q,i)=>i).filter(i=>cur.a[i]!==QS[i].ans);if(!w.length)return;RM={list:w,pos:0,a:[]};$('done').classList.add('hide');$('play').classList.remove('hide');rrender();window.scrollTo({top:0})}
+function rrender(){const i=RM.list[RM.pos],q=QS[i],ans=RM.a.length>RM.pos;
+ $('steps').innerHTML='<div class="on" style="background:var(--acc);border-color:var(--acc)">🔁 틀린 문제 다시 도전 '+(RM.pos+1)+' / '+RM.list.length+'</div>';
+ $('qno').textContent='점수는 그대로예요. 맞히면 사전에 들어가요';
+ $('qc').innerHTML=q.head;
+ const order=RM.order||(RM.order={});const ord=order[i]||(order[i]=shuf([0,1,2,3],Math.random));
+ $('opts').innerHTML=ord.map(j=>{let c='';if(ans){if(j===q.ans)c='right';else if(j===RM.a[RM.pos])c='wrong'}return '<button '+(ans?'disabled':'')+' class="'+c+'" onclick="pick('+j+')"><i>'+(ord.indexOf(j)+1)+'</i><span>'+q.opts[j]+'</span></button>'}).join('');
+ $('after').innerHTML=ans?'<div class="note"><b>'+(RM.a[RM.pos]===q.ans?'⭕ 만회했어요!':'❌ 한 번 더 기억해 두세요')+'</b>정답: '+q.aw+'<br>'+q.note+'</div><button class="nextq" onclick="rnext()">'+(RM.pos<RM.list.length-1?'다음 ›':'결과로 돌아가기 ›')+'</button>':'';}
+function rpick(j){if(RM.a.length>RM.pos)return;RM.a.push(j);const q=QS[RM.list[RM.pos]],ok=j===q.ans;if(ok){addDex(q);save();stampFx('만회! 💪','사전에 들어갔어요');confetti();chime()}else{stampFx('땡! 😢','정답을 기억해 두세요',true);buzz()}rrender();setTimeout(()=>$('after').scrollIntoView({behavior:'smooth',block:'nearest'}),600)}
+function rnext(){if(RM.pos<RM.list.length-1){RM.pos++;rrender();window.scrollTo({top:0,behavior:'smooth'})}else{RM.done=true;const keep=RM;RM=null;$('play').classList.add('hide');renderDone();RM=null;window.scrollTo({top:0})}}
+// 4) 모으기 화면: 못 받은 것이 보이게 (잠긴 칸 + 진행도)
+function dexHTML(){const got=st.got||[],n=got.length,T=ALL.length;
+ return '<div class="dex"><h3>📖 내 옛날 말 사전 '+n+' / '+T+'</h3><div class="bar"><i style="width:'+Math.round(n/T*100)+'%"></i></div><div class="dexg">'+ALL.map(k=>got.includes(k)?'<div class="on'+(NEWDEX.includes(k)?' new':'')+'" onclick="toast(\''+k+'\')">'+k+'</div>':'<div class="off">🔒</div>').join('')+'</div><div class="nextb">맞힌 말과 물건이 여기에 모여요. 틀린 건 다시 도전해서 채워요</div></div>'}
+const ACH=[['🏮','첫 판',s=>[Math.min(s.plays||0,1),1]],['💌','도전장 보내기',s=>[Math.min(s.sent||0,1),1]],['🌱','3일 연속',s=>[Math.min(s.best||0,3),3]],['📖','사전 10개',s=>[Math.min((s.got||[]).length,10),10]],['🔥','3단계 다 정답',s=>[Math.min(s.hard||0,1),1]],['💯','만점',s=>[Math.min(s.perfect||0,1),1]],['🥉','7일 연속',s=>[Math.min(s.best||0,7),7]],['👑','가족 대결 승리',s=>[Math.min(s.wins||0,1),1]],['📚','사전 절반',s=>[Math.min((s.got||[]).length,30),30]]];
+function achHTML(){return '<div class="ach"><h3>🎖 모은 배지 '+ACH.filter(a=>{const[p,t]=a[2](st);return p>=t}).length+' / '+ACH.length+'</h3><div class="achg">'+ACH.map(a=>{const[p,t]=a[2](st),ok=p>=t;return '<div class="'+(ok?'on':'off')+'"><span>'+a[0]+'</span>'+a[1]+(ok?'':'<small>'+p+' / '+t+'</small>')+'</div>'}).join('')+'</div></div>'}
+// 5) 내일 맛보기 + 아침 알림
+function peekHTML(){const nq=build(TODAY+1).filter(q=>q.s===2)[0];return '<div class="peek"><small>👀 내일 3단계 문제 미리 보기</small><b>'+nq.tease+'</b><small>내일 0시에 확인!</small><a class="alarm" target="_blank" rel="noopener" onclick="ev(\'alarm\')" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('🏮 오늘의 옛날 말 풀기')+'&details='+encodeURIComponent(url())+'&recur=RRULE:FREQ%3DDAILY&dates=20261223T080000/20261223T080500&ctz=Asia/Seoul">⏰ 매일 아침 8시 알림 받기</a></div>'}
+let NEWB=null;
+function finish(){cur.end=true;st.days[SK]=cur;
+ if(SK===String(TODAY)){if(st.last!==TODAY){const gap=st.last?TODAY-st.last-1:0;if(st.freeze==null)st.freeze=2;if(!st.last||gap===0)st.streak=(st.streak||0)+1;else if(gap<=st.freeze){st.freeze-=gap;st.streak++;FROZE=gap}else st.streak=1;st.last=TODAY;st.best=Math.max(st.best||0,st.streak);if(st.streak%7===0&&st.freeze<2)st.freeze++}checkBadge()}st.plays=(st.plays||0)+1;if(sc()===N)st.perfect=(st.perfect||0)+1;if(QS.every((q,i)=>q.s!==2||cur.a[i]===q.ans))st.hard=(st.hard||0)+1;if(DARE&&sc()>DARE.s)st.wins=(st.wins||0)+1;
+ save();ev('finish',{score:sc(),dare:DARE?1:0});if(sc()===N){goldRain();fanfare()}else if(sc()>=7){confetti();fanfare()}else chime();try{navigator.vibrate&&navigator.vibrate([100,60,100,60,250])}catch(e){}render();window.scrollTo({top:0});if(NEWB)setTimeout(showMedal,1500);else if(FROZE)setTimeout(()=>toast('🧊 지킴이 '+FROZE+'개로 연속 '+st.streak+'일을 지켰어요!'),1500)}
+const sc=()=>cur.a.filter((a,i)=>a===QS[i].ans).length;
+function grade(n){return n>=N?['🏆','척척박사님!']:n>=8?['🥇','살림 9단!']:n>=5?['🙂','반쯤 아는 사이']:['🐣','요즘 사람이시네요']}
+function marks(h){return cur.a.map((a,i)=>{const m=a===QS[i].ans?'🟩':'🟥';return h?'<span style="animation-delay:'+(0.3+i*0.15)+'s">'+m+'</span>':m}).join('')}
+function renderDone(){const d=$('done');d.classList.remove('hide');const n=sc(),[ic,gt]=grade(n);
+ let vs='';if(DARE){const w=n>DARE.s?'🎉 제가 이겼어요!':n<DARE.s?`😅 ${esc(DARE.n)}님 승!`:'🤝 무승부!';vs=`<div class="vs"><div>나<b>${n}</b></div><div class="x">:</div><div>${esc(DARE.n)}<b>${DARE.s}</b></div></div><div class="grade">${w}</div>`}
+ d.innerHTML=`<div class="grade">${ic} ${gt}</div><div class="big1">${n} / 6</div><div class="marks">${marks(1)}</div>${vs}
+ <div class="duel">${DARE?`<h3>결과를 알려 주세요</h3><p>${esc(DARE.n)}님께 내 점수를 보내요</p><button class="share" onclick="sendBack()">💬 카톡으로 결과 보내기</button>`:`<h3>👵 엄마·아빠는 몇 개 맞힐까요?</h3><p>같은 6문제를 풀고 나랑 점수를 겨뤄요. 정답은 가려서 보내요</p><input id="me" maxlength="10" placeholder="내 이름 (예: 큰딸)" value="${esc(st.me||'')}"><button class="share" onclick="sendDare()">💌 카톡으로 도전장 보내기</button>`}<button class="share band" onclick="sendBand()">밴드로 보내기</button></div>
+ ${cur.a.some((a,i)=>a!==QS[i].ans)?`<button class="share retry" onclick="startRetry()">🔁 틀린 문제 다시 도전 (${cur.a.filter((a,i)=>a!==QS[i].ans).length}개)</button>`:''}
+ ${SK===String(TODAY)?attHTML()+`<div style="text-align:center"><span class="frz">🧊 쉬는 날 지킴이 ${st.freeze==null?2:st.freeze}개 · 하루 빠져도 연속 기록을 지켜 줘요</span></div>`:''}
+ ${peekHTML()}${dexHTML()}${achHTML()}
+ <div class="tmr">내일 0시에 새 6문제가 열려요<b id="cd"></b></div>
+ <details class="rev"><summary>오늘 문제·정답 다시 보기</summary><ol>${QS.map((q,i)=>`<li>${cur.a[i]===q.ans?'⭕':'❌'} ${q.rev}</li>`).join('')}</ol></details>
+ <a class="lib" href="${LIB}" target="_blank" rel="noopener" onclick="ev('lib')"><b>🏮 이런 옛말이 가득한 조선 이야기</b><br>잠들기 전 듣는 야담, 등불 도서관에서 들어 보세요 ›</a>
+ ${TEST?`<a class="tbtn" href="?test=1&day=${DAY+1}">시험용: 다음 판 ›</a><a class="tbtn" href="#" onclick="localStorage.removeItem(KEY);location.reload();return false">시험용: 기록 지우기</a>`:''}`;
+ d.classList.add('rise');tick()}
+function tick(){const e=$('cd');if(!e)return;const n=new Date(Date.now()+9*3600e3);const s=86400-(n.getUTCHours()*3600+n.getUTCMinutes()*60+n.getUTCSeconds());e.textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,'0')).join(':');if(!TEST&&kstDay()!==TODAY&&!DARE){location.reload();return}setTimeout(tick,1000)}
+function url(){return location.protocol==='file:'?'(주소 준비 중)':location.origin+location.pathname}
+function dareText(){const me=($('me')&&$('me').value.trim())||'';if(me){st.me=me;save()}
+ const link=url()+(url().startsWith('(')?'':`?d=${DAY}&s=${sc()}`+(me?'&n='+encodeURIComponent(me):''));
+ return `🌟 오늘의 문제 ${N}문제\n${me?me+'는 ':'나는 '}${sc()}개 맞혔어요 ${marks()}\n${QS[QS.length-3].tease}\n엄마(아빠)는 몇 개 맞힐까요? 👇\n${link}`}
+function backText(){return `🏮 도전장 결과!\n${DARE.n} ${DARE.s}개 : 나 ${sc()}개 ${marks()}\n${sc()>DARE.s?'내가 이겼다 😄':sc()<DARE.s?'이번엔 졌네 😅 내일 다시!':'무승부 🤝'}\n내일 새 문제로 또 겨뤄요 👇\n${url()}`}
+function out(t,to){ev('share',{to,dare:DARE?1:0});try{if(to==='kakao'&&navigator.share){navigator.share({text:t}).catch(()=>copy(t));return}}catch(e){}copy(t)}
+function copy(t){try{navigator.clipboard.writeText(t).then(()=>toast('복사했어요. 카톡 대화창에 붙여 넣으세요'),()=>toast('길게 눌러 복사해 주세요'))}catch(e){toast('길게 눌러 복사해 주세요')}}
+function sendDare(){st.sent=(st.sent||0)+1;save();out(dareText(),'kakao')}
+function sendBack(){out(backText(),'kakao')}
+function sendBand(){const t=DARE?backText():dareText();ev('share',{to:'band'});window.open('https://band.us/plugin/share?body='+encodeURIComponent(t)+'&route='+encodeURIComponent(url()),'_blank')}
+function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2200)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function applyBig(){document.body.classList.toggle('big',!!st.big);$('bigBtn').textContent=st.big?'글자 작게':'글자 크게'}
+function toggleBig(){st.big=!st.big;save();applyBig()}
+function speak(){try{const ss=window.speechSynthesis;if(!ss){toast('이 휴대폰은 읽어 주기를 지원하지 않아요');return}ss.cancel();let t;
+ if(cur.end)t=`${N}문제 중 ${sc()}개 맞혔어요.`;else{const q=QS[qi];t=q.say+' '+q.opts.map((o,j)=>['일 번','이 번','삼 번','사 번'][j]+', '+o).join('. ')}
+ const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.85;const v=ss.getVoices().find(x=>/ko/i.test(x.lang));if(v)u.voice=v;ss.speak(u)}catch(e){}}
+function keepTest(a){if(TEST){location.href=a.getAttribute('href')+'?test=1';return false}return true}
+const BADGES=[[3,'🌱','새싹','사흘 연속! 좋은 습관이 싹텄어요.'],[7,'🥉','동메달','일주일 내내 오셨어요!'],[14,'🥈','은메달','2주 연속! 정말 꾸준하세요.'],[30,'🥇','금메달','한 달 개근! 대단하세요.'],[100,'👑','왕관','100일 개근! 옛날 말 박사님이에요.']];
+function attHTML(){const s=st.streak,k=((s-1)%7)+1,got=st.badges||[];const nb=BADGES.find(b=>b[0]>s);
+ return `<div class="att"><h3>📅 연속 ${s}일째 출석${(st.best||0)>s?` <small style="font-size:15px;color:var(--mut)">(최고 ${st.best}일)</small>`:''}</h3><div class="board">${[1,2,3,4,5,6,7].map(i=>`<div class="${i<=k?'on':''}${i===k?' new':''}">${i<=k?'참':i}</div>`).join('')}</div>${nb?`<div class="nextb">${nb[0]-s}일 더 오시면 <b>${nb[1]} ${nb[2]}</b></div>`:''}<div class="badges">${BADGES.slice(0,4).map(b=>`<div class="${got.includes(b[0])?'got':''}"><span>${b[1]}</span>${b[0]}일</div>`).join('')}</div></div>`}
+function checkBadge(){st.badges=st.badges||[];const b=BADGES.find(x=>x[0]===st.streak&&!st.badges.includes(x[0]));if(b){st.badges.push(b[0]);NEWB=b}}
+function showMedal(){const b=NEWB;if(!b)return;NEWB=null;const m=document.createElement('div');m.className='medal';m.innerHTML=`<div class="box"><div class="ic">${b[1]}</div><h2>${b[0]}일 연속 출석!</h2><p><b style="color:var(--ink)">${b[2]}</b>을 받으셨어요. ${b[3]}</p><button class="share" style="background:var(--th);color:#fff">고마워요</button></div>`;m.querySelector('button').onclick=()=>m.remove();document.body.appendChild(m);try{goldRain();fanfare()}catch(e){}}
+function ev(n,p){try{if(!TEST&&window.gtag)gtag('event',n,Object.assign({quiz:'합친판',day:DAY},p||{}))}catch(e){}}
+applyBig();render();
+</script>
+<script>const GAME={"id":"td","title":"오늘의 문제","lib":"🏮 옛말·옛 노래가 가득한 조선 이야기","dex":"📖 모은 것"};const IMGS=['맷돌','다듬잇돌','물레','요강','똬리','베틀','지게','가마솥','절구','장독','호롱','화로'];QS.forEach(q=>{if(q.k==='t'&&IMGS.includes(q.key))q.head='<img class="obj" src="img/'+q.key+'.jpg" alt="">'+'<div class="p" style="color:var(--ink);font-size:24px;font-weight:800">이 물건 이름은?</div><div class="d" style="font-size:18px;color:var(--sub);margin-top:4px">'+q.desc+'</div>'});</script>
+<script src="flow10.js?v=7"></script>
+<script>(function(){try{if(cur.end||!QRANK.rows().length)return;const p=$("play");const d=document.createElement("div");d.id="hrk";d.className="hrk";d.innerHTML=QRANK.tableHTML()+'<div class="rk-wait">다 풀면 나도 순위에 들어가요 👇</div>';p.parentNode.insertBefore(d,p)}catch(e){}})();</script>
+<script src="game10.js?v=7"></script>
+<script>const _rdx=renderDone;renderDone=function(){const h=$("hrk");if(h)h.remove();_rdx()};</script>
+<script src="voice.js?v=7"></script>
+</body>
+</html>
