@@ -269,7 +269,7 @@ body.th-y .opts{gap:8px;margin-top:10px}body.th-y .opts button{min-height:58px;p
 .ytb{display:block;margin-top:10px;background:#ff0033;color:#fff!important;text-decoration:none;font-weight:900;font-size:19px;text-align:center;padding:12px;border-radius:12px}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="ui.css?v=10">
+<link rel="stylesheet" href="ui.css?v=11">
 </head>
 <body class="th-y v3">
 <div class="wrap">
@@ -1039,11 +1039,23 @@ function ev(n,p){try{if(!TEST&&window.gtag)gtag('event',n,Object.assign({quiz:'�
 applyBig();render();
 </script>
 <script>const GAME={"id":"td","title":"오늘의 문제","lib":"🏮 옛말·옛 노래가 가득한 조선 이야기","dex":"📖 모은 것"};const IMGS=['맷돌','다듬잇돌','물레','요강','똬리','베틀','지게','가마솥','절구','장독','호롱','화로'];QS.forEach(q=>{if(q.k==='t'&&IMGS.includes(q.key))q.head='<img class="obj" src="img/'+q.key+'.jpg" alt="">'+'<div class="p" style="color:var(--ink);font-size:24px;font-weight:800">이 물건 이름은?</div><div class="d" style="font-size:18px;color:var(--sub);margin-top:4px">'+q.desc+'</div>'});</script>
-<script src="flow10.js?v=10"></script>
+<script src="flow10.js?v=11"></script>
 <script>(function(){try{if(cur.end||!QRANK.rows().length)return;const p=$("play");const d=document.createElement("div");d.id="hrk";d.className="hrk";d.innerHTML=QRANK.tableHTML()+'<div class="rk-wait">다 풀면 나도 순위에 들어가요 👇</div>';p.parentNode.insertBefore(d,p)}catch(e){}})();</script>
-<script src="game10.js?v=10"></script>
+<script src="game10.js?v=11"></script>
+<style>#home10{position:fixed;inset:0;z-index:40;background:var(--bg,#F6F1EA);overflow:auto;-webkit-overflow-scrolling:touch}#hrk,.intro{display:none!important}
+.todayk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.todayk div{background:#fff;border-radius:16px;padding:12px 6px;text-align:center;font-size:17px;font-weight:800;line-height:1.35}.todayk i{display:block;font-style:normal;font-size:30px;margin-bottom:4px}.todayk small{display:block;font-size:16px;color:#5F574E;font-weight:700}</style>
+<div id="home10" class="v3"><div class="home-wrap"><div class="appbar"><div class="tt" style="padding-left:6px">오늘의 문제<small>하루 10문제 · 누르거나 말로 대답해요</small></div></div><div id="home10b"></div></div></div>
+<script>(function(){const d=new Date(Date.now()+9*3600e3);const ds=(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 '+'일월화수목금토'[d.getUTCDay()]+'요일';
+const a=cur.a.length,end=cur.end;const h2=end?'오늘 문제 다 푸셨어요!<br>내일 또 만나요':a?'오늘의 문제,<br>이어서 풀어 볼까요?':'오늘의 문제,<br>10문제 풀어 볼까요?';
+const btn=end?'▶ 오늘 결과 보기':a?'▶ 이어 풀기 ('+(a+1)+'번부터)':'▶ 오늘 문제 풀기';
+const rk=(window.QRANK&&QRANK.rows().length)?'<div class="hrk">'+QRANK.tableHTML()+(end?'<button class="btn kakao" style="width:100%" onclick="QRANK.send()">🏆 가족방에 순위 올리기</button>':'<div class="rk-wait">10문제 다 풀면 나도 순위에 들어가요</div>')+'</div>':'';
+document.getElementById('home10b').innerHTML='<div class="hero"><small>'+ds+'</small><h2>'+h2+'</h2><div class="st"><span>🔥 연속 '+(st.streak||0)+'일</span><span>✅ 오늘 '+(end?N:a)+' / '+N+'문제</span></div><a class="start" href="#" onclick="startToday();return false">'+btn+'</a></div>'+rk
++'<div class="todayk"><div><i>🏮</i>옛 물건·<br>옛날 말<small>4문제</small></div><div><i>📜</i>속담<small>3문제</small></div><div><i>🎵</i>트로트<small>3문제</small></div></div>'
++'<div class="tip">쉬운 문제부터 어려운 문제까지, 3분이면 끝나요</div><div class="tip">🎤 보기를 누르기 어려우면 <b>말로 대답</b> 버튼을 눌러 보기 이름이나 번호를 말씀하세요</div><div class="tip">매일 0시에 새 문제가 열려요. 하루 빠져도 🧊 지킴이가 연속 기록을 지켜 줘요</div>';
+document.body.style.overflow='hidden';})();
+function startToday(){const h=document.getElementById('home10');if(h)h.remove();document.body.style.overflow='';window.scrollTo({top:0});try{ev('start')}catch(e){}}</script>
 <script>const _rdx=renderDone;renderDone=function(){const h=$("hrk");if(h)h.remove();_rdx()};</script>
-<script src="voice.js?v=10"></script>
+<script src="voice.js?v=11"></script>
 <style>#bk,.home-link{display:none!important}.intro{background:#FFF8E6;border:1.5px solid #E8C45A;border-radius:12px;padding:6px 10px;margin:0 0 8px;font-size:17px;white-space:nowrap;font-weight:800;text-align:center;color:#4A3B12}.fixok{color:#1d6b3a!important}#prog .seg{display:flex!important;gap:4px}#prog .seg i{flex:1;min-width:0}</style>
 <script>(function(){const dp=drawProg;drawProg=function(){dp();if(!cur.end&&!RM&&qi===0&&cur.a.length===0){const p=$('prog');if(p&&!p.querySelector('.intro'))p.insertAdjacentHTML('afterbegin','<div class="intro">오늘 '+N+'문제 · 3분 · 🎤 말로도 대답</div>')}};drawProg()})();</script>
 </body>
