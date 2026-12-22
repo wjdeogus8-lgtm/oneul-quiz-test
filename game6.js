@@ -4,7 +4,7 @@ function goHome(){location.href='home.html'+(TEST?'?test=1':'')}
 function kstD(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,10)}
 function drawProg(){$('fire').textContent='🔥 '+(st.streak||0);$('ts').textContent=(DARE?'도전 판 · ':'')+DAY+'번째 판';
  if(cur.end&&!RM){$('prog').innerHTML='';return}
- if(RM){$('prog').innerHTML='<div class="lb"><span>🔁 틀린 문제 다시 풀기</span><b>'+(RM.pos+1)+' / '+RM.list.length+'</b></div><div class="rnote">맞히면 결과에 바로 반영돼요 💪</div>';return}
+ if(RM){$('prog').innerHTML='<div class="lb"><span>🔁 틀린 문제 다시 풀기</span><b>'+(RM.pos+1)+' / '+RM.list.length+'</b></div><div class="rnote">점수는 그대로예요. 복습해 봐요 💪</div>';return}
  const q=QS[qi];$('prog').innerHTML='<div class="lb"><span>'+(qi+1)+' / 6 문제</span><b>'+STAGE[q.s]+'</b></div><div class="seg">'+QS.map((x,i)=>'<i class="'+(i<cur.a.length?(cur.a[i]===x.ans?'ok':'bad'):(i===qi?'now':''))+'"></i>').join('')+'</div>'}
 const _render=render;render=function(){_render();drawProg()};
 const _rr=rrender;rrender=function(){_rr();drawProg()};
@@ -17,15 +17,15 @@ const _rpick=rpick;rpick=function(j){const i=RM.list[RM.pos];const first=!(RM.a.
 marks=function(h){return cur.a.map((a,i)=>{const m=a===QS[i].ans?'🟩':FX().includes(i)?'🟨':'🟥';return h?'<span style="animation-delay:'+(0.3+i*0.15)+'s">'+m+'</span>':m}).join('')};
 function tabSw(i){document.querySelectorAll('.tabs button').forEach((b,k)=>b.classList.toggle('on',k===i));document.querySelectorAll('.panel').forEach((p,k)=>p.classList.toggle('hide',k!==i))}
 renderDone=function(){if(SK===String(TODAY)){try{localStorage.setItem('qd_'+GAME.id+(TEST?'t':''),kstD())}catch(e){}try{if(!TEST||!qp.get('day'))QRANK.save(GAME.id,sc())}catch(e){}}const d=$('done');d.classList.remove('hide');$('prog').innerHTML='';
- const n=sc(),f=FX().filter(i=>cur.a[i]!==QS[i].ans).length,tot=n+f,[ic,gt]=grade(tot),wrong=wrongLeft().length;
+ const n=sc(),f=FX().filter(i=>cur.a[i]!==QS[i].ans).length,tot=n,[ic,gt]=grade(n),wrong=wrongLeft().length;
  const vs=DARE?'<div class="vs3"><div>나<b>'+n+'</b></div><div>vs</div><div>'+esc(DARE.n)+'<b>'+DARE.s+'</b></div></div><div class="gr">'+(n>DARE.s?'🎉 제가 이겼어요!':n<DARE.s?'😅 '+esc(DARE.n)+'님 승!':'🤝 무승부!')+'</div>':'';
  const WHO=['엄마','아빠','큰딸','작은딸','아들','며느리','손주'];const me=st.me||'';
  const dareBox=DARE?'<button class="btn kakao" onclick="sendBack()">💬 '+esc(DARE.n)+'님께 결과 보내기</button>'
   :'<div style="font-size:20px;font-weight:900;margin-top:18px">👵 가족은 몇 개 맞힐까요?</div><div style="font-size:17px;color:var(--sub);margin-top:4px">나는 누구인지 골라 주세요</div><div class="chips">'+WHO.map(w=>'<button type="button" class="'+(me===w?'on':'')+'" onclick="pickMe(this,\''+w+'\')">'+w+'</button>').join('')+'<button type="button" onclick="pickMe(this,\'\')">직접 쓰기</button></div><input id="me" class="me-in'+(me&&!WHO.includes(me)?' show':'')+'" maxlength="10" placeholder="이름 쓰기 (예: 김순자)" value="'+esc(me)+'"><button class="btn kakao" onclick="sendDare()">💌 카톡으로 도전장 보내기</button>';
- d.innerHTML='<div class="sum"><div class="gr">'+ic+' '+gt+'</div><div class="ring" style="--p:'+Math.round(tot/6*100)+'"><div><b>'+tot+'</b><small>/ 6 맞힘</small></div></div>'+(f?'<div class="fixl">처음 '+n+'개 + 다시 풀어 '+f+'개 💪</div>':'')+'<div class="mk marks">'+marks(1)+'</div>'+vs
+ d.innerHTML='<div class="sum"><div class="gr">'+ic+' '+gt+'</div><div class="ring" style="--p:'+Math.round(tot/6*100)+'"><div><b>'+tot+'</b><small>/ 6 맞힘</small></div></div>'+(f?'<div class="fixl">다시 풀어 맞힌 '+f+'개는 점수에 안 들어가요</div>':'')+'<div class="mk marks">'+marks(1)+'</div>'+vs
  +(SK===String(TODAY)&&window.QFLOW?QFLOW.html(GAME.id):'')
  +(wrong?'<button class="btn re" onclick="startRetry()">🔁 틀린 문제 다시 풀기 ('+wrong+'개)</button>':(f?'<div class="fixok">✅ 틀린 문제까지 다 풀었어요!</div>':''))
- +(DARE||!window.QRANK||SK!==String(TODAY)?dareBox:QRANK.boxHTML())+(f&&!DARE?'<div class="fixs">순위에는 처음 점수 '+n+'개로 들어가요 (공정하게)</div>':'')+'</div>'
+ +(DARE||!window.QRANK||SK!==String(TODAY)?dareBox:QRANK.boxHTML())+'</div>'
  +'<button class="home-link" onclick="goHome()">🏠 처음 화면으로</button>'
  +peekHTML()+'<div class="tmr">다음 판까지<b id="cd"></b></div>'
  +'<div class="tabs"><button class="on" onclick="tabSw(0)">📅 출석</button><button onclick="tabSw(1)">'+GAME.dex+'</button><button onclick="tabSw(2)">🎖 배지</button></div>'
