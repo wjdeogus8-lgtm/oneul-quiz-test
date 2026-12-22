@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>오늘의 속담 한 문제</title>
+<meta property="og:title" content="오늘의 속담 한 문제">
+<meta property="og:description" content="하루 한 문제, 1분이면 끝. 몇 번 만에 맞히나요?">
+
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}if(new URLSearchParams(location.search).get('test')!=='1'){gtag('js',new Date());gtag('config','G-F0JPFSFYWG')}</script>
+<style>
+:root{--bg:#fbf8f2;--ink:#1f1d1a;--mut:#77706a;--line:#e4ddd2;--ok:#3a9d5d;--near:#d9a521;--no:#b9b2a8;--acc:#c8442f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:520px;margin:0 auto;padding:18px 18px 40px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+header h1{font-size:22px;margin:0;letter-spacing:-.02em}
+header small{display:block;font-size:13px;color:var(--mut);font-weight:600}
+body.big{zoom:1.2}
+.tools{display:flex;gap:6px;margin-left:auto}
+.ib{white-space:nowrap}
+.ib{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:15px;font-weight:700;cursor:pointer;color:var(--ink)}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 18px;font-size:25px;line-height:1.7;font-weight:700;text-align:center;word-break:keep-all}
+.blank{display:inline-flex;gap:4px;vertical-align:middle;margin:0 4px}
+.blank span{display:inline-flex;align-items:center;justify-content:center;width:38px;height:42px;border:2px dashed var(--acc);border-radius:8px;color:var(--acc);font-size:22px;background:#fff7f4}
+.blank.solved span{border-style:solid;border-color:var(--ok);background:#eef8f1;color:var(--ok)}
+.hints{margin:16px 0 6px;display:flex;flex-direction:column;gap:8px}
+.hint{background:#fff;border-left:5px solid var(--near);border-radius:8px;padding:10px 14px;font-size:17px;line-height:1.5}
+.hint b{color:var(--mut);font-size:14px;display:block}
+.rows{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.row{display:flex;gap:6px;justify-content:center;align-items:center}
+.row .n{width:26px;color:var(--mut);font-size:14px;font-weight:700}
+.cell{width:46px;height:50px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff}
+.cell.ok{background:var(--ok)}.cell.near{background:var(--near)}.cell.no{background:var(--no)}
+.cell.empty{background:#fff;border:2px solid var(--line)}
+.inrow{display:flex;gap:8px;margin-top:8px}
+input{flex:1;font-size:22px;padding:14px 14px;border-radius:12px;border:2px solid var(--ink);font-family:inherit;min-width:0}
+button.go{font-size:20px;font-weight:800;padding:0 22px;border-radius:12px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.left{text-align:center;color:var(--mut);font-size:16px;margin-top:10px;font-weight:600}
+.msg{text-align:center;font-size:16px;color:var(--acc);min-height:24px;margin-top:8px;font-weight:700}
+.done{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:20px;text-align:center;margin-top:16px}
+.done h2{margin:0 0 6px;font-size:26px}
+.done .mean{font-size:17px;color:var(--mut);margin:6px 0 14px;line-height:1.5}
+.share{width:100%;font-size:21px;font-weight:800;padding:16px;border-radius:12px;border:0;background:#fee500;color:#191600;cursor:pointer;margin-top:6px}
+.share.band{background:#06c755;color:#fff;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
+.stats div{font-size:13px;color:var(--mut)}.stats b{display:block;font-size:24px;color:var(--ink)}
+.next{font-size:16px;color:var(--mut);margin-top:12px}
+.next b{color:var(--ink);font-variant-numeric:tabular-nums}
+.dist{text-align:left;margin-top:10px}
+.dist div{display:flex;align-items:center;gap:6px;font-size:14px;margin:3px 0}
+.dist i{display:inline-block;height:18px;background:var(--no);border-radius:4px;min-width:18px;color:#fff;font-style:normal;font-size:12px;text-align:right;padding-right:5px;line-height:18px}
+.dist i.me{background:var(--ok)}
+.tmr{background:#f3efe6;border-radius:12px;padding:14px;margin:4px 0 12px;font-size:17px;font-weight:700}
+.tmr b{display:block;font-size:34px;font-variant-numeric:tabular-nums;margin:4px 0}
+.tmr span{font-size:15px;color:var(--mut)}
+.lib{display:block;margin-top:10px;padding:14px;border-radius:12px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-size:16px;line-height:1.5}
+.lib b{color:var(--acc);font-size:18px}
+.tbtn{display:block;margin-top:10px;padding:14px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:17px;border:2px solid var(--ink)}
+.how{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:18px;z-index:9}
+.how .box{background:#fff;border-radius:16px;padding:22px;max-width:440px;font-size:17px;line-height:1.65}
+.how h3{margin:0 0 8px;font-size:22px}
+.how .ex{display:flex;gap:5px;margin:6px 0}
+.how .ex .cell{width:36px;height:40px;font-size:19px}
+.sw{display:flex;gap:6px;margin-bottom:12px}.sw a{flex:1;text-align:center;padding:10px;border-radius:10px;border:2px solid var(--ink);font-weight:800;font-size:17px;text-decoration:none;color:var(--ink);background:#fff}.sw a.on{background:var(--ink);color:#fff}
+.hide{display:none!important}
+.share.bonus{background:var(--th,#3a9d5d);color:#fff;margin-top:8px}.share.bonus small{font-size:16px;opacity:.9;white-space:nowrap}.share.bonus{font-size:21px;padding:16px 8px}
+.bdone{background:#fff8e6;border:2px solid #efd99a;border-radius:14px;padding:14px;font-size:19px;font-weight:800;margin:8px 0;word-break:keep-all}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;font-size:16px;opacity:0;transition:.3s;pointer-events:none}
+
+/* 어르신용 큰 글씨 디자인 */
+:root{--mut:#55504a;--line:#d6cdbf;--acc:#b8361f}
+html,body{font-size:19px;line-height:1.6}
+.wrap{padding:16px 16px 48px}
+.sw a{font-size:20px;padding:13px 8px;border-radius:14px}
+header{border-bottom-width:3px;padding-bottom:12px;margin-bottom:20px}
+header h1{font-size:27px}
+header small{font-size:16px;color:var(--mut)}
+.tools{gap:8px;width:100%;margin-left:0}
+.ib{flex:1;font-size:18px;padding:12px 6px;border:2px solid var(--line);border-radius:12px;min-height:50px}
+.q{font-size:30px;padding:26px 16px;border:2px solid var(--line);border-radius:18px;line-height:1.6}
+.who{font-size:19px;color:var(--mut)}.who b{font-size:24px}
+.blank span{width:44px;height:50px;font-size:26px;border-width:3px}
+.blank span.ch{color:#a9604c;font-size:23px;font-weight:800}
+.long .blank span{width:38px;height:46px;font-size:22px}
+.hint{font-size:20px;padding:14px 16px;border-left-width:6px;line-height:1.55}
+.hint b{font-size:16px;margin-bottom:2px}
+.chs button{font-size:23px;padding:16px 6px;min-height:60px}
+.cell{width:52px;height:56px;font-size:27px;border-radius:10px}
+.long .cell{width:42px;height:50px;font-size:23px}
+.row .n{font-size:16px}
+input{font-size:24px;padding:16px;border-width:3px;border-radius:14px}
+input::placeholder{color:#8c857d}
+button.go{font-size:23px;padding:0 24px;border-radius:14px;min-height:62px}
+.left{font-size:19px;color:var(--mut)}
+.msg{font-size:20px;min-height:30px}
+.done{padding:22px 16px;border-width:3px;border-radius:18px}
+.done h2{font-size:30px}
+.done .mean{font-size:20px;color:var(--mut)}
+.tmr{font-size:20px}.tmr b{font-size:40px}.tmr span{font-size:18px}
+.share{font-size:23px;padding:18px;border-radius:14px}
+.lib,.tbtn{font-size:19px;padding:16px;border-radius:14px}.lib b{font-size:21px}
+.stats div{font-size:16px}.stats b{font-size:28px}
+.dist{display:none}
+.done,.done *,.hint,.left,.msg{word-break:keep-all}
+.how .box{font-size:20px;line-height:1.7;max-height:90vh;overflow:auto}.how h3{font-size:26px}
+.toast{font-size:19px;padding:14px 20px}
+
+/* 맞힘 효과 */
+@keyframes flipIn{0%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+@keyframes popIn{0%{transform:translate(-50%,-50%) scale(.2) rotate(-12deg);opacity:0}55%{transform:translate(-50%,-50%) scale(1.15) rotate(3deg);opacity:1}75%{transform:translate(-50%,-50%) scale(.95)}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes fadeOut{to{opacity:0;transform:translate(-50%,-60%) scale(1.05)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
+@keyframes rise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.blank.solved span{animation:flipIn .45s ease-out both}
+.blank.solved span:nth-child(2){animation-delay:.12s}.blank.solved span:nth-child(3){animation-delay:.24s}.blank.solved span:nth-child(4){animation-delay:.36s}.blank.solved span:nth-child(5){animation-delay:.48s}
+.stamp{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);text-align:center;z-index:20;background:var(--ok);color:#fff;font-size:44px;font-weight:900;padding:18px 34px;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.25);white-space:nowrap;animation:popIn .6s cubic-bezier(.2,.9,.3,1.2) both, fadeOut .5s ease-in 1.6s forwards;pointer-events:none}
+.stamp small{display:block;font-size:20px;font-weight:700;text-align:center;opacity:.95}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:19}
+.shake{animation:shake .45s}
+.done.rise{animation:rise .6s ease-out both}
+@media (prefers-reduced-motion:reduce){.blank.solved span,.stamp,.done.rise{animation:none}}
+
+/* 출석 보상 */
+.att{background:#fff8e6;border:2px solid #efd99a;border-radius:16px;padding:14px 12px;margin:4px 0 12px}
+.att h3{margin:0 0 10px;font-size:21px}
+.board{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.board div{aspect-ratio:1;border-radius:50%;border:2px dashed #d9c48a;display:flex;align-items:center;justify-content:center;font-size:14px;color:#b5a26a;font-weight:800;background:#fff}
+.board div.on{border:3px solid var(--acc);color:var(--acc);background:#fff1ec;font-size:15px;transform:rotate(-8deg)}
+.board div.new{animation:thump .7s cubic-bezier(.2,.9,.3,1.3) .3s both}
+@keyframes thump{0%{transform:scale(2.6) rotate(-30deg);opacity:0}60%{transform:scale(.9) rotate(-6deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}
+.nextb{font-size:18px;margin-top:10px;color:var(--mut)}.nextb b{color:var(--ink)}
+.badges{display:flex;justify-content:space-between;margin-top:10px}
+.badges div{flex:1;text-align:center;font-size:13px;color:var(--mut);font-weight:700}
+.badges span{display:block;font-size:30px;filter:grayscale(1);opacity:.3}
+.badges .got span{filter:none;opacity:1}.badges .got{color:var(--ink)}
+.medal{position:fixed;inset:0;background:rgba(20,15,5,.6);display:flex;align-items:center;justify-content:center;z-index:30;padding:20px}
+.medal .box{background:#fff;border-radius:22px;padding:26px 20px;text-align:center;max-width:360px;width:100%;animation:popBox .55s cubic-bezier(.2,.9,.3,1.25) both}
+.medal .ic{font-size:92px;line-height:1.1;animation:spinIn 1s ease-out both}
+.medal h2{font-size:30px;margin:8px 0 4px}.medal p{font-size:20px;margin:0 0 16px;color:var(--mut);word-break:keep-all}
+@keyframes popBox{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes spinIn{0%{transform:rotateY(0) scale(.3)}70%{transform:rotateY(720deg) scale(1.15)}100%{transform:rotateY(720deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.board div.new,.medal .box,.medal .ic{animation:none}}
+
+/* 문제 종류별 색 */
+body.th-s{--th:#1d6b57;--thl:#e6f3ee;--thm:#bfe0d3}
+body.th-t{--th:#a8285f;--thl:#fbe9f0;--thm:#f1c2d6}
+html,body.th-s,body.th-t{background:var(--thl)}
+.sw{gap:8px}
+.sw a{display:flex;align-items:center;justify-content:center;gap:6px;font-size:21px;padding:14px 6px;border-width:3px}
+.sw a.s{border-color:#1d6b57;color:#1d6b57}.sw a.t{border-color:#a8285f;color:#a8285f}
+.sw a.s.on{background:#1d6b57;color:#fff}.sw a.t.on{background:#a8285f;color:#fff}
+.sw a:not(.on){opacity:.85}
+.sw a i{font-style:normal;font-size:20px}
+.sw a{white-space:nowrap;font-size:19px;gap:4px;padding:13px 4px;min-width:0}
+.board{grid-template-columns:repeat(7,minmax(0,1fr))}.board div{min-width:0;font-size:13px}.board div.on{font-size:13px}.badges div{min-width:0}
+body.big .sw a{font-size:16px;padding:12px 2px}body.big .sw a i{font-size:16px}
+.kind{display:flex;align-items:center;gap:12px;background:var(--th);color:#fff;border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.kind i{font-style:normal;font-size:40px;line-height:1}
+.kind b{display:block;font-size:28px;letter-spacing:-.02em}
+.kind small{display:block;font-size:16px;opacity:.9;font-weight:600}
+header{border-bottom-color:var(--th)}
+header h1{display:none}
+.q{border-color:var(--thm);border-width:3px;background:#fff}
+button.go{background:var(--th)}
+input{border-color:var(--th)}
+.done{border-color:var(--th)}
+
+/* 100일 상장 */
+.cert{position:fixed;inset:0;background:rgba(20,15,5,.7);display:flex;align-items:center;justify-content:center;z-index:40;padding:14px}
+.cert .box{background:#fff;border-radius:20px;padding:18px 16px;width:100%;max-width:420px;max-height:94vh;overflow:auto;text-align:center}
+.cert h3{margin:0 0 6px;font-size:24px}.cert p{margin:0 0 12px;font-size:18px;color:var(--mut);word-break:keep-all}
+.cert input{width:100%;text-align:center;font-size:24px;margin-bottom:10px}
+.cert img{width:100%;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.2);margin:6px 0 10px}
+.trotad{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:#fde8f0;border:3px solid #a8285f;border-radius:18px;padding:10px 8px 12px;margin:0 0 10px;text-decoration:none;color:#7a1b44;box-shadow:0 4px 0 #a8285f;word-break:keep-all}
+.trotad b{font-size:23px;line-height:1.2;white-space:nowrap}.trotad small{font-size:19px;color:#8a4a66;font-weight:700}
+.twokind{background:#fdf3e1;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:18px;word-break:keep-all;line-height:1.5}
+.att .badges>div{font-size:16px!important}
+body.big .trotad b{font-size:23px!important}body.big .trotad small{font-size:18px!important;white-space:nowrap}.trotad small{white-space:nowrap}
+body.big .kind{padding-top:10px!important;padding-bottom:10px!important}
+.ret{display:grid;gap:8px;margin:0 0 12px}.ret a,.ret summary{display:block;background:#fff;border:2px solid var(--th,#3a9d5d);color:var(--ink,#222);border-radius:14px;padding:14px 10px;font-size:19px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;list-style:none}.ret summary::-webkit-details-marker{display:none}.ret details[open] summary{border-radius:14px 14px 0 0}.ret ol{margin:0;background:#fff;border:2px solid var(--th,#3a9d5d);border-top:0;border-radius:0 0 14px 14px;padding:12px 14px 12px 34px;font-size:18px;line-height:1.6;text-align:left;word-break:keep-all}.ret .g{font-size:16px;border-width:1px;padding:10px;font-weight:700}.tz{display:block;margin-top:10px;padding-top:10px;border-top:1px dashed #cfc6b0;font-size:18px;word-break:keep-all}.bnote{display:block;margin-top:6px;color:var(--th,#3a9d5d);font-weight:800}
+.opts4{display:grid;gap:11px;margin-top:14px}
+.opts4 button{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 14px;font-size:23px;font-weight:800;line-height:1.3;font-family:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:18px;box-shadow:0 4px 0 #E3D7C4;cursor:pointer;text-align:left;transition:transform .08s ease-out,box-shadow .08s ease-out}
+.opts4 button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #E3D7C4}
+.opts4 button i{font-style:normal;width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#EEF5EF;color:var(--ok);font-size:18px;flex:none}
+.opts4 button.wrong{background:#FDECEA;border-color:#E0483E;color:#9b2a22;text-decoration:line-through;box-shadow:none;opacity:.8}
+.opts4 button.right{background:#E8F6EE;border-color:#2E9E5B;box-shadow:0 4px 0 #9ED3B2}
+.opts4 button.right i{background:#2E9E5B;color:#fff}
+#rows{display:none}
+.trotad{display:none!important}
+body.big .opts{gap:8px;margin-top:10px}
+body.big .opts button{min-height:58px;padding:6px 14px;font-size:25px;line-height:1.2}
+body.big .kind small,body.big .kind p{display:none}
+body.big .kind{padding-top:10px;padding-bottom:10px}
+body.big #q{padding-top:14px;padding-bottom:14px}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="th-s v3 sd">
+<div class="wrap">
+ <div class="appbar"><button class="bk" id="bk" onclick="goHome()" aria-label="처음 화면으로">‹</button><div class="tt" id="tt">오늘의 속담<small id="ts"></small></div><button class="pill fire" id="fire">🔥 0</button><button class="pill" id="bigBtn2" onclick="toggleBig()" aria-label="글자 크게">가<span style="font-size:20px">가</span></button></div>
+ <nav class="sw"><a href="./" class="s on" onclick="return keepTest(this)"><i>📜</i>속담 문제</a><a href="trot2.html" class="t " onclick="return keepTest(this)"><i>🎵</i>트로트 문제</a></nav>
+ <div class="kind"><i>📜</i><div><b>오늘의 속담</b><small>빈칸에 들어갈 말 맞히기</small></div></div>
+ <a class="trotad" href="trot2.html" onclick="return keepTest(this)"><b>🎵 트로트 문제도 있어요!</b><small>노래 제목 맞히기 · 풀러 가기 ›</small></a>
+ <header><div><h1>오늘의 속담 한 문제</h1><small id="no"></small></div><div class="tools"><button class="ib" onclick="speak()">듣기</button><button class="ib" id="bigBtn" onclick="toggleBig()">글자 크게</button><button class="ib" onclick="showHow(true)">방법</button></div></header>
+ <div class="q" id="q"></div>
+ <div class="opts" id="f"></div>
+ <div class="hints" id="hints"></div>
+ <div class="rows" id="rows"></div><input id="inp" type="hidden">
+ <div class="msg" id="msg"></div>
+ <div class="left" id="left"></div>
+ <div class="done hide" id="done"></div>
+</div>
+<div class="how hide" id="how"><div class="box">
+ <h3>푸는 방법</h3>
+ <div class="twokind">📜 <b>속담 문제</b>와 🎵 <b>트로트 문제</b>, 두 가지가 매일 새로 나와요. 위쪽 버튼으로 골라 풀 수 있어요.</div>
+ 하루에 딱 <b>한 문제</b>예요. 빈칸에 들어갈 말을 <b>보기 4개 중에서 눌러서</b> 고르세요. 글자를 쓸 필요가 없어요.<br>기회는 <b>3번</b>이에요.<br>
+ 틀리면 뜻 힌트, 한 번 더 틀리면 초성 힌트가 열려요. 시간 제한은 없어요. 못 맞혀도 하루 출석은 이어져요. 다 풀면 결과를 카톡으로 자랑해 보세요. 정답은 가려져서 보내져요.<br>
+ <button class="share" style="background:var(--ink);color:#fff;margin-top:14px" onclick="showHow(false)">시작하기</button>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+// 문제 목록 [앞, 정답, 뒤, 뜻]
+const P=[["세 살 버릇","여든","까지 간다","어릴 때 든 버릇은 늙어서도 고치기 어렵다."],
+["소 잃고","외양간","고친다","일이 다 틀어진 뒤에야 손을 쓴다."],
+["","등잔","밑이 어둡다","가까이 있는 것을 오히려 잘 모른다."],
+["티끌 모아","태산","","작은 것도 모이면 크게 된다."],
+["","원숭이","도 나무에서 떨어진다","아무리 잘하는 사람도 실수할 때가 있다."],
+["고래 싸움에","새우","등 터진다","힘센 쪽끼리 싸우는 통에 약한 쪽이 피해를 본다."],
+["가는 날이","장날","","뜻밖의 일이 공교롭게 맞아떨어진다."],
+["","백지장","도 맞들면 낫다","쉬운 일이라도 함께 하면 더 쉽다."],
+["금강산도","식후경","","아무리 좋은 것도 배가 불러야 눈에 들어온다."],
+["","우물","안 개구리","넓은 세상을 모르고 좁은 데서 우쭐댄다."],
+["벼는 익을수록","고개","를 숙인다","잘난 사람일수록 겸손하다."],
+["","돌다리","도 두들겨 보고 건너라","잘 아는 일도 한 번 더 확인하라."],
+["","도토리","키 재기","서로 비슷비슷해서 견주어 봐도 별 차이가 없다."],
+["낮말은 새가 듣고","밤말","은 쥐가 듣는다","아무도 안 듣는 것 같아도 말은 새어 나가니 말조심하라."],
+["","호랑이","도 제 말 하면 온다","남 이야기를 하는데 마침 그 사람이 나타난다."],
+["","그림","의 떡","보기만 했지 가질 수 없다."],
+["믿는","도끼","에 발등 찍힌다","믿었던 사람에게 배신당한다."],
+["빈","수레","가 요란하다","속이 빈 사람일수록 더 떠든다."],
+["","개천","에서 용 난다","어려운 형편에서 훌륭한 사람이 나온다."],
+["","까마귀","날자 배 떨어진다","아무 상관 없는 일이 공교롭게 겹쳐 의심을 받는다."],
+["","시작","이 반이다","무슨 일이든 첫발을 떼기가 어렵지, 떼고 나면 절반은 한 셈이다."],
+["","사공","이 많으면 배가 산으로 간다","시키는 사람이 많으면 일이 엉뚱하게 된다."],
+["","수박","겉 핥기","속은 모르고 겉만 건드린다."],
+["","서당","개 삼 년이면 풍월을 읊는다","오래 보고 들으면 저절로 할 줄 알게 된다."],
+["아니 땐","굴뚝","에 연기 날까","원인이 없으면 결과도 없다."],
+["","약방","에 감초","어디에나 빠지지 않고 끼는 사람이나 물건."],
+["","공든","탑이 무너지랴","정성 들인 일은 헛되지 않다."],
+["작은","고추","가 맵다","몸집이 작은 사람이 더 야무지다."],
+["낫 놓고","기역","자도 모른다","아주 무식하다."],
+["","꼬리","가 길면 밟힌다","나쁜 짓을 오래 하면 결국 들킨다."],
+["","바늘","도둑이 소도둑 된다","작은 나쁜 짓도 버릇되면 큰 죄가 된다."],
+["","하늘","이 무너져도 솟아날 구멍이 있다","아무리 어려워도 살아날 길은 있다."],
+["","짚신","도 제짝이 있다","누구에게나 짝은 있다."],
+["","가재","는 게 편","비슷한 처지끼리 서로 편을 든다."],
+["개구리","올챙이","적 생각 못 한다","형편이 나아진 뒤 어렵던 시절을 잊는다."],
+["","가랑비","에 옷 젖는 줄 모른다","작은 일도 거듭되면 크게 된다."],
+["닭 쫓던 개","지붕","쳐다본다","애써 하던 일이 틀어져 멍하니 바라만 본다."],
+["될성부른 나무는","떡잎","부터 알아본다","잘될 사람은 어릴 때부터 다르다."],
+["","구더기","무서워 장 못 담글까","작은 걱정 때문에 할 일을 안 할 수는 없다."],
+["구슬이 서 말이라도","꿰어야","보배","좋은 것도 쓸모 있게 만들어야 값어치가 있다."],
+["","백문","이 불여일견","백 번 듣는 것보다 한 번 보는 게 낫다."],
+["","윗물","이 맑아야 아랫물이 맑다","윗사람이 바르면 아랫사람도 바르다."],
+["열 번 찍어 안 넘어가는","나무","없다","꾸준히 애쓰면 결국 이룬다."],
+["","오르지","못할 나무는 쳐다보지도 마라","안 될 일은 처음부터 욕심내지 마라."],
+["","원님","덕에 나팔 분다","남 덕분에 덩달아 대접받는다."],
+["","뛰는","놈 위에 나는 놈 있다","아무리 잘해도 그보다 나은 사람이 있다."],
+["가는 말이 고와야","오는","말이 곱다","내가 남에게 좋게 해야 남도 나에게 좋게 한다."],
+["","쇠뿔","도 단김에 빼라","할 일은 마음먹었을 때 바로 해야 한다."],
+["","누워서","떡 먹기","아주 쉬운 일."],
+["","식은","죽 먹기","아주 쉬운 일."],
+["제 눈에","안경","","보잘것없어도 제 마음에 들면 좋아 보인다."],
+["","급할수록","돌아가라","급한 일일수록 차근차근 해야 한다."],
+["","원수","는 외나무다리에서 만난다","미워하는 사람을 피할 수 없는 곳에서 만나게 된다."],
+["","친구","따라 강남 간다","남이 하니까 덩달아 따라 한다."],
+["","소문난","잔치에 먹을 것 없다","이름난 것이 막상 겪어 보면 실속이 없다."],
+["","고생","끝에 낙이 온다","어려움을 견디면 좋은 날이 온다."],
+["","보기","좋은 떡이 먹기도 좋다","겉모양이 좋으면 내용도 좋다."],
+["배보다","배꼽","이 더 크다","딸린 것이 원래 것보다 더 크다."],
+["","방귀","뀐 놈이 성낸다","잘못한 사람이 오히려 화를 낸다."],
+["","미운","아이 떡 하나 더 준다","싫은 사람일수록 더 잘해 주어 나쁜 감정을 쌓지 말라."],
+["","우는","아이 젖 준다","달라고 해야 얻을 수 있다."],
+["","도둑","이 제 발 저린다","잘못한 사람이 스스로 마음을 졸인다."],
+["","길고","짧은 것은 대어 보아야 안다","실제로 겨뤄 봐야 안다."],
+["","목마른","사람이 우물 판다","급한 사람이 먼저 서두른다."],
+["","선무당","이 사람 잡는다","서툰 사람이 일을 그르친다."],
+["","쥐구멍","에도 볕 들 날 있다","몹시 고생하는 사람도 좋은 때가 온다."],
+["팔은","안으로","굽는다","가까운 사람 편을 들게 된다."],
+["같은 값이면","다홍치마","","같은 값이면 더 좋은 것을 고른다."],
+["","아는","길도 물어 가라","익숙한 일도 조심해서 하라."],
+["산","넘어","산","어려움이 갈수록 계속된다."],
+["","누이","좋고 매부 좋다","서로 다 이롭다."],
+["찬물도","위아래","가 있다","무슨 일에나 순서가 있다."],
+["","젊어서","고생은 사서도 한다","젊을 때 고생은 큰 밑천이 된다."],
+["","가랑잎","이 솔잎더러 바스락거린다고 한다","제 허물은 모르고 남을 나무란다."],
+["","개똥","도 약에 쓰려면 없다","흔한 것도 막상 필요하면 없다."],
+["말 많은 집은","장맛","도 쓰다","말이 많은 집은 살림이 잘 안된다."],
+["빛 좋은","개살구","","겉만 그럴듯하고 실속이 없다."],
+["","콩","심은 데 콩 나고 팥 심은 데 팥 난다","모든 일은 한 만큼 그대로 결과가 나온다."],
+["꾸어다 놓은","보릿자루","","여럿 속에 끼지 못하고 우두커니 있다."],
+["","굼벵이","도 구르는 재주가 있다","보잘것없어 보여도 재주 하나는 있다."],
+["","지렁이","도 밟으면 꿈틀한다","순한 사람도 너무 업신여기면 성낸다."],
+["","목구멍","이 포도청","먹고살기 위해 어쩔 수 없이 한다."],
+["","사촌","이 땅을 사면 배가 아프다","남 잘되는 것을 시기한다."],
+["","미꾸라지","한 마리가 온 웅덩이를 흐린다","한 사람이 여럿에게 해를 끼친다."],
+["","달면","삼키고 쓰면 뱉는다","제게 이로우면 취하고 불리하면 버린다."],
+["떡 줄 사람은 생각도 않는데","김칫국","부터 마신다","남의 속도 모르고 지레 기대한다."],
+["","시장","이 반찬","배가 고프면 무엇이든 맛있다."],
+["","하나","를 보면 열을 안다","일부를 보면 전체를 짐작할 수 있다."],
+["물에 빠진 사람 건져 놓으니","보따리","내놓으라 한다","도움을 받고도 고마워하기는커녕 더 달라고 한다."],
+["비 온 뒤에 땅이","굳어진다","","어려움을 겪은 뒤에 더 단단해진다."],
+["","도랑","치고 가재 잡는다","한 가지 일로 두 가지 이득을 본다."],
+["","고양이","목에 방울 달기","실제로 하기 어려운 일을 의논한다."],
+["우물에 가","숭늉","찾는다","성미가 몹시 급하다."],
+["","오뉴월","감기는 개도 안 걸린다","여름에 감기 걸린 사람을 놀리는 말."],
+["","얌전한","고양이 부뚜막에 먼저 올라간다","겉으로 점잖은 척하는 사람이 먼저 엉뚱한 짓을 한다."],
+["썩어도","준치","","본래 좋은 것은 낡아도 값어치가 있다."],
+["","입에","쓴 약이 병에는 좋다","듣기 싫은 충고가 도움이 된다."],
+["먼 사촌보다 가까운","이웃","이 낫다","가까이 사는 남이 멀리 사는 친척보다 더 도움이 된다."],
+["","부뚜막","의 소금도 집어넣어야 짜다","쉬운 일도 손을 써야 이룬다."],
+["","궁하면","통한다","몹시 어려우면 오히려 길이 열린다."],
+["","굴러온","돌이 박힌 돌 뺀다","새로 온 사람이 원래 있던 사람을 밀어낸다."],
+["","곳간","에서 인심 난다","살림이 넉넉해야 남을 도울 수 있다."],
+["","모로","가도 서울만 가면 된다","방법이야 어떻든 목적만 이루면 된다."],
+["","자라","보고 놀란 가슴 솥뚜껑 보고 놀란다","한번 혼난 일과 비슷한 것만 봐도 겁낸다."],
+["","하늘의","별 따기","매우 이루기 어려운 일."],
+["","핑계","없는 무덤 없다","무슨 일에나 둘러댈 말은 있다."],
+["","가지","많은 나무에 바람 잘 날 없다","자식 많은 부모는 걱정이 그칠 날이 없다."],
+["","잘되면","제 탓 못되면 조상 탓","일이 잘 풀리면 제 공, 안 풀리면 남을 원망한다."],
+["","놓친","고기가 더 커 보인다","잃은 것이 더 아깝게 느껴진다."],
+["","수염","이 석 자라도 먹어야 양반","먹는 것이 가장 중요하다."],
+["열 길 물속은 알아도 한 길","사람","속은 모른다","남의 마음은 알기 어렵다."],
+["꿈보다","해몽","","사실보다 풀이가 더 그럴듯하다."],
+["땅 짚고","헤엄치기","","아주 쉬운 일."],
+["","불난","집에 부채질한다","남의 어려움을 더 키운다."],
+["","뒷간","에 갈 적 마음 다르고 올 적 마음 다르다","급할 때와 일이 끝난 뒤의 마음이 다르다."],
+["","호박","이 넝쿨째 굴러 들어왔다","뜻밖에 좋은 것을 얻었다."],
+["숭어가 뛰니까","망둥이","도 뛴다","남이 하니까 분별없이 따라 한다."],
+["","어물전","망신은 꼴뚜기가 시킨다","못난 한 사람이 여럿을 망신시킨다."],
+["","공자","앞에서 문자 쓴다","잘 아는 사람 앞에서 아는 척한다."],
+["","번데기","앞에서 주름 잡는다","잘 아는 사람 앞에서 아는 척한다."],
+["","울며","겨자 먹기","싫은 일을 억지로 한다."],
+["옷이","날개","","옷을 잘 입으면 사람이 돋보인다."],
+["부부 싸움은","칼로","물 베기","부부 싸움은 금방 풀린다."],
+["","고슴도치","도 제 새끼는 함함하다고 한다","제 자식은 다 예뻐 보인다."],
+["","감나무","밑에 누워서 홍시 떨어지기를 기다린다","애쓰지 않고 좋은 일만 바란다."],
+["","구관","이 명관","먼저 있던 사람이 더 낫다."],
+["","노루","꼬리만 하다","매우 짧다."]];
+const START=Date.UTC(2026,11,17); // 2026-12-17 = 1번
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const cho=s=>[...s].map(c=>{const k=c.charCodeAt(0)-0xAC00;return k>=0&&k<11172?CHO[Math.floor(k/588)]:c}).join('');
+function kstDay(){const n=new Date(Date.now()+9*3600e3);return Math.floor((Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())-START)/864e5)+1}
+const qp=new URLSearchParams(location.search);
+const TEST=qp.get('test')==='1';
+const QD=parseInt(qp.get('day'));let DAY=(TEST&&QD>0)?QD:Math.max(1,kstDay());const DAY0=DAY;
+let PZ=P[(DAY-1)%P.length],ANS=PZ[1];const MAX=3;
+const KEY=TEST?'dq1test':'dq1';
+const LIB='https://www.youtube.com/@%EB%93%B1%EB%B6%88%EB%8F%84%EC%84%9C%EA%B4%80';
+let st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!st)st={days:{},streak:0,best:0,played:0,won:0,dist:[0,0,0,0,0],last:0,seen:false};
+let cur=st.days[DAY]||{g:[],end:false,win:false};
+let BONUS=0;const NB=5;
+function stale(){return !TEST&&kstDay()!==DAY0}
+const save=()=>{if(stale()){location.reload();return}try{const L=JSON.parse(localStorage.getItem(KEY));if(L&&(L.last||0)>(st.last||0)){location.reload();return}}catch(e){}st.days[BONUS?('b'+DAY+'_'+BONUS):DAY]=cur;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+function score(g){const a=[...ANS],r=[...g].map(()=>'no'),used=a.map(()=>false);
+ [...g].forEach((c,i)=>{if(a[i]===c){r[i]='ok';used[i]=true}});
+ [...g].forEach((c,i)=>{if(r[i]==='ok')return;const j=a.findIndex((x,k)=>x===c&&!used[k]);if(j>=0){r[i]='near';used[j]=true}});return r}
+function render(){setTimeout(drawOpts,0);
+ $('no').textContent=BONUS?('🎁 보너스 문제 '+BONUS+' / '+NB):TEST?DAY+'번째 문제 · 시험 모드':DAY+'번째 문제 · '+new Date(Date.now()+9*3600e3).toISOString().slice(5,10).replace('-','월 ')+'일';
+ const solved=cur.end;
+ $('q').innerHTML=`${PZ[0]} <span class="blank${cur.win?' solved':''}">${[...ANS].map(c=>`<span>${solved?c:''}</span>`).join('')}</span>${PZ[2]}`;
+ const n=cur.g.length,hs=[];
+ if(n>=1)hs.push(['힌트 1 · 뜻',PZ[3]]);
+ if(n>=2)hs.push(['힌트 2 · 초성',cho(ANS)]);
+ $('hints').innerHTML=solved?'':hs.map(h=>`<div class="hint"><b>${h[0]}</b>${h[1]}</div>`).join('');
+ $('rows').innerHTML=cur.g.map((g,i)=>{const r=score(g);return `<div class="row"><span class="n">${i+1}</span>${[...g].map((c,k)=>`<div class="cell ${r[k]}">${c}</div>`).join('')}</div>`}).join('');
+ $('f').classList.toggle('hide',solved);
+ $('left').innerHTML=solved?'':`남은 기회 ${MAX-n}번 · 빈칸은 ${ANS.length}글자`+(BONUS?'':`<span class="bnote">🎁 오늘 문제를 풀면 보너스 ${NB}문제가 열려요</span>`);
+ if(solved)renderDone()}
+function renderDone(){const d=$('done');d.classList.remove('hide');if(BONUS)return renderBonusDone();
+ const mx=Math.max(...st.dist,1);
+ d.innerHTML=`<h2>${cur.win?(cur.g.length===1?'한 번에 맞혔어요!':cur.g.length+'번 만에 맞혔어요!'):'아쉬워요! 그래도 오늘 출석은 했어요'}</h2>
+ <div style="font-size:21px;font-weight:800">${PZ[0]} ${ANS}${PZ[2]?(/^(까지|부터|에서|에도|에는|에게|처럼|보다|만|도|의|를|을|은|는|이|가|에|로|와|과)( |$)/.test(PZ[2])?'':' ')+PZ[2]:''}</div>
+ <div class="mean">${PZ[3]}</div>
+ ${bonusBtn()}
+ <div class="tmr">내일 0시에 새 문제가 열려요<b id="cd"></b><span>연속 출석 ${st.streak}일째<br>내일도 오면 ${st.streak+1}일</span><span class="tz">👀 내일 문제 맛보기<br>「${(()=>{const t=P[DAY%P.length];return (t[0]+' '+'○'.repeat(t[1].length)+' '+t[2]).trim()})()}」</span></div>
+ <div class="ret"><a href="alarm.ics" onclick="ev('remind_click',{how:'ics'})">⏰ 매일 아침 8시 알림 받기<br><small style="font-size:15px;font-weight:700">휴대폰 달력에 넣어 드려요</small></a><a class="g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%F0%9F%A7%A9%20%EC%98%A4%EB%8A%98%EC%9D%98%20%EB%AC%B8%EC%A0%9C%20%ED%92%80%EA%B8%B0&details=https%3A%2F%2Foneul-sokdam.netlify.app&dates=20270101T080000/20270101T080500&ctz=Asia/Seoul&recur=RRULE:FREQ=DAILY" target="_blank" rel="noopener" onclick="ev('remind_click',{how:'google'})">구글 달력을 쓰시면 여기를 누르세요</a><details ontoggle="if(this.open)ev('home_guide')"><summary>📱 휴대폰 화면에 바로가기 만들기</summary><ol><li><b>갤럭시</b>: 오른쪽 위나 아래의 <b>⋮ 또는 ≡</b> 누르기 → <b>'홈 화면에 추가'</b></li><li><b>아이폰</b>: 아래 가운데 <b>네모에 화살표(공유)</b> 누르기 → <b>'홈 화면에 추가'</b></li><li>유튜브·카톡 안에서 열렸다면 먼저 <b>'다른 브라우저로 열기'</b>를 누르세요</li></ol></details></div>
+ ${attHTML()}
+ <button class="share" onclick="share()">카톡으로 결과 자랑하기</button>
+ <button class="share band" onclick="shareBand()">밴드에 올리기</button>
+ <a class="tbtn" href="trot2.html" onclick="return keepTest(this)">오늘의 트로트 문제도 풀기 ›</a>
+ <a class="lib" href="${LIB}" target="_blank" rel="noopener">기다리는 동안 옛날이야기 한&nbsp;편<br><b>등불 도서관에서 듣기 ›</b></a>
+ <div class="stats"><div><b>${st.played}</b>푼 날</div><div><b>${Math.round(st.won/Math.max(1,st.played)*100)}%</b>맞힌 비율</div><div><b>${st.streak}</b>연속 출석</div><div><b>${st.best}</b>최고 출석</div></div>
+ <div class="dist">${st.dist.map((v,i)=>`<div><span style="width:18px">${i+1}</span><i class="${cur.win&&cur.g.length===i+1?'me':''}" style="width:${Math.max(6,v/mx*80)}%">${v}</i></div>`).join('')}</div>
+ ${TEST?`<a class="tbtn" href="#" onclick="goDay(DAY+1);return false">시험용: 다음 문제 풀기 ›</a><a class="tbtn" style="background:#fff;color:var(--ink)" href="#" onclick="resetTest();return false">시험 기록 지우고 1번부터</a>`:''}`;tick()}function tick(){const e=$('cd');if(!e)return;const n=new Date(Date.now()+9*3600e3),s=86400-(n.getUTCHours()*3600+n.getUTCMinutes()*60+n.getUTCSeconds());e.textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,'0')).join(':')}
+setInterval(()=>{tick();if(stale())location.reload()},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&stale())location.reload()});
+window.addEventListener('storage',e=>{if(e.key===KEY&&!document.querySelector('.medal,.cert'))location.reload()});
+function finish(win){if(BONUS){cur.end=true;cur.win=win;save();ev('bonus_finish',{win:win?1:0,n:BONUS});return}cur.end=true;cur.win=win;st.played++;if(win){st.won++;st.dist[cur.g.length-1]++}st.streak=(st.last===DAY-1?st.streak:0)+1;st.best=Math.max(st.best,st.streak);st.last=DAY;save();checkBadge();ev('quiz_finish',{win:win?1:0,tries:cur.g.length,streak:st.streak})}
+function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,1800)}
+
+function seedR(n){let x=(n*9301+49297)%233280;return()=>{x=(x*9301+49297)%233280;return x/233280}}
+function choices(){const key=(BONUS?1000+BONUS:0)+DAY*7+ANS.length;const r=seedR(key);const L=ANS.length;
+ let pool=[...new Set(P.map(p=>p[1]))].filter(a=>a!==ANS&&a.length===L);
+ if(pool.length<3)pool=pool.concat([...new Set(P.map(p=>p[1]))].filter(a=>a!==ANS&&Math.abs(a.length-L)===1&&!pool.includes(a)));
+ const out=[];while(out.length<3&&pool.length){out.push(pool.splice(Math.floor(r()*pool.length),1)[0])}
+ const all=[ANS,...out];for(let i=all.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[all[i],all[j]]=[all[j],all[i]]}return all}
+function drawOpts(){const f=$('f');if(!f)return;const ch=choices();
+ f.innerHTML=ch.map((c,i)=>{const tried=cur.g.includes(c),win=cur.end&&c===ANS;return '<button type="button" class="'+(win?'right':tried?'wrong':'')+'" '+(cur.end||tried?'disabled':'')+' data-v="'+c+'"><i>'+(i+1)+'</i>'+c+'</button>'}).join('');
+ f.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('inp').value=b.dataset.v;submitGuess()});
+ f.classList.remove('hide')}
+function submitGuess(){if(cur.end)return;const v=$('inp').value.replace(/[\s.,!?~]/g,'');
+ if(!v){$('msg').textContent='빈칸에 들어갈 말을 적어 주세요';return}
+ if(/[ㄱ-ㅎㅏ-ㅣ]/.test(v)){$('msg').textContent='글자를 끝까지 완성해 주세요';return}
+ if(cur.g.includes(v)){$('msg').textContent='이미 적어 본 말이에요';return}
+ cur.g.push(v);$('inp').value='';
+ if(v===ANS){finish(true);$('msg').textContent=''}
+ else if(cur.g.length>=MAX){finish(false);$('msg').textContent=''}
+ else{$('msg').textContent=['','아니에요! 뜻 힌트가 열렸어요','아직이에요! 초성 힌트를 보세요 · 마지막 기회예요'][cur.g.length];save()}
+ render();if(cur.end&&cur.win){celebrate();$('done').classList.add('rise');setTimeout(()=>$('done').scrollIntoView({behavior:'smooth',block:'start'}),1700)}else if(cur.end){$('done').classList.add('rise');setTimeout(()=>$('done').scrollIntoView({behavior:'smooth',block:'start'}),400)}else wrongFx();if(cur.end)afterEnd(cur.win)}
+
+
+function goDay(n){BONUS=0;DAY=n;PZ=P[(DAY-1)%P.length];ANS=PZ[1];cur=st.days[DAY]||{g:[],end:false,win:false};$('done').classList.add('hide');$('done').innerHTML='';$('msg').textContent='';render();window.scrollTo(0,0);0}
+function resetTest(){st={days:{},streak:0,best:0,played:0,won:0,dist:[0,0,0,0,0],last:0,seen:true,badges:[],big:st.big};try{localStorage.removeItem(KEY)}catch(e){};goDay(1)}
+function shareText(){const grid=cur.g.map(g=>g===ANS?'🟩':'🟥').join(' ');
+ const url=location.protocol==='file:'||location.protocol==='about:'?'(주소 준비 중)':location.origin+location.pathname;
+ const head=cur.win?(cur.g.length===1?'오늘 속담 한 번에 맞혔어요!':`오늘 속담 ${cur.g.length}번 만에 맞혔어요!`):'오늘 속담은 못 맞혔어요';
+ return `${head} 너는 몇 번?\n속담 한 문제 ${DAY}번\n${grid}\n연속 출석 ${st.streak}일째\n${url}`}
+function showShareBox(t){let b=$('sbox');if(!b){b=document.createElement('textarea');b.id='sbox';b.readOnly=true;b.style.cssText='width:100%;height:150px;margin-top:10px;font-size:16px;border-radius:10px;border:2px solid var(--line);padding:10px';$('done').insertBefore(b,$('done').querySelector('.lib'))}b.value=t;b.focus();b.select();toast('글을 길게 눌러 복사해 카톡에 붙여 넣으세요')}
+function shareBand(){ev('share',{to:'band'});const t=shareText();window.open('https://band.us/plugin/share?body='+encodeURIComponent(t)+'&route='+encodeURIComponent(location.protocol.startsWith('http')?location.origin:'https://band.us'),'_blank','noopener')}
+function share(){ev('share',{to:'kakao'});const t=shareText();try{if(navigator.share){navigator.share({text:t}).catch(()=>showShareBox(t));return}}catch(e){}
+ try{navigator.clipboard.writeText(t).then(()=>toast('결과를 복사했어요. 카톡에 붙여 넣으세요'),()=>showShareBox(t))}catch(e){showShareBox(t)}}
+function showHow(v){$('how').classList.toggle('hide',!v);if(!v){st.seen=true;save();0}}
+function applyBig(){document.body.classList.toggle('big',!!st.big);const b=$('bigBtn');if(b)b.textContent=st.big?'글자 작게':'글자 크게'}
+function toggleBig(){st.big=!st.big;save();applyBig()}
+function speak(){try{const ss=window.speechSynthesis;if(!ss){toast('이 휴대폰은 읽어 주기를 지원하지 않아요');return}ss.cancel();
+ const t=cur.end?(PZ[0]+' '+ANS+' '+PZ[2]+'. 뜻은, '+PZ[3]):((PZ[0]||'')+' 빈칸, '+(PZ[2]||'')+'. 빈칸은 '+ANS.length+'글자예요.');
+ const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.85;const v=ss.getVoices().find(x=>/ko/i.test(x.lang));if(v)u.voice=v;ss.speak(u)}catch(e){toast('읽어 주기를 할 수 없어요')}}
+function keepTest(a){if(TEST){location.href=a.getAttribute('href')+'?test=1';return false}return true}
+
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.id='fx';document.body.appendChild(c);const x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight;
+ const cols=['#3a9d5d','#d9a521','#c8442f','#fee500','#2f6fd6','#ff8fb1'];const ps=[];for(let i=0;i<140;i++){const a=-Math.PI/2+(Math.random()-.5)*1.6,s=9+Math.random()*9;ps.push({x:W/2,y:H*.45,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:5+Math.random()*6,c:cols[i%cols.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4})}
+ let t=0;(function f(){t++;x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.rot);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(t<150)requestAnimationFrame(f);else c.remove()})()}
+function chime(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A();[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;const t0=a.currentTime+i*.11;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.18,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+.45);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+.5)})}catch(e){}}
+function celebrate(){const n=cur.g.length;const words=['대단해요!','훌륭해요!','잘하셨어요!','맞혔어요!','휴, 맞혔어요!'];
+ const s=document.createElement('div');s.className='stamp';s.innerHTML='정답! '+(n===1?'👏':'🎉')+'<small>'+(n===1?'한 번에 맞혔어요!':words[Math.min(n-1,4)])+'</small>';document.body.appendChild(s);setTimeout(()=>s.remove(),2300);
+ confetti();chime();try{navigator.vibrate&&navigator.vibrate([60,40,120])}catch(e){}}
+function wrongFx(){const r=document.querySelector('#rows .row:last-child');[r,$('f')].forEach(e=>{if(!e)return;e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')});try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}}
+
+const BADGES=[[3,'🌱','새싹','사흘 연속 출석! 좋은 습관이 싹텄어요.'],[7,'🥉','동메달','일주일 내내 오셨어요! 도장판을 다 채웠어요.'],[14,'🥈','은메달','2주 연속 출석! 정말 꾸준하세요.'],[30,'🥇','금메달','한 달 내내 출석! 대단한 기록이에요.'],[50,'🏆','트로피','50일 연속! 아무나 못 하는 기록이에요.'],[100,'👑','왕관','100일 연속 출석! 이 동네 최고예요.']];
+let NEWB=null,FRESH=false;
+function attHTML(){const s=st.streak,k=((s-1)%7)+1,got=st.badges||[];const nb=BADGES.find(b=>b[0]>s&&!got.includes(b[0]));
+ return '<div class="att"><h3>출석 도장판 · '+s+'일째</h3><div class="board">'+Array.from({length:7},(_,i)=>'<div class="'+(i<k?'on':'')+(FRESH&&i===k-1?' new':'')+'">'+(i<k?'출석':(i+1)+'일')+'</div>').join('')+'</div>'
+ +(nb?'<div class="nextb">'+nb[1]+' <b>'+nb[2]+'</b>까지 <b>'+(nb[0]-s)+'일</b> 남았어요</div>':'<div class="nextb">모든 메달을 모았어요!</div>')
+ +'<div class="badges">'+BADGES.map(b=>'<div class="'+(got.includes(b[0])?'got':'')+'"'+(got.includes(b[0])&&b[0]>=100?' onclick="certModal('+b[0]+')" style="cursor:pointer"':'')+'><span>'+b[1]+'</span>'+b[0]+'일</div>').join('')+'</div>'+(got.includes(100)?'<button class="share" style="background:#b8902f;color:#fff;margin-top:10px" onclick="certModal(100)">🏅 개근상 다시 받기</button>':'')+'</div>'}
+function checkBadge(){st.badges=st.badges||[];const b=BADGES.find(x=>x[0]===st.streak&&!st.badges.includes(x[0]));if(b){st.badges.push(b[0]);NEWB=b}FRESH=true;save()}
+function goldRain(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.id='fx';c.style.zIndex=31;document.body.appendChild(c);const x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight;const cols=['#f5c518','#ffdf6b','#e8a90c','#fff3b0','#c8442f'];const ps=[];for(let i=0;i<160;i++)ps.push({x:Math.random()*W,y:-Math.random()*H,v:3+Math.random()*4,r:5+Math.random()*7,c:cols[i%5],w:Math.random()*6});let t=0;(function f(){t++;x.clearRect(0,0,W,H);ps.forEach(p=>{p.y+=p.v;p.w+=.1;x.fillStyle=p.c;x.beginPath();x.ellipse(p.x+Math.sin(p.w)*8,p.y,p.r,p.r*Math.abs(Math.cos(p.w))+1,0,0,7);x.fill()});if(t<220)requestAnimationFrame(f);else c.remove()})()}
+function fanfare(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A();[[523.25,0],[659.25,.15],[783.99,.3],[1046.5,.45],[783.99,.7],[1046.5,.85]].forEach(([f,d],i)=>{const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;const t0=a.currentTime+d,len=i===5?.9:.25;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.2,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+len);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+len+.05)})}catch(e){}}
+function showMedal(){const b=NEWB;if(!b)return;NEWB=null;const m=document.createElement('div');m.className='medal';
+ m.innerHTML='<div class="box"><div class="ic">'+b[1]+'</div><h2>'+b[0]+'일 연속 출석!</h2><p><b style="color:var(--ink)">'+b[2]+'</b>을 받았어요<br>'+b[3]+'</p>'+(b[0]>=100?'<button class="share" style="background:#b8902f;color:#fff" id="mCert">🏅 개근상 받기</button>':'')+'<button class="share" id="mShare">'+b[2]+' 자랑하기</button><button class="share" style="background:#fff;color:var(--ink);border:2px solid var(--ink)" id="mOk">확인</button></div>';
+ document.body.appendChild(m);ev('badge',{days:b[0]});goldRain();fanfare();try{navigator.vibrate&&navigator.vibrate([100,60,100,60,250])}catch(e){}
+ m.querySelector('#mOk').onclick=()=>m.remove();const mc=m.querySelector('#mCert');if(mc)mc.onclick=()=>{m.remove();certModal(b[0])};m.querySelector('#mShare').onclick=()=>{const u=location.protocol.startsWith('http')?location.origin+location.pathname:'';const t=document.title+'\n'+b[1]+' '+b[0]+'일 연속 출석해서 '+b[2]+'을 받았어요!\n너도 같이 하자\n'+u;try{if(navigator.share){navigator.share({text:t}).catch(()=>{});return}}catch(e){}try{navigator.clipboard.writeText(t).then(()=>toast('복사했어요. 카톡에 붙여 넣으세요'),()=>{m.remove();showShareBox(t)})}catch(e){m.remove();showShareBox(t)}}}
+function afterEnd(win){if(NEWB)setTimeout(showMedal,win?2100:700)}
+function ev(n,p){try{if(!TEST&&window.gtag)gtag('event',n,Object.assign({quiz:'속담',day:DAY},p||{}))}catch(e){}}
+
+const ansOf=p=>p[1],bLine=()=>PZ[0]+' '+ANS+(PZ[2]?(/^(까지|부터|에서|에도|에는|에게|처럼|보다|만|도|의|를|을|은|는|이|가|에|로|와|과)( |$)/.test(PZ[2])?'':' ')+PZ[2]:''),bMean=()=>PZ[3];
+function bonusList(){const L=P.length,base=(DAY-1)%L,out=[];let i=(base*7+DAY*5+Math.floor(L/3))%L,g=0;while(out.length<NB&&g<L*3){if(i!==base&&(i-base+L)%L>3&&!out.includes(i))out.push(i);i=(i+11)%L;if(g===L)i=(i+1)%L;g++}return out}
+function bonusDone(){let c=0;for(let k=1;k<=NB;k++){const b=st.days['b'+DAY+'_'+k];if(b&&b.end)c++}return c}
+function bonusBtn(){if(BONUS)return '';const c=bonusDone();if(c>=NB)return '<div class="bdone">🎁 오늘 보너스 '+NB+'문제를 다 풀었어요! 내일 또 만나요</div>';return '<button class="share bonus" onclick="goBonus('+(c+1)+')">🎁 보너스 문제 더 풀기 <small>('+c+' / '+NB+')</small></button>'}
+function goBonus(k){const idx=bonusList()[k-1];BONUS=k;PZ=P[idx];ANS=ansOf(PZ);cur=st.days['b'+DAY+'_'+k]||{g:[],end:false,win:false};$('done').classList.add('hide');$('done').classList.remove('rise');$('done').innerHTML='';$('msg').textContent='';$('inp').value='';render();window.scrollTo(0,0);try{0}catch(e){}}
+function backToday(){goDay(DAY);setTimeout(()=>$('done').scrollIntoView({block:'start'}),50)}
+function renderBonusDone(){const d=$('done');const k=BONUS;
+ d.innerHTML='<h2>'+(cur.win?(cur.g.length===1?'한 번에 맞혔어요!':cur.g.length+'번 만에 맞혔어요!'):'아쉬워요! 정답은 이거예요')+'</h2><div style="font-size:24px;font-weight:800">'+bLine()+'</div><div class="mean">'+bMean()+'</div>'
+ +(k<NB?'<button class="share bonus" onclick="goBonus('+(k+1)+')">🎁 다음 보너스 문제 <small>('+(k+1)+' / '+NB+')</small></button>':'<div class="bdone">🎁 오늘 보너스 '+NB+'문제를 다 풀었어요! 내일 또 만나요</div>')
+ +'<button class="share" style="background:#fff;color:var(--ink);border:2px solid var(--ink)" onclick="backToday()">오늘의 문제 결과로 돌아가기</button>'}
+
+function certImg(name,days){const c=document.createElement('canvas');c.width=1080;c.height=1440;const x=c.getContext('2d');
+ x.fillStyle='#fbf6e8';x.fillRect(0,0,1080,1440);
+ x.strokeStyle='#b8902f';x.lineWidth=14;x.strokeRect(40,40,1000,1360);x.lineWidth=4;x.strokeRect(70,70,940,1300);
+ x.fillStyle='#b8902f';[[70,70],[1010,70],[70,1370],[1010,1370]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,16,0,7);x.fill()});
+ const F='"Pretendard","Apple SD Gothic Neo","Malgun Gothic",serif';x.textAlign='center';x.fillStyle='#2a2118';
+ x.font='800 120px '+F;x.fillText('개 근 상',540,280);
+ x.font='700 34px '+F;x.fillStyle='#8a6b22';x.fillText('제 '+days+'일 연속 출석',540,350);
+ x.fillStyle='#2a2118';x.font='800 64px '+F;x.fillText(name,540,520);
+ x.strokeStyle='#2a2118';x.lineWidth=3;x.beginPath();x.moveTo(300,545);x.lineTo(780,545);x.stroke();
+ const kind=document.title.includes('트로트')?'트로트':'속담';
+ const body=['위 사람은 「오늘의 '+kind+' 한 문제」를','하루도 빠짐없이 '+days+'일 동안 풀어','꾸준함의 본보기가 되었기에','이 상장을 드립니다.'];
+ x.font='600 46px '+F;body.forEach((l,i)=>x.fillText(l,540,700+i*82));
+ const n=new Date(Date.now()+9*3600e3);const ds=(st.certAt&&st.certAt[days])||(n.getUTCFullYear()+'년 '+(n.getUTCMonth()+1)+'월 '+n.getUTCDate()+'일');st.certAt=st.certAt||{};st.certAt[days]=ds;x.font='600 40px '+F;x.fillText(ds,540,1100);
+ x.font='800 54px '+F;x.fillText('오늘의 문제',500,1230);
+ x.save();x.translate(760,1212);x.rotate(-.12);x.strokeStyle='#c8442f';x.fillStyle='rgba(200,68,47,.08)';x.lineWidth=7;x.beginPath();x.arc(0,0,68,0,7);x.fill();x.stroke();x.fillStyle='#c8442f';x.font='800 30px '+F;x.fillText('오늘의',0,-6);x.fillText('문제',0,30);x.restore();
+ x.font='500 26px '+F;x.fillStyle='#8a7d6a';x.fillText('oneul-sokdam.netlify.app',540,1330);
+ return c}
+function certModal(days){const m=document.createElement('div');m.className='cert';
+ m.innerHTML='<div class="box"><h3>🏅 '+days+'일 개근상</h3><p>상장에 넣을 이름을 적어 주세요</p><input id="cName" maxlength="10" placeholder="예: 김순자" value="'+(st.name||'')+'"><button class="share" id="cMake">상장 만들기</button><button class="share" style="background:#fff;color:var(--ink);border:2px solid var(--ink)" id="cClose">닫기</button></div>';
+ document.body.appendChild(m);m.querySelector('#cClose').onclick=()=>m.remove();
+ m.querySelector('#cMake').onclick=()=>{const nm=(m.querySelector('#cName').value||'').trim();if(!nm){toast('이름을 적어 주세요');return}st.name=nm;save();
+  const c=certImg(nm,days);const url=c.toDataURL('image/png');ev('cert',{days});
+  m.querySelector('.box').innerHTML='<h3>🏅 축하드려요!</h3><p>사진을 꾹 눌러 저장하거나, 아래 버튼으로 보내 보세요</p><img src="'+url+'" alt="개근상"><button class="share" id="cSend">카톡으로 상장 보내기</button><a class="share" style="display:block;background:var(--ink);color:#fff;text-decoration:none;margin-top:8px" download="개근상.png" href="'+url+'">휴대폰에 저장하기</a><button class="share" style="background:#fff;color:var(--ink);border:2px solid var(--ink)" id="cClose2">닫기</button>';
+  m.querySelector('#cClose2').onclick=()=>m.remove();
+  m.querySelector('#cSend').onclick=()=>{c.toBlob(b=>{const f=new File([b],'개근상.png',{type:'image/png'});const t=nm+'님이 '+days+'일 연속 출석해서 개근상을 받았어요!\n'+(location.protocol.startsWith('http')?location.origin:'');
+   try{if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:t}).catch(()=>{});return}}catch(e){}toast('사진을 꾹 눌러 저장한 뒤 카톡에서 보내 주세요')})}}}
+applyBig();render();if(!st.seen)showHow(true);
+</script>
+<script>
+function goHome(){location.href='home.html'+(TEST?'?test=1':'')}
+(function(){const _r=render;render=function(){_r();$('fire').textContent='🔥 '+(st.streak||0);$('ts').textContent=(BONUS?'보너스 '+BONUS+' / '+NB:DAY+'번째 문제')+' · 기회 '+Math.max(0,MAX-cur.g.length)+'번';if(cur.end&&!BONUS){try{localStorage.setItem('qd_sd'+(TEST?'t':''),new Date(Date.now()+9*3600e3).toISOString().slice(0,10))}catch(e){}}};render()})();
+</script>
+<script src="voice.js"></script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>오늘의 트로트 | 엄마는 몇 개 맞힐까?</title>
+<meta property="og:title" content="오늘의 트로트 6문제">
+<meta property="og:description" content="갈수록 어려워지는 트로트 퀴즈. 엄마는 몇 개 맞힐까?">
+
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}if(new URLSearchParams(location.search).get('test')!=='1'){gtag('js',new Date());gtag('config','G-F0JPFSFYWG')}</script>
+<style>
+
+:root{--bg:#fbf8f2;--ink:#1f1d1a;--mut:#77706a;--line:#e4ddd2;--ok:#3a9d5d;--near:#d9a521;--no:#b9b2a8;--acc:#c8442f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:520px;margin:0 auto;padding:18px 18px 40px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+header h1{font-size:22px;margin:0;letter-spacing:-.02em}
+header small{display:block;font-size:13px;color:var(--mut);font-weight:600}
+body.big{zoom:1.2}
+.tools{display:flex;gap:6px;margin-left:auto}
+.ib{white-space:nowrap}
+.ib{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:15px;font-weight:700;cursor:pointer;color:var(--ink)}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 18px;font-size:25px;line-height:1.7;font-weight:700;text-align:center;word-break:keep-all}
+.blank{display:inline-flex;gap:4px;vertical-align:middle;margin:0 4px}
+.blank span{display:inline-flex;align-items:center;justify-content:center;width:38px;height:42px;border:2px dashed var(--acc);border-radius:8px;color:var(--acc);font-size:22px;background:#fff7f4}
+.blank.solved span{border-style:solid;border-color:var(--ok);background:#eef8f1;color:var(--ok)}
+.hints{margin:16px 0 6px;display:flex;flex-direction:column;gap:8px}
+.hint{background:#fff;border-left:5px solid var(--near);border-radius:8px;padding:10px 14px;font-size:17px;line-height:1.5}
+.hint b{color:var(--mut);font-size:14px;display:block}
+.rows{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.row{display:flex;gap:6px;justify-content:center;align-items:center}
+.row .n{width:26px;color:var(--mut);font-size:14px;font-weight:700}
+.cell{width:46px;height:50px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff}
+.cell.ok{background:var(--ok)}.cell.near{background:var(--near)}.cell.no{background:var(--no)}
+.cell.empty{background:#fff;border:2px solid var(--line)}
+.inrow{display:flex;gap:8px;margin-top:8px}
+input{flex:1;font-size:22px;padding:14px 14px;border-radius:12px;border:2px solid var(--ink);font-family:inherit;min-width:0}
+button.go{font-size:20px;font-weight:800;padding:0 22px;border-radius:12px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.left{text-align:center;color:var(--mut);font-size:16px;margin-top:10px;font-weight:600}
+.msg{text-align:center;font-size:16px;color:var(--acc);min-height:24px;margin-top:8px;font-weight:700}
+.done{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:20px;text-align:center;margin-top:16px}
+.done h2{margin:0 0 6px;font-size:26px}
+.done .mean{font-size:17px;color:var(--mut);margin:6px 0 14px;line-height:1.5}
+.share{width:100%;font-size:21px;font-weight:800;padding:16px;border-radius:12px;border:0;background:#fee500;color:#191600;cursor:pointer;margin-top:6px}
+.share.band{background:#06c755;color:#fff;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
+.stats div{font-size:13px;color:var(--mut)}.stats b{display:block;font-size:24px;color:var(--ink)}
+.next{font-size:16px;color:var(--mut);margin-top:12px}
+.next b{color:var(--ink);font-variant-numeric:tabular-nums}
+.dist{text-align:left;margin-top:10px}
+.dist div{display:flex;align-items:center;gap:6px;font-size:14px;margin:3px 0}
+.dist i{display:inline-block;height:18px;background:var(--no);border-radius:4px;min-width:18px;color:#fff;font-style:normal;font-size:12px;text-align:right;padding-right:5px;line-height:18px}
+.dist i.me{background:var(--ok)}
+.tmr{background:#f3efe6;border-radius:12px;padding:14px;margin:4px 0 12px;font-size:17px;font-weight:700}
+.tmr b{display:block;font-size:34px;font-variant-numeric:tabular-nums;margin:4px 0}
+.tmr span{font-size:15px;color:var(--mut)}
+.lib{display:block;margin-top:10px;padding:14px;border-radius:12px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-size:16px;line-height:1.5}
+.lib b{color:var(--acc);font-size:18px}
+.tbtn{display:block;margin-top:10px;padding:14px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:17px;border:2px solid var(--ink)}
+.how{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:18px;z-index:9}
+.how .box{background:#fff;border-radius:16px;padding:22px;max-width:440px;font-size:17px;line-height:1.65}
+.how h3{margin:0 0 8px;font-size:22px}
+.how .ex{display:flex;gap:5px;margin:6px 0}
+.how .ex .cell{width:36px;height:40px;font-size:19px}
+.sw{display:flex;gap:6px;margin-bottom:12px}.sw a{flex:1;text-align:center;padding:10px;border-radius:10px;border:2px solid var(--ink);font-weight:800;font-size:17px;text-decoration:none;color:var(--ink);background:#fff}.sw a.on{background:var(--ink);color:#fff}
+.hide{display:none!important}
+.share.bonus{background:var(--th,#3a9d5d);color:#fff;margin-top:8px}.share.bonus small{font-size:16px;opacity:.9;white-space:nowrap}.share.bonus{font-size:21px;padding:16px 8px}
+.bdone{background:#fff8e6;border:2px solid #efd99a;border-radius:14px;padding:14px;font-size:19px;font-weight:800;margin:8px 0;word-break:keep-all}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;font-size:16px;opacity:0;transition:.3s;pointer-events:none}
+
+/* 어르신용 큰 글씨 디자인 */
+:root{--mut:#55504a;--line:#d6cdbf;--acc:#b8361f}
+html,body{font-size:19px;line-height:1.6}
+.wrap{padding:16px 16px 48px}
+.sw a{font-size:20px;padding:13px 8px;border-radius:14px}
+header{border-bottom-width:3px;padding-bottom:12px;margin-bottom:20px}
+header h1{font-size:27px}
+header small{font-size:16px;color:var(--mut)}
+.tools{gap:8px;width:100%;margin-left:0}
+.ib{flex:1;font-size:18px;padding:12px 6px;border:2px solid var(--line);border-radius:12px;min-height:50px}
+.q{font-size:30px;padding:26px 16px;border:2px solid var(--line);border-radius:18px;line-height:1.6}
+.who{font-size:19px;color:var(--mut)}.who b{font-size:24px}
+.blank span{width:44px;height:50px;font-size:26px;border-width:3px}
+.blank span.ch{color:#a9604c;font-size:23px;font-weight:800}
+.long .blank span{width:38px;height:46px;font-size:22px}
+.hint{font-size:20px;padding:14px 16px;border-left-width:6px;line-height:1.55}
+.hint b{font-size:16px;margin-bottom:2px}
+.chs button{font-size:23px;padding:16px 6px;min-height:60px}
+.cell{width:52px;height:56px;font-size:27px;border-radius:10px}
+.long .cell{width:42px;height:50px;font-size:23px}
+.row .n{font-size:16px}
+input{font-size:24px;padding:16px;border-width:3px;border-radius:14px}
+input::placeholder{color:#8c857d}
+button.go{font-size:23px;padding:0 24px;border-radius:14px;min-height:62px}
+.left{font-size:19px;color:var(--mut)}
+.msg{font-size:20px;min-height:30px}
+.done{padding:22px 16px;border-width:3px;border-radius:18px}
+.done h2{font-size:30px}
+.done .mean{font-size:20px;color:var(--mut)}
+.tmr{font-size:20px}.tmr b{font-size:40px}.tmr span{font-size:18px}
+.share{font-size:23px;padding:18px;border-radius:14px}
+.lib,.tbtn{font-size:19px;padding:16px;border-radius:14px}.lib b{font-size:21px}
+.stats div{font-size:16px}.stats b{font-size:28px}
+.dist{display:none}
+.done,.done *,.hint,.left,.msg{word-break:keep-all}
+.how .box{font-size:20px;line-height:1.7;max-height:90vh;overflow:auto}.how h3{font-size:26px}
+.toast{font-size:19px;padding:14px 20px}
+
+/* 맞힘 효과 */
+@keyframes flipIn{0%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+@keyframes popIn{0%{transform:translate(-50%,-50%) scale(.2) rotate(-12deg);opacity:0}55%{transform:translate(-50%,-50%) scale(1.15) rotate(3deg);opacity:1}75%{transform:translate(-50%,-50%) scale(.95)}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes fadeOut{to{opacity:0;transform:translate(-50%,-60%) scale(1.05)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
+@keyframes rise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.blank.solved span{animation:flipIn .45s ease-out both}
+.blank.solved span:nth-child(2){animation-delay:.12s}.blank.solved span:nth-child(3){animation-delay:.24s}.blank.solved span:nth-child(4){animation-delay:.36s}.blank.solved span:nth-child(5){animation-delay:.48s}
+.stamp{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);text-align:center;z-index:20;background:var(--ok);color:#fff;font-size:44px;font-weight:900;padding:18px 34px;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.25);white-space:nowrap;animation:popIn .6s cubic-bezier(.2,.9,.3,1.2) both, fadeOut .5s ease-in 1.6s forwards;pointer-events:none}
+.stamp small{display:block;font-size:20px;font-weight:700;text-align:center;opacity:.95}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:19}
+.shake{animation:shake .45s}
+.done.rise{animation:rise .6s ease-out both}
+@media (prefers-reduced-motion:reduce){.blank.solved span,.stamp,.done.rise{animation:none}}
+
+/* 출석 보상 */
+.att{background:#fff8e6;border:2px solid #efd99a;border-radius:16px;padding:14px 12px;margin:4px 0 12px}
+.att h3{margin:0 0 10px;font-size:21px}
+.board{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.board div{aspect-ratio:1;border-radius:50%;border:2px dashed #d9c48a;display:flex;align-items:center;justify-content:center;font-size:14px;color:#b5a26a;font-weight:800;background:#fff}
+.board div.on{border:3px solid var(--acc);color:var(--acc);background:#fff1ec;font-size:15px;transform:rotate(-8deg)}
+.board div.new{animation:thump .7s cubic-bezier(.2,.9,.3,1.3) .3s both}
+@keyframes thump{0%{transform:scale(2.6) rotate(-30deg);opacity:0}60%{transform:scale(.9) rotate(-6deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}
+.nextb{font-size:18px;margin-top:10px;color:var(--mut)}.nextb b{color:var(--ink)}
+.badges{display:flex;justify-content:space-between;margin-top:10px}
+.badges div{flex:1;text-align:center;font-size:13px;color:var(--mut);font-weight:700}
+.badges span{display:block;font-size:30px;filter:grayscale(1);opacity:.3}
+.badges .got span{filter:none;opacity:1}.badges .got{color:var(--ink)}
+.medal{position:fixed;inset:0;background:rgba(20,15,5,.6);display:flex;align-items:center;justify-content:center;z-index:30;padding:20px}
+.medal .box{background:#fff;border-radius:22px;padding:26px 20px;text-align:center;max-width:360px;width:100%;animation:popBox .55s cubic-bezier(.2,.9,.3,1.25) both}
+.medal .ic{font-size:92px;line-height:1.1;animation:spinIn 1s ease-out both}
+.medal h2{font-size:30px;margin:8px 0 4px}.medal p{font-size:20px;margin:0 0 16px;color:var(--mut);word-break:keep-all}
+@keyframes popBox{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes spinIn{0%{transform:rotateY(0) scale(.3)}70%{transform:rotateY(720deg) scale(1.15)}100%{transform:rotateY(720deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.board div.new,.medal .box,.medal .ic{animation:none}}
+
+/* 문제 종류별 색 */
+body.th-s{--th:#1d6b57;--thl:#e6f3ee;--thm:#bfe0d3}
+body.th-t{--th:#a8285f;--thl:#fbe9f0;--thm:#f1c2d6}
+html,body.th-s,body.th-t{background:var(--thl)}
+.sw{gap:8px}
+.sw a{display:flex;align-items:center;justify-content:center;gap:6px;font-size:21px;padding:14px 6px;border-width:3px}
+.sw a.s{border-color:#1d6b57;color:#1d6b57}.sw a.t{border-color:#a8285f;color:#a8285f}
+.sw a.s.on{background:#1d6b57;color:#fff}.sw a.t.on{background:#a8285f;color:#fff}
+.sw a:not(.on){opacity:.85}
+.sw a i{font-style:normal;font-size:20px}
+.sw a{white-space:nowrap;font-size:19px;gap:4px;padding:13px 4px;min-width:0}
+.board{grid-template-columns:repeat(7,minmax(0,1fr))}.board div{min-width:0;font-size:13px}.board div.on{font-size:13px}.badges div{min-width:0}
+body.big .sw a{font-size:16px;padding:12px 2px}body.big .sw a i{font-size:16px}
+.kind{display:flex;align-items:center;gap:12px;background:var(--th);color:#fff;border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.kind i{font-style:normal;font-size:40px;line-height:1}
+.kind b{display:block;font-size:28px;letter-spacing:-.02em}
+.kind small{display:block;font-size:16px;opacity:.9;font-weight:600}
+header{border-bottom-color:var(--th)}
+header h1{display:none}
+.q{border-color:var(--thm);border-width:3px;background:#fff}
+button.go{background:var(--th)}
+input{border-color:var(--th)}
+.done{border-color:var(--th)}
+
+/* 100일 상장 */
+.cert{position:fixed;inset:0;background:rgba(20,15,5,.7);display:flex;align-items:center;justify-content:center;z-index:40;padding:14px}
+.cert .box{background:#fff;border-radius:20px;padding:18px 16px;width:100%;max-width:420px;max-height:94vh;overflow:auto;text-align:center}
+.cert h3{margin:0 0 6px;font-size:24px}.cert p{margin:0 0 12px;font-size:18px;color:var(--mut);word-break:keep-all}
+.cert input{width:100%;text-align:center;font-size:24px;margin-bottom:10px}
+.cert img{width:100%;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.2);margin:6px 0 10px}
+.trotad{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:#fde8f0;border:3px solid #a8285f;border-radius:18px;padding:10px 8px 12px;margin:0 0 10px;text-decoration:none;color:#7a1b44;box-shadow:0 4px 0 #a8285f;word-break:keep-all}
+.trotad b{font-size:23px;line-height:1.2;white-space:nowrap}.trotad small{font-size:19px;color:#8a4a66;font-weight:700}
+.twokind{background:#fdf3e1;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:18px;word-break:keep-all;line-height:1.5}
+.att .badges>div{font-size:16px!important}
+body.big .trotad b{font-size:23px!important}body.big .trotad small{font-size:18px!important;white-space:nowrap}.trotad small{white-space:nowrap}
+body.big .kind{padding-top:10px!important;padding-bottom:10px!important}
+.ret{display:grid;gap:8px;margin:0 0 12px}.ret a,.ret summary{display:block;background:#fff;border:2px solid var(--th,#3a9d5d);color:var(--ink,#222);border-radius:14px;padding:14px 10px;font-size:19px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;list-style:none}.ret summary::-webkit-details-marker{display:none}.ret details[open] summary{border-radius:14px 14px 0 0}.ret ol{margin:0;background:#fff;border:2px solid var(--th,#3a9d5d);border-top:0;border-radius:0 0 14px 14px;padding:12px 14px 12px 34px;font-size:18px;line-height:1.6;text-align:left;word-break:keep-all}.ret .g{font-size:16px;border-width:1px;padding:10px;font-weight:700}.tz{display:block;margin-top:10px;padding-top:10px;border-top:1px dashed #cfc6b0;font-size:18px;word-break:keep-all}.bnote{display:block;margin-top:6px;color:var(--th,#3a9d5d);font-weight:800}
+
+/* 오늘의 옛날 말 */
+body.th-y{--th:#8a4b14;--thl:#fbf1e4;--thm:#ecd2b0;background:var(--thl)}
+.sw a.y{border-color:#8a4b14;color:#8a4b14}.sw a.y.on{background:#8a4b14;color:#fff}
+.sw a{font-size:17px}
+.dare{background:#fff;border:3px dashed var(--acc);border-radius:16px;padding:14px;margin:0 0 14px;font-size:20px;font-weight:800;text-align:center;word-break:keep-all;line-height:1.5}
+.dare small{display:block;font-size:17px;color:var(--mut);font-weight:700}
+.steps{display:flex;gap:6px;margin:0 0 12px}
+.steps div{flex:1;text-align:center;border-radius:12px;padding:8px 2px;font-size:16px;font-weight:800;background:#fff;border:2px solid var(--line);color:var(--mut);white-space:nowrap}
+.steps div.on{background:var(--th);border-color:var(--th);color:#fff}
+.steps div.ok{border-color:var(--th);color:var(--th)}
+.qno{font-size:17px;color:var(--mut);font-weight:700;text-align:center;margin:0 0 6px}
+.qc{background:#fff;border:3px solid var(--thm);border-radius:18px;padding:20px 14px;text-align:center;word-break:keep-all}
+.qc .w{font-size:40px;font-weight:900;color:var(--th);letter-spacing:-.02em;line-height:1.25}
+.qc .p{font-size:24px;font-weight:800;line-height:1.5}
+.qc .d{font-size:23px;font-weight:700;line-height:1.55}
+.opts{display:grid;gap:10px;margin:14px 0 0}
+.opts button{font-family:inherit;text-align:left;font-size:21px;font-weight:700;line-height:1.4;padding:15px 14px;min-height:62px;border-radius:14px;border:3px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;word-break:keep-all;display:flex;gap:10px;align-items:center}
+.opts button i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;background:var(--thl);color:var(--th);display:flex;align-items:center;justify-content:center;font-weight:900}
+.opts button.right{border-color:var(--ok);background:#eaf7ef}.opts button.right i{background:var(--ok);color:#fff}
+.opts button.wrong{border-color:var(--acc);background:#fdecea}.opts button.wrong i{background:var(--acc);color:#fff}
+.opts button:disabled{cursor:default}
+.note{margin:12px 0 0;background:#fff8e6;border-left:6px solid var(--near);border-radius:10px;padding:12px 14px;font-size:19px;line-height:1.55;word-break:keep-all}
+.note b{display:block;font-size:21px}
+.nextq{display:block;width:100%;margin-top:12px;font-family:inherit;font-size:23px;font-weight:900;padding:17px;border:0;border-radius:14px;background:var(--th);color:#fff;cursor:pointer}
+.big1{font-size:56px;font-weight:900;color:var(--th);line-height:1.1;margin:4px 0}
+.grade{font-size:24px;font-weight:900;margin:0 0 4px}
+.marks{font-size:30px;letter-spacing:2px;margin:6px 0 10px}
+.vs{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--thl);border-radius:14px;padding:12px;margin:8px 0 12px;font-size:20px;font-weight:800}
+.vs b{display:block;font-size:40px;color:var(--th)}
+.vs .x{font-size:26px;color:var(--mut)}
+.duel{background:#fff;border:3px solid var(--th);border-radius:16px;padding:14px;margin:12px 0;text-align:center;word-break:keep-all}
+.duel h3{margin:0 0 6px;font-size:23px}
+.duel p{margin:0 0 10px;font-size:18px;color:var(--mut)}
+.duel input{width:100%;text-align:center;font-size:22px;padding:12px;border:3px solid var(--line);border-radius:12px;margin-bottom:8px}
+.rev{text-align:left;margin:8px 0 12px}
+.rev summary{font-size:20px;font-weight:800;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;list-style:none;text-align:center}
+.rev ol{margin:8px 0 0;padding-left:28px;font-size:18px;line-height:1.55}
+.rev li{margin-bottom:6px}.rev li b{color:var(--th)}
+/* 첫 화면에 보기 4개 */
+body.th-y .wrap{padding-top:10px}body.th-y .sw{margin-bottom:8px}body.th-y .sw a{padding:9px 4px}
+body.th-y .kind{padding:9px 14px;margin-bottom:8px}body.th-y .kind i{font-size:30px}body.th-y .kind b{font-size:24px}body.th-y .kind small{font-size:15px;word-break:keep-all}
+body.th-y header{border:0;margin:0 0 8px;padding:0;flex-wrap:nowrap}body.th-y header small{font-size:15px;white-space:nowrap}body.th-y .tools{width:auto;margin-left:auto}body.th-y .ib{min-height:42px;padding:6px 12px;font-size:17px;flex:none}
+body.th-y .steps{margin-bottom:8px}body.th-y .steps div{padding:6px 2px;font-size:15px}body.th-y .qno{margin-bottom:4px;font-size:16px}
+body.th-y .qc{padding:14px 12px}body.th-y .qc .p{font-size:22px}body.th-y .qc .w{font-size:38px}body.th-y .qc .d{font-size:22px}
+body.th-y.big .kind{display:none}body.th-y.big .sw a{padding:7px 2px}body.th-y.big .qc{padding:10px}body.th-y.big .qc .w{font-size:34px}body.th-y.big .steps div{font-size:14px}body.th-y.big .opts button{min-height:52px;padding:9px 10px}body.th-y.big .opts{gap:6px}
+body.th-y .opts{gap:8px;margin-top:10px}body.th-y .opts button{min-height:58px;padding:12px}
+
+/* 효과 다시 넣기 */
+.stamp.bad{background:var(--acc);font-size:38px}
+.combo{position:fixed;left:50%;top:24%;transform:translateX(-50%);z-index:21;background:#ff7a1a;color:#fff;font-size:24px;font-weight:900;padding:10px 20px;border-radius:30px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:popIn2 .5s cubic-bezier(.2,.9,.3,1.3) both,fadeOut2 .4s ease-in 1.5s forwards;pointer-events:none}
+@keyframes popIn2{from{transform:translateX(-50%) scale(.3);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+@keyframes fadeOut2{to{opacity:0;transform:translateX(-50%) translateY(-20px)}}
+.opts button.right{animation:pulse .6s ease-out}
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
+.note{animation:rise .45s ease-out both}
+.clear{position:fixed;inset:0;background:rgba(40,20,5,.65);display:flex;align-items:center;justify-content:center;z-index:30;padding:20px}
+.clear .box{background:#fff;border-radius:24px;padding:26px 20px;text-align:center;max-width:360px;width:100%;animation:popBox .55s cubic-bezier(.2,.9,.3,1.25) both}
+.clear .ic{font-size:84px;line-height:1.1;animation:spinIn 1s ease-out both}
+.clear h2{font-size:32px;margin:6px 0 2px;color:var(--th)}.clear p{font-size:21px;margin:0 0 16px;font-weight:700;word-break:keep-all}
+.clear .lv{display:inline-block;background:var(--th);color:#fff;border-radius:12px;padding:4px 12px;font-size:22px;font-weight:900;margin:2px 0 14px}
+.big1{animation:popBox .6s cubic-bezier(.2,.9,.3,1.3) both}
+.marks span{display:inline-block;animation:thump .5s cubic-bezier(.2,.9,.3,1.3) both}
+@media (prefers-reduced-motion:reduce){.combo,.opts button.right,.note,.clear .box,.clear .ic,.big1,.marks span{animation:none}}
+
+/* 다시 오게 만드는 장치 */
+.retry{background:#fff1ec;border:3px solid var(--acc);color:var(--acc)!important}
+.frz{display:inline-block;background:#e8f1fb;border:2px solid #7aa7d9;color:#2c5d93;border-radius:20px;padding:3px 10px;font-size:16px;font-weight:800;margin-top:6px}
+.dex{background:#fff;border:3px solid var(--thm);border-radius:16px;padding:14px 10px;margin:12px 0}
+.dex h3{margin:0 0 4px;font-size:22px}.dex .bar{height:14px;background:#f1e6d6;border-radius:7px;overflow:hidden;margin:6px 4px 10px}.dex .bar i{display:block;height:100%;background:var(--th);border-radius:7px}
+.dexg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.dexg div{border-radius:9px;padding:7px 2px;font-size:14px;font-weight:800;text-align:center;word-break:keep-all;line-height:1.25;min-height:40px;display:flex;align-items:center;justify-content:center}
+.dexg .on{background:var(--thl);color:var(--th);border:2px solid var(--thm);cursor:pointer}.dexg .off{background:#f3f0eb;color:#b8b0a5;border:2px dashed #d8d0c4}
+.dexg .new{animation:thump .6s cubic-bezier(.2,.9,.3,1.3) .4s both;background:#fff3c4;border-color:#e0b93a}
+.ach{background:#fff;border:3px solid var(--line);border-radius:16px;padding:14px 10px;margin:12px 0}
+.ach h3{margin:0 0 8px;font-size:22px}
+.achg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.achg div{border-radius:12px;padding:8px 4px;text-align:center;font-size:14px;font-weight:800;line-height:1.3;word-break:keep-all}
+.achg div span{display:block;font-size:30px}
+.achg .on{background:#fff8e6;border:2px solid #efd99a}.achg .off{background:#f6f3ee;border:2px dashed #d8d0c4;color:#9a9188}.achg .off span{filter:grayscale(1);opacity:.35}
+.achg small{display:block;font-size:13px;font-weight:700;color:var(--mut)}
+.peek{background:#2b2118;color:#fff;border-radius:16px;padding:16px;margin:12px 0;text-align:center;word-break:keep-all}
+.peek b{display:block;font-size:34px;color:#ffd27a;margin:4px 0}.peek small{font-size:17px;opacity:.85}
+.alarm{display:block;margin-top:10px;padding:13px;border-radius:12px;background:#fff;color:#2b2118;text-decoration:none;font-weight:800;font-size:18px}
+
+body.th-tr{--th:#a8285f;--thl:#fbe9f0;--thm:#f1c2d6}
+.ytb{display:block;margin-top:10px;background:#ff0033;color:#fff!important;text-decoration:none;font-weight:900;font-size:19px;text-align:center;padding:12px;border-radius:12px}
+.dexg div{font-size:12px}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="th-y th-tr v3">
+<div class="wrap">
+ <div class="appbar"><button class="bk" id="bk" onclick="goHome()" aria-label="처음 화면으로">‹</button><div class="tt" id="tt">오늘의 트로트<small id="ts"></small></div><button class="pill fire" id="fire">🔥 0</button><button class="pill" id="bigBtn2" onclick="toggleBig()" aria-label="글자 크게">가<span style="font-size:20px">가</span></button></div>
+ <div class="prog" id="prog"></div>
+ <nav class="sw"><a href="sokdam2.html" class="s" onclick="return keepTest(this)"><i>📜</i>속담</a><a href="trot2.html" class="t on" onclick="return keepTest(this)"><i>🎵</i>트로트</a><a href="yetmal.html" class="y" onclick="return keepTest(this)"><i>🏮</i>옛날 말</a></nav>
+ <div class="kind"><i>🎵</i><div><b>오늘의 트로트</b><small>갈수록 어려워지는 6문제 · 누르기만 하면 돼요</small></div></div>
+ <div id="dare"></div>
+ <header><div><h1>오늘의 트로트</h1><small id="no"></small></div><div class="tools"><button class="ib" onclick="speak()">듣기</button><button class="ib" id="bigBtn" onclick="toggleBig()">글자 크게</button></div></header>
+ <div id="play">
+  <div class="steps" id="steps"></div>
+  <div class="qno" id="qno"></div>
+  <div class="qc" id="qc"></div>
+  <div class="opts" id="opts"></div>
+  <div id="after"></div>
+ </div>
+ <div class="done hide" id="done"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+// 오늘의 트로트 (2026-12-22)
+</script>
+<script>
+const $=id=>document.getElementById(id);
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.id='fx';document.body.appendChild(c);const x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight;
+ const cols=['#3a9d5d','#d9a521','#c8442f','#fee500','#2f6fd6','#ff8fb1'];const ps=[];for(let i=0;i<140;i++){const a=-Math.PI/2+(Math.random()-.5)*1.6,s=9+Math.random()*9;ps.push({x:W/2,y:H*.45,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:5+Math.random()*6,c:cols[i%cols.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4})}
+ let t=0;(function f(){t++;x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.rot);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(t<150)requestAnimationFrame(f);else c.remove()})()}
+function chime(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A();[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;const t0=a.currentTime+i*.11;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.18,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+.45);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+.5)})}catch(e){}}
+function goldRain(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.id='fx';c.style.zIndex=31;document.body.appendChild(c);const x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight;const cols=['#f5c518','#ffdf6b','#e8a90c','#fff3b0','#c8442f'];const ps=[];for(let i=0;i<160;i++)ps.push({x:Math.random()*W,y:-Math.random()*H,v:3+Math.random()*4,r:5+Math.random()*7,c:cols[i%5],w:Math.random()*6});let t=0;(function f(){t++;x.clearRect(0,0,W,H);ps.forEach(p=>{p.y+=p.v;p.w+=.1;x.fillStyle=p.c;x.beginPath();x.ellipse(p.x+Math.sin(p.w)*8,p.y,p.r,p.r*Math.abs(Math.cos(p.w))+1,0,0,7);x.fill()});if(t<220)requestAnimationFrame(f);else c.remove()})()}
+function fanfare(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A();[[523.25,0],[659.25,.15],[783.99,.3],[1046.5,.45],[783.99,.7],[1046.5,.85]].forEach(([f,d],i)=>{const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;const t0=a.currentTime+d,len=i===5?.9:.25;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.2,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+len);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+len+.05)})}catch(e){}}
+const START=Date.UTC(2026,11,22); // 2026-12-22 = 1번 (시험판)
+function kstDay(){const n=new Date(Date.now()+9*3600e3);return Math.floor((Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())-START)/864e5)+1}
+const qp=new URLSearchParams(location.search);
+const TEST=qp.get('test')==='1';
+const KEY=TEST?'tr2test':'tr2';
+if(location.protocol==='file:'&&!qp.get('d')&&!TEST){}
+const LIB='https://www.youtube.com/@%EB%93%B1%EB%B6%88%EB%8F%84%EC%84%9C%EA%B4%80';
+const TODAY=(TEST&&parseInt(qp.get('day'))>0)?parseInt(qp.get('day')):Math.max(1,kstDay());
+// 도전장: ?d=판번호&s=점수&n=보낸사람
+const CD=parseInt(qp.get('d')),CS=parseInt(qp.get('s')),CN=(qp.get('n')||'').slice(0,10);
+const DARE=(CD>0&&CD<=TODAY&&CS>=0&&CS<=6)?{d:CD,s:CS,n:CN||'가족'}:null;
+const DAY=DARE?DARE.d:TODAY;
+const SK=DARE&&DARE.d!==TODAY?'c'+DAY:String(DAY);
+let st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+st=st||{days:{},streak:0,last:0,badges:[],big:false,me:''};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let cur=st.days[SK]||{a:[],end:false};
+const STAGE=['1단계 쉬움','2단계 보통','3단계 어려움'];
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+const TP=[["동백아가씨","이미자","1964년","같은 이름 영화의 주제곡. 이미자를 국민 가수로 만든 노래예요."],["남행열차","김수희","1980년대","남쪽으로 가는 밤기차가 나오는 노래. 노래방과 야구장 단골이에요."],["님과 함께","남진","1972년","사랑하는 사람과 살 집을 꿈꾸는 밝은 노래. 잔치마다 빠지지 않아요."],["어머나","장윤정","2000년대","장윤정을 단숨에 스타로 만든 노래. 제목이 감탄사예요."],["해뜰날","송대관","1975년","오랜 무명 끝에 송대관을 스타로 만든 희망의 노래예요."],["목포의 눈물","이난영","1935년","항구 도시 목포의 이별을 노래한 1930년대 대표곡이에요."],["봉선화 연정","현철","1988년","현철이 20년 무명 끝에 가요대상을 받은 노래. 꽃 이름이 들어가요."],["안동역에서","진성","2010년대 크게 유행","경상북도 기차역에서 오지 않는 사람을 기다리는 노래예요."],["고향역","나훈아","1972년","명절에 고향으로 돌아가는 사람의 마음을 담은 기차역 노래예요."],["그때 그 사람","심수봉","1978년","대학가요제에서 처음 부른 노래. 지나간 인연을 그리워해요."],["아모르 파티","김연자","2013년","외국말 제목의 신나는 노래. 젊은 사람들도 따라 불러요."],["신라의 달밤","현인","1947년","해방 뒤에 나온 노래. 신라의 옛 수도 경주의 밤 풍경이 떠올라요."],["네 박자","송대관","1998년","인생을 노래 장단에 빗댄 송대관의 노래예요."],["사랑의 배터리","홍진영","2009년","홍진영의 솔로 데뷔곡. 휴대폰에 들어가는 물건 이름이 제목에 있어요."],["소양강 처녀","김태희","1970년 무렵","강원도 춘천의 강가에서 님을 기다리는 아가씨 노래예요."],["옥경이","태진아","1989년","태진아를 오랜 무명에서 꺼내 준 노래. 제목이 여자 이름이에요."],["섬마을 선생님","이미자","1960년대","섬마을에 왔다 떠나는 젊은 총각을 좋아한 섬 처녀 이야기예요."],["무조건","박상철","2000년대","행사장마다 떼창이 나오는 신나는 노래. 제목이 '어떤 경우에도'라는 뜻이에요."],["다함께 차차차","설운도","1991년","춤 이름이 들어간 설운도의 신나는 노래예요."],["테스형","나훈아","2020년","옛 그리스 철학자를 형이라 부르며 묻는 노래예요."],["신사동 그 사람","주현미","1988년","서울 강남 동네 이름이 들어간 주현미의 노래예요."],["타향살이","고복수","1934년","고향을 떠나 사는 설움을 노래한 1930년대 노래예요."],["초혼","장윤정","2010년","떠난 사람의 넋을 부르는 마음을 담은 노래. 두 글자예요."],["가슴 아프게","남진","1967년","남진을 대표하는 이별 노래예요."],["내 나이가 어때서","오승근","2012년","나이는 숫자일 뿐이라는 노래. 어르신들 애창곡이에요."],["비 내리는 영동교","주현미","1985년","주현미 데뷔곡. 서울 강남의 다리 위에 비가 내려요."],["막걸리 한잔","영탁","2020년 큰 인기","강진의 노래를 영탁이 다시 불러 2020년 큰 인기를 얻었어요."],["여자의 일생","이미자","1968년","한 여자가 참고 견디며 사는 삶을 노래한 이미자 노래예요."],["굳세어라 금순아","현인","1950년대","한국전쟁 피란길에 헤어진 사람을 그리는 노래. 여자 이름이 들어가요."],["찐이야","영탁","2020년","'진짜'를 요즘 말로 줄인 제목의 신나는 노래예요."],["영암 아리랑","하춘화","1972년","전라남도 고장 이름과 우리 민요 이름이 합쳐진 제목이에요."],["대동강 편지","나훈아","1981년","북녘의 강 이름이 들어간, 헤어진 사람에게 마음을 전하는 노래예요."],["이제 나만 믿어요","임영웅","2020년대","임영웅이 '나를 믿으라'고 약속하는 노래예요."],["빈잔","남진","1982년","비어 있는 술잔을 노래한 남진의 노래. 두 글자예요."],["마포종점","은방울 자매","1968년","옛 서울 전차가 끝나는 정류장을 노래했어요."],["갈색 추억","한혜진","1993년","색깔 이름이 들어간 한혜진의 노래예요."],["빨간 구두 아가씨","남일해","1960년대","빨간 신발을 신은 젊은 여인이 나오는 경쾌한 노래예요."],["사랑의 이름표","현철","1998년","가슴에 다는 물건 이름이 들어간 현철의 노래예요."],["돌아가는 삼각지","배호","1967년","서울 용산의 교차로 이름이 들어간 배호의 노래예요."],["꽃을 든 남자","최석준","1999년","꽃다발을 들고 다가오는 사람을 노래한 1990년대 노래예요."],["멍에","김수희","1982년","소 목에 얹는 나무 이름이 제목인 김수희 노래. 두 글자예요."],["눈물 젖은 두만강","김정구","1930년대","나라 북쪽 국경의 강을 배경으로 떠난 사람을 그리는 노래예요."],["당돌한 여자","서주경","1996년","먼저 다가가는 씩씩한 사람을 노래한 1990년대 노래예요."],["서울 탱고","방실이","1990년","도시 이름과 춤 이름이 들어간 방실이의 노래예요."],["미워도 다시 한번","남진","1960년대 후반","사랑한 사람과 헤어지며 부르는 남진의 노래예요."],["너무합니다","김수희","1976년","떠난 사람을 원망하는 김수희의 노래. 다섯 글자예요."],["바다가 육지라면","조미미","1970년","바다 때문에 만나지 못하는 사람을 그리는 노래예요."],["몰래한 사랑","김지애","1990년","남몰래 키운 마음을 노래한 김지애의 노래예요."],["황성옛터","이애리수","1932년","무너진 옛 성터를 바라보는 쓸쓸한 노래예요."],["애수의 소야곡","남인수","1930년대","남인수의 대표곡. 밤에 부르는 노래를 뜻하는 세 글자 말이 들어가요."],["나그네 설움","백년설","1940년","떠도는 나그네의 서러운 마음을 노래했어요."],["전선야곡","신세영","1950년대","제목은 '싸움터에서 부르는 밤 노래'라는 뜻이에요."],["단장의 미아리고개","이해연","1950년대","서울 고개 이름이 들어간 이별 노래예요."],["열아홉 순정","이미자","1959년","이미자 데뷔곡. 제목에 나이가 들어가요."],["이별의 부산정거장","남인수","1954년","부산 기차역에서의 이별을 노래했어요."],["돌아와요 부산항에","조용필","1970년대","항구 도시 부산으로 돌아오라고 부르는 노래예요."],["사랑은 눈물의 씨앗","나훈아","1968년","사랑이 눈물을 낳는다는 제목의 나훈아 노래예요."],["기러기 아빠","이미자","1969년","철새 이름이 들어간 이미자의 노래예요."],["동숙의 노래","문주란","1966년","문주란 데뷔곡. 여자 이름이 들어가요."],["갈대의 순정","박일남","1960년대","물가에 자라는 풀 이름이 들어가요."],["대머리 총각","김상희","1967년","머리카락 없는 젊은 남자를 노래한 재미있는 노래예요."],["안개 낀 장충단 공원","배호","1967년","서울 남산 아래 쉼터 이름이 들어간 배호의 노래예요."],["처녀농군","최정자","1968년","농사짓는 처녀를 노래했어요."],["아씨","이미자","1970년","젊은 부인을 높여 부르던 옛말이 제목이에요. 두 글자예요."],["비 내리는 명동거리","배호","1970년","서울 번화가 이름이 들어간 비 오는 날 노래예요."],["먼데서 오신 손님","조미미","1971년","멀리서 찾아온 반가운 사람을 노래했어요."],["흙에 살리라","홍세민","1973년","고향 땅에서 살겠다는 다짐의 노래예요."],["그대여 변치 마오","남진","1973년","마음이 바뀌지 말라고 부탁하는 남진의 노래예요."],["물레방아 도는데","나훈아","1970년대 초","물로 돌아가는 방아가 나오는 고향 노래예요."],["마음이 고와야지","남진","1960년대 후반","겉보다 마음씨가 중요하다는 노래예요."],["난생 처음","하춘화","1974년","태어나서 한 번도 없던 일이라는 뜻의 제목이에요."],["오동잎","최헌","1975년","나무 잎사귀 이름이 제목이에요."],["애정이 꽃피던 시절","나훈아","1977년","사랑이 한창이던 때를 그리워하는 노래예요."],["우연히 정들었네","박우철","1978년","뜻하지 않게 정이 들었다는 노래예요."],["타국에 계신 아빠에게","현숙","1979년","멀리 외국에 있는 아버지에게 보내는 노래예요."],["기다리는 여심","계은숙","1980년","기다리는 여자의 마음을 노래했어요."],["일편단심 민들레야","조용필","1981년","한결같은 마음을 들꽃에 빗댄 노래예요."],["진정인가요","김연자","1982년","정말이냐고 묻는 제목의 김연자 노래예요."],["부산 갈매기","문성재","1982년","부산 야구장에서 응원가로 많이 부르는 노래예요."],["앉으나 서나 당신 생각","현철","1982년","늘 그 사람이 떠오른다는 현철의 노래예요."],["못잊겠어요","김수희","1982년","잊을 수 없다는 마음을 노래했어요."],["사랑은 나비인가봐","현철","1980년대 초","사랑을 곤충에 빗댄 현철의 노래예요."],["울긴 왜 울어","나훈아","1984년","울지 말라고 달래는 나훈아의 노래예요."],["남자는 배 여자는 항구","심수봉","1984년","남자와 여자를 배와 배가 머무는 곳에 빗댄 노래예요."],["수은등","김연자","1984년","거리를 비추는 등 이름이 제목이에요."],["물레야","김지애","1980년대 중반","실을 잣는 옛 도구를 부르는 제목이에요."],["내 마음 별과 같이","현철","1987년","마음을 하늘의 별에 빗댄 노래예요."],["사랑밖엔 난 몰라","심수봉","1987년","사랑밖에 모른다는 심수봉의 노래예요."],["혼자랍니다","송대관","1988년","미국 생활을 마치고 돌아와 부른 송대관의 노래예요."],["사랑의 거리","문희옥","1989년","사랑이 오가는 길을 노래한 문희옥의 노래예요."],["거울도 안 보는 여자","태진아","1990년","꾸미지 않는 소박한 사람을 노래했어요."],["싫다 싫어","현철","1990년","싫다는 말이 두 번 나오는 현철의 노래예요."],["돌팔매","오은주","1989년","돌을 던지는 것을 뜻하는 제목이에요."],["미안 미안해","태진아","1991년","사과하는 말이 두 번 나오는 노래예요."],["타타타","김국환","1991년","인생을 노래한 김국환의 노래. 같은 글자가 세 번 나와요."],["성은 김이요","문희옥","1991년","성씨를 말하는 재미있는 제목이에요."],["부초","박윤경","1991년","물 위에 떠다니는 풀이라는 뜻이에요."],["또 만났네요","주현미","1992년","다시 만난 반가움을 노래한 주현미의 노래예요."],["찬찬찬","편승엽","1992년","같은 글자가 세 번 나오는 편승엽의 노래예요."],["노란 손수건","태진아","1992년","색깔과 작은 천이 들어간 태진아의 노래예요."],["사랑은 토요일 밤에","태진아","1992년","요일이 들어간 태진아의 노래예요."],["세상은 요지경","신신애","1993년","세상살이가 요상하다는 재미있는 노래예요."],["신토불이","배일호","1990년대 초","우리 땅에서 난 것이 몸에 좋다는 뜻의 네 글자 말이에요."],["비나리","심수봉","1994년","복을 비는 옛 노래를 뜻하는 말이 제목이에요."],["서울 대전 대구 부산","김혜연","1994년","도시 이름 네 개가 이어지는 노래예요."],["사랑하는 영자씨","현숙","1990년대","여자 이름이 들어간 현숙의 노래예요."],["고향이 남쪽이랬지","송대관","1995년","고향을 묻는 송대관의 노래예요."],["찰랑찰랑","이자연","1995년","물결이 흔들리는 모양을 흉내 낸 말이 제목이에요."],["공주는 외로워","김자옥","1996년","공주가 외롭다는 재미있는 노래예요."],["백만송이 장미","심수봉","1997년","꽃 이름과 아주 큰 숫자가 들어간 노래예요."],["유행가","송대관","2003년","제목이 '유행하는 노래'라는 뜻이에요."],["진또배기","이찬원","2020년 큰 인기","솟대를 뜻하는 강원도 말이 제목이에요. 이찬원이 불러 2020년 큰 인기를 얻었어요."],["사랑은 늘 도망가","임영웅","2020년대","이문세의 노래를 임영웅이 다시 불러 큰 인기를 얻었어요."],["별빛 같은 나의 사랑아","임영웅","2020년대","사랑하는 사람을 밤하늘 빛에 빗댄 노래예요."],["우리들의 블루스","임영웅","2020년대","외국 음악 갈래 이름이 들어간 임영웅의 노래예요."],["울려고 내가 왔나","남진","1960년대","남진이 처음 이름을 알린 노래예요."]];
+const EASY=[0,1,2,3,4,6,7,8,9,10,12,13,14,15,17,18,19,20,24,25,26,29,32,37,39,55,94,109,111,112],MED=[5,11,16,22,23,27,28,30,31,33,35,40,42,43,45,46,47,53,56,57,60,64,71,76,78,79,87,90,97,98,99,101,103,104,106,107,108,110,113,114],HARD=TP.map((x,i)=>i).filter(i=>!EASY.includes(i)&&!MED.includes(i));
+const DEXALL=TP.map(x=>x[0]);
+const ERAS=['1950년 이전','1950·60년대','1970·80년대','1990년 이후'];
+function yr(s){if(/인기|유행|무렵/.test(s))return 0;const m=s.match(/(\d{4})/);return m?+m[1]:0}
+function era(y){return y<1950?0:y<1970?1:y<1990?2:3}
+const yt=x=>'https://www.youtube.com/results?search_query='+encodeURIComponent(x[0]+' '+x[1]);
+function card(x){return '<span style="display:block;margin:4px 0">🎤 <b style="display:inline;font-size:19px">'+x[1]+'</b> · 📅 '+x[2]+'</span>'+x[3]+'<a class="ytb" href="'+yt(x)+'" target="_blank" rel="noopener" onclick="ev(\'listen\')">▶ 유튜브에서 이 노래 듣기</a>'}
+const ORD=(()=>{const r=rng(20261222);return [shuf(EASY,r),shuf(MED,r),shuf(HARD,r)]})();
+function build(day){const r=rng(day*7919),out=[],used=new Set();
+ const pick=(L,n)=>{const a=ORD[L];let k=((day-1)*n)%a.length,g=0;while(used.has(a[k%a.length])&&g<a.length){k++;g++}const i=a[k%a.length];used.add(i);return i};
+ const singerQ=(i,s)=>{const x=TP[i];const others=shuf([...new Set(TP.map(y=>y[1]).filter(n=>n!==x[1]))],r).slice(0,3);const o=shuf([x[1],...others],r);
+  return {k:'a',s,opts:o,ans:o.indexOf(x[1]),key:x[0],aw:'「'+x[0]+'」 - '+x[1],note:card(x),head:'<div class="w">「'+x[0]+'」</div><div class="p">누가 불렀을까요?</div>',say:x[0]+'. 누가 불렀을까요?',rev:'<b>'+x[0]+'</b> - '+x[1],tease:x[0]}};
+ const titleQ=(i,s)=>{const x=TP[i];const others=shuf(TP.filter(y=>y[1]!==x[1]&&y!==x),r).slice(0,3).map(y=>y[0]);const o=shuf([x[0],...others],r);
+  return {k:'b',s,opts:o,ans:o.indexOf(x[0]),key:x[0],aw:'「'+x[0]+'」 - '+x[1],note:card(x),head:'<div class="p">🎤 '+x[1]+'의 노래</div><div class="d" style="font-size:21px;margin-top:6px">'+x[3]+'</div><div class="p" style="margin-top:6px">어떤 노래일까요?</div>',say:x[1]+'의 노래. '+x[3]+' 어떤 노래일까요?',rev:'<b>'+x[0]+'</b> - '+x[1],tease:x[1]+'의 이 노래'}};
+ const blankQ=(s)=>{const pool=[...ORD[1],...ORD[2]].filter(i=>TP[i][0].includes(' ')&&!used.has(i));const i=pool[((day-1)*3)%pool.length];used.add(i);const x=TP[i];const w=x[0].split(' '),last=w.pop(),front=w.join(' ');
+  const others=shuf([...new Set(TP.filter(y=>y[0].includes(' ')&&y!==x).map(y=>y[0].split(' ').pop()).filter(z=>z!==last))],r).slice(0,3);const o=shuf([last,...others],r);
+  return {k:'c',s,opts:o,ans:o.indexOf(last),key:x[0],aw:'「'+x[0]+'」 - '+x[1],note:card(x),head:'<div class="p">🎤 '+x[1]+'</div><div class="w">「'+front+' <span style="color:var(--acc)">○○</span>」</div><div class="p">빈칸에 들어갈 말은?</div>',say:x[1]+'의 노래. '+front+', 빈칸에 들어갈 말은?',rev:'<b>'+x[0]+'</b> - '+x[1],tease:front+' ○○'}};
+ const eraQ=(s)=>{const pool=[...ORD[1],...ORD[2],...ORD[0]].filter(i=>yr(TP[i][2])&&!used.has(i));const i=pool[((day-1)*5)%pool.length];used.add(i);const x=TP[i];const a=era(yr(x[2]));
+  return {k:'d',s,opts:ERAS,ans:a,key:x[0],aw:'「'+x[0]+'」 - '+x[1]+' ('+x[2]+')',note:card(x),head:'<div class="w">「'+x[0]+'」</div><div class="p">🎤 '+x[1]+'<br>언제 나온 노래일까요?</div>',say:x[1]+'의 '+x[0]+'. 언제 나온 노래일까요?',rev:'<b>'+x[0]+'</b> - '+x[2],tease:x[0]}};
+ out.push(singerQ(pick(0,2),0),titleQ(pick(0,2),0),titleQ(pick(1,2),1),singerQ(pick(1,2),1),blankQ(2),eraQ(2));return out}
+const QS=build(DAY);
+let qi=Math.min(cur.a.length,5);
+function render(){
+ $('no').textContent=(DARE&&DARE.d!==TODAY?'도전 판 · ':'')+DAY+'번째 판';
+ if(DARE)$('dare').innerHTML=`<div class="dare">💌 <b>${esc(DARE.n)}</b>님의 도전장!<br>6문제 중 <b style="color:var(--acc);font-size:26px">${DARE.s}개</b> 맞혔대요<small>이길 수 있을까요? 아래에서 바로 풀어 보세요</small></div>`;
+ if(cur.end){$('play').classList.add('hide');$('dare').innerHTML='';return renderDone()}
+ const q=QS[qi],answered=cur.a.length>qi;
+ $('steps').innerHTML=STAGE.map((t,s)=>`<div class="${s===q.s?'on':(s<q.s?'ok':'')}">${s<q.s?'✓ ':''}${t}</div>`).join('');
+ $('qno').textContent=`${qi+1} / 6 문제`;
+ $('qc').innerHTML=q.head;
+ $('opts').innerHTML=q.opts.map((o,j)=>{let c='';if(answered){if(j===q.ans)c='right';else if(j===cur.a[qi])c='wrong'}return `<button ${answered?'disabled':''} class="${c}" onclick="pick(${j})"><i>${j+1}</i><span>${o}</span></button>`}).join('');
+ $('after').innerHTML=answered?`<div class="note"><b>${cur.a[qi]===q.ans?'⭕ 맞았어요!':'❌ 아쉬워요'}</b>정답: ${q.aw}<br>${q.note}</div><button class="nextq" onclick="next()">${qi<5?(QS[qi+1].s>q.s?'다음 단계로 ›':'다음 문제 ›'):'결과 보기 ›'}</button>`:'';
+}
+let COMBO=0;
+function stampFx(txt,sub,bad){const s=document.createElement('div');s.className='stamp'+(bad?' bad':'');s.innerHTML=txt+'<small>'+sub+'</small>';document.body.appendChild(s);setTimeout(()=>s.remove(),2300)}
+function buzz(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A();[[196,0],[147,.16]].forEach(([f,d])=>{const o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=f;const t0=a.currentTime+d;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.08,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+.28);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+.3)})}catch(e){}}
+function pick(j){if(RM)return rpick(j);if(cur.a.length>qi)return;cur.a.push(j);st.days[SK]=cur;const ok=j===QS[qi].ans;if(ok)addDex(QS[qi]);save();
+ render();
+ if(ok){COMBO++;const w=['딩동댕!','훌륭해요!','잘하셨어요!','척척박사!','대단해요!','완벽해요!'];stampFx('정답! '+(COMBO>=3?'🔥':'👏'),w[Math.min(COMBO-1,5)]);confetti();chime();try{navigator.vibrate&&navigator.vibrate([60,40,120])}catch(e){}
+  if(COMBO>=2){const c=document.createElement('div');c.className='combo';c.textContent=COMBO+'연속 정답! '+'🔥'.repeat(Math.min(COMBO-1,3));document.body.appendChild(c);setTimeout(()=>c.remove(),2000)}}
+ else{COMBO=0;stampFx('땡! 😢','정답을 확인해 보세요',true);buzz();try{navigator.vibrate&&navigator.vibrate([80,50,80])}catch(e){}
+  [$('qc'),document.querySelectorAll('#opts button')[j]].forEach(e=>{if(!e)return;e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')})}
+ setTimeout(()=>$('after').scrollIntoView({behavior:'smooth',block:'nearest'}),ok?900:500)}
+function next(){if(qi>=5)return finish();const s0=QS[qi].s;qi++;render();window.scrollTo({top:0,behavior:'smooth'});
+ if(QS[qi].s>s0){const got=cur.a.filter((a,i)=>QS[i].s===s0&&a===QS[i].ans).length;const m=document.createElement('div');m.className='clear';
+  m.innerHTML='<div class="box"><div class="ic">'+(got===2?'🎉':got===1?'👍':'💪')+'</div><h2>'+(s0+1)+'단계 통과!</h2><p>'+(got===2?'두 문제 다 맞혔어요!':got===1?'한 문제 맞혔어요!':'괜찮아요, 다음 단계에서 만회해요!')+'</p><div class="lv">다음: '+STAGE[s0+1]+'</div><button class="share" style="background:var(--th);color:#fff">도전하기 ›</button></div>';
+  m.querySelector('button').onclick=()=>m.remove();document.body.appendChild(m);if(got)confetti();fanfare();try{navigator.vibrate&&navigator.vibrate([100,60,200])}catch(e){}}}
+
+let FROZE=0,RM=null,NEWDEX=[];
+const ALL=DEXALL;
+const keyOf=q=>q.key;
+function addDex(q){st.got=st.got||[];const k=keyOf(q);if(!st.got.includes(k)){st.got.push(k);NEWDEX.push(k)}}
+// 3) 틀린 문제 다시 도전 (점수는 그대로, 맞히면 도감에 들어감)
+function startRetry(){const w=QS.map((q,i)=>i).filter(i=>cur.a[i]!==QS[i].ans);if(!w.length)return;RM={list:w,pos:0,a:[]};$('done').classList.add('hide');$('play').classList.remove('hide');rrender();window.scrollTo({top:0})}
+function rrender(){const i=RM.list[RM.pos],q=QS[i],ans=RM.a.length>RM.pos;
+ $('steps').innerHTML='<div class="on" style="background:var(--acc);border-color:var(--acc)">🔁 틀린 문제 다시 도전 '+(RM.pos+1)+' / '+RM.list.length+'</div>';
+ $('qno').textContent='점수는 그대로예요. 맞히면 수첩에 들어가요';
+ $('qc').innerHTML=q.head;
+ const order=RM.order||(RM.order={});const ord=order[i]||(order[i]=shuf([0,1,2,3],Math.random));
+ $('opts').innerHTML=ord.map(j=>{let c='';if(ans){if(j===q.ans)c='right';else if(j===RM.a[RM.pos])c='wrong'}return '<button '+(ans?'disabled':'')+' class="'+c+'" onclick="pick('+j+')"><i>'+(ord.indexOf(j)+1)+'</i><span>'+q.opts[j]+'</span></button>'}).join('');
+ $('after').innerHTML=ans?'<div class="note"><b>'+(RM.a[RM.pos]===q.ans?'⭕ 만회했어요!':'❌ 한 번 더 기억해 두세요')+'</b>정답: '+q.aw+'<br>'+q.note+'</div><button class="nextq" onclick="rnext()">'+(RM.pos<RM.list.length-1?'다음 ›':'결과로 돌아가기 ›')+'</button>':'';}
+function rpick(j){if(RM.a.length>RM.pos)return;RM.a.push(j);const q=QS[RM.list[RM.pos]],ok=j===q.ans;if(ok){addDex(q);save();stampFx('만회! 💪','수첩에 들어갔어요');confetti();chime()}else{stampFx('땡! 😢','정답을 기억해 두세요',true);buzz()}rrender();setTimeout(()=>$('after').scrollIntoView({behavior:'smooth',block:'nearest'}),600)}
+function rnext(){if(RM.pos<RM.list.length-1){RM.pos++;rrender();window.scrollTo({top:0,behavior:'smooth'})}else{RM.done=true;const keep=RM;RM=null;$('play').classList.add('hide');renderDone();RM=null;window.scrollTo({top:0})}}
+// 4) 모으기 화면: 못 받은 것이 보이게 (잠긴 칸 + 진행도)
+function dexHTML(){const got=st.got||[],n=got.length,T=ALL.length;
+ return '<div class="dex"><h3>📒 내 애창곡 수첩 '+n+' / '+T+'</h3><div class="bar"><i style="width:'+Math.round(n/T*100)+'%"></i></div><div class="dexg">'+ALL.map(k=>got.includes(k)?'<div class="on'+(NEWDEX.includes(k)?' new':'')+'" onclick="window.open(yt(TP.find(x=>x[0]===\''+k+'\')),\'_blank\')">'+k+'</div>':'<div class="off">🔒</div>').join('')+'</div><div class="nextb">맞힌 노래가 여기에 모여요. 노래 이름을 누르면 바로 들을 수 있어요</div></div>'}
+const ACH=[['🏮','첫 판',s=>[Math.min(s.plays||0,1),1]],['💌','도전장 보내기',s=>[Math.min(s.sent||0,1),1]],['🌱','3일 연속',s=>[Math.min(s.best||0,3),3]],['📒','수첩 10곡',s=>[Math.min((s.got||[]).length,10),10]],['🔥','3단계 둘 다 정답',s=>[Math.min(s.hard||0,1),1]],['💯','만점',s=>[Math.min(s.perfect||0,1),1]],['🥉','7일 연속',s=>[Math.min(s.best||0,7),7]],['👑','가족 대결 승리',s=>[Math.min(s.wins||0,1),1]],['📚','수첩 30곡',s=>[Math.min((s.got||[]).length,30),30]]];
+function achHTML(){return '<div class="ach"><h3>🎖 모은 배지 '+ACH.filter(a=>{const[p,t]=a[2](st);return p>=t}).length+' / '+ACH.length+'</h3><div class="achg">'+ACH.map(a=>{const[p,t]=a[2](st),ok=p>=t;return '<div class="'+(ok?'on':'off')+'"><span>'+a[0]+'</span>'+a[1]+(ok?'':'<small>'+p+' / '+t+'</small>')+'</div>'}).join('')+'</div></div>'}
+// 5) 내일 맛보기 + 아침 알림
+function peekHTML(){const nq=build(TODAY+1)[4];return '<div class="peek"><small>👀 내일 3단계 문제 미리 보기</small><b>「'+nq.tease+'」</b><small>빈칸에 뭐가 들어갈까요? 내일 0시에 확인!</small><a class="alarm" target="_blank" rel="noopener" onclick="ev(\'alarm\')" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('🎵 오늘의 트로트 풀기')+'&details='+encodeURIComponent(url())+'&recur=RRULE:FREQ%3DDAILY&dates=20261223T080000/20261223T080500&ctz=Asia/Seoul">⏰ 매일 아침 8시 알림 받기</a></div>'}
+let NEWB=null;
+function finish(){cur.end=true;st.days[SK]=cur;
+ if(SK===String(TODAY)){if(st.last!==TODAY){const gap=st.last?TODAY-st.last-1:0;if(st.freeze==null)st.freeze=2;if(!st.last||gap===0)st.streak=(st.streak||0)+1;else if(gap<=st.freeze){st.freeze-=gap;st.streak++;FROZE=gap}else st.streak=1;st.last=TODAY;st.best=Math.max(st.best||0,st.streak);if(st.streak%7===0&&st.freeze<2)st.freeze++}checkBadge()}st.plays=(st.plays||0)+1;if(sc()===6)st.perfect=(st.perfect||0)+1;if(cur.a[4]===QS[4].ans&&cur.a[5]===QS[5].ans)st.hard=(st.hard||0)+1;if(DARE&&sc()>DARE.s)st.wins=(st.wins||0)+1;
+ save();ev('finish',{score:sc(),dare:DARE?1:0});if(sc()===6){goldRain();fanfare()}else if(sc()>=4){confetti();fanfare()}else chime();try{navigator.vibrate&&navigator.vibrate([100,60,100,60,250])}catch(e){}render();window.scrollTo({top:0});if(NEWB)setTimeout(showMedal,1500);else if(FROZE)setTimeout(()=>toast('🧊 지킴이 '+FROZE+'개로 연속 '+st.streak+'일을 지켰어요!'),1500)}
+const sc=()=>cur.a.filter((a,i)=>a===QS[i].ans).length;
+function grade(n){return n===6?['🏆','트로트 박사님!']:n>=4?['🥇','노래방 9단!']:n>=2?['🙂','흥얼흥얼 아는 사이']:['🐣','오늘부터 입문!']}
+function marks(h){return cur.a.map((a,i)=>{const m=a===QS[i].ans?'🟩':'🟥';return h?'<span style="animation-delay:'+(0.3+i*0.15)+'s">'+m+'</span>':m}).join('')}
+function renderDone(){const d=$('done');d.classList.remove('hide');const n=sc(),[ic,gt]=grade(n);
+ let vs='';if(DARE){const w=n>DARE.s?'🎉 제가 이겼어요!':n<DARE.s?`😅 ${esc(DARE.n)}님 승!`:'🤝 무승부!';vs=`<div class="vs"><div>나<b>${n}</b></div><div class="x">:</div><div>${esc(DARE.n)}<b>${DARE.s}</b></div></div><div class="grade">${w}</div>`}
+ d.innerHTML=`<div class="grade">${ic} ${gt}</div><div class="big1">${n} / 6</div><div class="marks">${marks(1)}</div>${vs}
+ <div class="duel">${DARE?`<h3>결과를 알려 주세요</h3><p>${esc(DARE.n)}님께 내 점수를 보내요</p><button class="share" onclick="sendBack()">💬 카톡으로 결과 보내기</button>`:`<h3>👵 엄마·아빠는 몇 개 맞힐까요?</h3><p>같은 6문제를 풀고 나랑 점수를 겨뤄요. 정답은 가려서 보내요</p><input id="me" maxlength="10" placeholder="내 이름 (예: 큰딸)" value="${esc(st.me||'')}"><button class="share" onclick="sendDare()">💌 카톡으로 도전장 보내기</button>`}<button class="share band" onclick="sendBand()">밴드로 보내기</button></div>
+ ${cur.a.some((a,i)=>a!==QS[i].ans)?`<button class="share retry" onclick="startRetry()">🔁 틀린 문제 다시 도전 (${cur.a.filter((a,i)=>a!==QS[i].ans).length}개)</button>`:''}
+ ${SK===String(TODAY)?attHTML()+`<div style="text-align:center"><span class="frz">🧊 쉬는 날 지킴이 ${st.freeze==null?2:st.freeze}개 · 하루 빠져도 연속 기록을 지켜 줘요</span></div>`:''}
+ ${peekHTML()}${dexHTML()}${achHTML()}
+ <div class="tmr">내일 0시에 새 6문제가 열려요<b id="cd"></b></div>
+ <details class="rev"><summary>오늘 문제·정답 다시 보기</summary><ol>${QS.map((q,i)=>`<li>${cur.a[i]===q.ans?'⭕':'❌'} ${q.rev}</li>`).join('')}</ol></details>
+ <a class="lib" href="${LIB}" target="_blank" rel="noopener" onclick="ev('lib')"><b>🏮 노래 다음엔 옛날이야기 한 편</b><br>잠들기 전 듣는 야담, 등불 도서관에서 들어 보세요 ›</a>
+ ${TEST?`<a class="tbtn" href="?test=1&day=${DAY+1}">시험용: 다음 판 ›</a><a class="tbtn" href="#" onclick="localStorage.removeItem(KEY);location.reload();return false">시험용: 기록 지우기</a>`:''}`;
+ d.classList.add('rise');tick()}
+function tick(){const e=$('cd');if(!e)return;const n=new Date(Date.now()+9*3600e3);const s=86400-(n.getUTCHours()*3600+n.getUTCMinutes()*60+n.getUTCSeconds());e.textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,'0')).join(':');if(!TEST&&kstDay()!==TODAY&&!DARE){location.reload();return}setTimeout(tick,1000)}
+function url(){return location.protocol==='file:'?'(주소 준비 중)':location.origin+location.pathname}
+function dareText(){const me=($('me')&&$('me').value.trim())||'';if(me){st.me=me;save()}
+ const link=url()+(url().startsWith('(')?'':`?d=${DAY}&s=${sc()}`+(me?'&n='+encodeURIComponent(me):''));
+ return `🎵 오늘의 트로트 6문제\n${me?me+'는 ':'나는 '}${sc()}개 맞혔어요 ${marks()}\n「${QS[0].tease}」 누가 불렀는지 아세요?\n엄마(아빠)는 몇 개 맞힐까요? 👇\n${link}`}
+function backText(){return `🎵 트로트 도전장 결과!\n${DARE.n} ${DARE.s}개 : 나 ${sc()}개 ${marks()}\n${sc()>DARE.s?'내가 이겼다 😄':sc()<DARE.s?'이번엔 졌네 😅 내일 다시!':'무승부 🤝'}\n내일 새 문제로 또 겨뤄요 👇\n${url()}`}
+function out(t,to){ev('share',{to,dare:DARE?1:0});try{if(to==='kakao'&&navigator.share){navigator.share({text:t}).catch(()=>copy(t));return}}catch(e){}copy(t)}
+function copy(t){try{navigator.clipboard.writeText(t).then(()=>toast('복사했어요. 카톡 대화창에 붙여 넣으세요'),()=>toast('길게 눌러 복사해 주세요'))}catch(e){toast('길게 눌러 복사해 주세요')}}
+function sendDare(){st.sent=(st.sent||0)+1;save();out(dareText(),'kakao')}
+function sendBack(){out(backText(),'kakao')}
+function sendBand(){const t=DARE?backText():dareText();ev('share',{to:'band'});window.open('https://band.us/plugin/share?body='+encodeURIComponent(t)+'&route='+encodeURIComponent(url()),'_blank')}
+function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2200)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function applyBig(){document.body.classList.toggle('big',!!st.big);$('bigBtn').textContent=st.big?'글자 작게':'글자 크게'}
+function toggleBig(){st.big=!st.big;save();applyBig()}
+function speak(){try{const ss=window.speechSynthesis;if(!ss){toast('이 휴대폰은 읽어 주기를 지원하지 않아요');return}ss.cancel();let t;
+ if(cur.end)t=`6문제 중 ${sc()}개 맞혔어요.`;else{const q=QS[qi];t=q.say+' '+q.opts.map((o,j)=>['일 번','이 번','삼 번','사 번'][j]+', '+o).join('. ')}
+ const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.85;const v=ss.getVoices().find(x=>/ko/i.test(x.lang));if(v)u.voice=v;ss.speak(u)}catch(e){}}
+function keepTest(a){if(TEST){location.href=a.getAttribute('href')+'?test=1';return false}return true}
+const BADGES=[[3,'🌱','새싹','사흘 연속! 좋은 습관이 싹텄어요.'],[7,'🥉','동메달','일주일 내내 오셨어요!'],[14,'🥈','은메달','2주 연속! 정말 꾸준하세요.'],[30,'🥇','금메달','한 달 개근! 대단하세요.'],[100,'👑','왕관','100일 개근! 옛날 말 박사님이에요.']];
+function attHTML(){const s=st.streak,k=((s-1)%7)+1,got=st.badges||[];const nb=BADGES.find(b=>b[0]>s);
+ return `<div class="att"><h3>📅 연속 ${s}일째 출석${(st.best||0)>s?` <small style="font-size:15px;color:var(--mut)">(최고 ${st.best}일)</small>`:''}</h3><div class="board">${[1,2,3,4,5,6,7].map(i=>`<div class="${i<=k?'on':''}${i===k?' new':''}">${i<=k?'참':i}</div>`).join('')}</div>${nb?`<div class="nextb">${nb[0]-s}일 더 오시면 <b>${nb[1]} ${nb[2]}</b></div>`:''}<div class="badges">${BADGES.slice(0,4).map(b=>`<div class="${got.includes(b[0])?'got':''}"><span>${b[1]}</span>${b[0]}일</div>`).join('')}</div></div>`}
+function checkBadge(){st.badges=st.badges||[];const b=BADGES.find(x=>x[0]===st.streak&&!st.badges.includes(x[0]));if(b){st.badges.push(b[0]);NEWB=b}}
+function showMedal(){const b=NEWB;if(!b)return;NEWB=null;const m=document.createElement('div');m.className='medal';m.innerHTML=`<div class="box"><div class="ic">${b[1]}</div><h2>${b[0]}일 연속 출석!</h2><p><b style="color:var(--ink)">${b[2]}</b>을 받으셨어요. ${b[3]}</p><button class="share" style="background:var(--th);color:#fff">고마워요</button></div>`;m.querySelector('button').onclick=()=>m.remove();document.body.appendChild(m);try{goldRain();fanfare()}catch(e){}}
+function ev(n,p){try{if(!TEST&&window.gtag)gtag('event',n,Object.assign({quiz:'트로트2',day:DAY},p||{}))}catch(e){}}
+applyBig();render();
+</script>
+<script>const GAME={"id":"tr","title":"오늘의 트로트","lib":"🏮 노래 다음엔 옛날이야기 한 편","dex":"🎵 노래 수첩"};</script>
+<script src="game6.js"></script>
+<script src="voice.js"></script>
+</body>
+</html>
