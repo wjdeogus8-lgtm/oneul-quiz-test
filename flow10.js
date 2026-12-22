@@ -28,9 +28,9 @@ const WHO=['엄마','아빠','큰딸','작은딸','아들','며느리','사위',
 function boxHTML(){const m=mine(),nm=me();const all=m.c>=1;
  const chips='<div class="rk-who">'+(nm?'':'<div class="rk-q">순위에 쓸 이름을 골라 주세요</div>')+'<div class="chips">'+WHO.map(w=>'<button type="button" class="'+(nm===w?'on':'')+'" onclick="QRANK.pick(this,\''+w+'\')">'+w+'</button>').join('')+'<button type="button" onclick="QRANK.pick(this,\'\')">직접 쓰기</button></div><input id="rkme" class="me-in'+(nm&&!WHO.includes(nm)?' show':'')+'" maxlength="10" placeholder="이름 쓰기 (예: 순자)" value="'+esc(nm)+'" oninput="QRANK.setMe(this.value)"></div>';
  return '<div class="rkbox">'+tableHTML()+chips+(all?'<button class="btn kakao" onclick="QRANK.send()">🏆 가족방에 순위 올리기</button>':'')+'</div>'}
-function pick(b,w){document.querySelectorAll('.rk-who .chips button').forEach(x=>x.classList.toggle('on',x===b));const i=document.getElementById('rkme');if(w){i.value=w;i.classList.remove('show');setMe(w);refresh()}else{i.value='';i.classList.add('show');i.focus()}}
+function pick(b,w){document.querySelectorAll('.rk-who .chips button').forEach(x=>x.classList.toggle('on',x===b));const i=document.getElementById('rkme');if(w){i.value=w;i.classList.remove('show');QRANK.setMe(w);QRANK.refresh()}else{i.value='';i.classList.add('show');i.focus()}}
 function setMe(v){put('qme',String(v).trim().slice(0,10))}
-function refresh(){const b=document.querySelector('.rkbox');if(b){const t=document.createElement('div');t.innerHTML=boxHTML();b.replaceWith(t.firstChild)}}
+function refresh(){const b=document.querySelector('.rkbox');if(b){const t=document.createElement('div');t.innerHTML=QRANK.boxHTML();b.replaceWith(t.firstChild)}}
 function send(){if(!me()){const i=document.getElementById('rkme');if(i){i.classList.add('show');i.focus()}try{toast('먼저 이름을 골라 주세요')}catch(e){}return}const t=text();try{ev&&ev('share',{to:'rank'})}catch(e){}
  try{if(navigator.share){navigator.share({text:t}).catch(()=>cp(t));return}}catch(e){}cp(t)}
 function cp(t){try{navigator.clipboard.writeText(t).then(()=>{try{toast('복사했어요. 가족방에 붙여 넣으세요')}catch(e){alert('복사했어요. 가족방에 붙여 넣으세요')}})}catch(e){}}
