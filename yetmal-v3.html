@@ -267,11 +267,11 @@ body.th-y .opts{gap:8px;margin-top:10px}body.th-y .opts button{min-height:58px;p
 .alarm{display:block;margin-top:10px;padding:13px;border-radius:12px;background:#fff;color:#2b2118;text-decoration:none;font-weight:800;font-size:18px}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="ui.css?v=2">
 </head>
 <body class="th-y v3">
 <div class="wrap">
- <div class="appbar"><button class="bk" id="bk" onclick="goHome()" aria-label="처음 화면으로">‹</button><div class="tt" id="tt">오늘의 옛날 말<small id="ts"></small></div><button class="pill fire" id="fire">🔥 0</button><button class="pill" id="bigBtn2" onclick="toggleBig()" aria-label="글자 크게">가<span style="font-size:20px">가</span></button></div>
+ <div class="appbar"><button class="bk" id="bk" onclick="goHome()" aria-label="처음 화면으로"><b>‹</b>처음</button><div class="tt" id="tt">오늘의 옛날 말<small id="ts"></small></div><span class="pill fire" id="fire" aria-label="연속 출석">🔥 0</span><button class="pill" id="bigBtn2" onclick="toggleBig()" >글자 크게</button></div>
  <div class="prog" id="prog"></div>
  <nav class="sw"><a href="./" class="s" onclick="return keepTest(this)"><i>📜</i>속담</a><a href="trot2.html" class="t" onclick="return keepTest(this)"><i>🎵</i>트로트</a><a href="yetmal.html" class="y on" onclick="return keepTest(this)"><i>🏮</i>옛날 말</a></nav>
  <div class="kind"><i>🏮</i><div><b>오늘의 옛날 말</b><small>갈수록 어려워지는 6문제 · 누르기만 하면 돼요</small></div></div>
@@ -498,7 +498,7 @@ function ev(n,p){try{if(!TEST&&window.gtag)gtag('event',n,Object.assign({quiz:'�
 applyBig();render();
 </script>
 <script>const GAME={"id":"ym","title":"오늘의 옛날 말","lib":"🏮 이런 옛말이 가득한 조선 이야기","dex":"📖 사전"};const IMGS=['맷돌','다듬잇돌','물레','요강','똬리','베틀'];QS.forEach(q=>{if(q.k==='t'&&IMGS.includes(q.key))q.head='<img class="obj" src="img/'+q.key+'.jpg" alt="">'+'<div class="p" style="color:var(--ink);font-size:24px;font-weight:800">이 물건 이름은?</div><div class="d" style="font-size:18px;color:var(--sub);margin-top:4px">'+q.desc+'</div>'});</script>
-<script src="game6.js"></script>
-<script src="voice.js"></script>
+<script src="game6.js?v=2"></script>
+<script src="voice.js?v=2"></script>
 </body>
 </html>

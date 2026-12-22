@@ -120,3 +120,47 @@ body.v3.sd .q::before{content:"빈칸에 들어갈 말은?";display:block;font-s
 .fixok{margin-top:10px;padding:14px;border-radius:18px;background:var(--okl);color:var(--ok);font-size:19px;font-weight:900}
 .fixs{margin-top:8px;font-size:15px;color:var(--sub);font-weight:600}
 .rnote{margin-top:8px;font-size:16px;font-weight:800;color:var(--ok)}
+
+/* ===== 2026-12-22 쓰기 편한 디자인 (어르신 기준: 글자 16px 이상, 대비 4.5:1 이상, 누름 44px 이상) ===== */
+body.v3{--thd:#9A4212}
+.appbar .tt small,.prog .lb,.game small,.hero small,.tip,.fixs,.ring small{font-size:17px}
+.appbar .tt small{font-size:16px}
+.qc .tag{font-size:16px;color:var(--thd)}
+.prog .lb b{color:var(--thd)}
+.tabs button{font-size:18px}
+.pill{height:44px;font-size:17px}
+.pill.fire{cursor:default}
+.appbar .bk{width:auto;padding:0 10px 0 4px;font-size:18px;font-weight:800;display:flex;align-items:center;gap:2px;white-space:nowrap}
+.appbar .bk b{font-size:30px;font-weight:400;line-height:1}
+body.v3 .opts button i{color:var(--thd)}
+body.v3 .opts button.wrong{text-decoration:none}
+body.v3 .opts button.right i,body.v3 .opts button.wrong i{font-size:0}
+body.v3 .opts button.right i::after{content:"✓";font-size:22px}
+body.v3 .opts button.wrong i::after{content:"✗";font-size:22px}
+body.v3 .stamp{top:20%;animation:popIn .4s cubic-bezier(.2,.9,.3,1.2) both,fadeOut .35s ease-in .8s forwards!important}
+body.v3 .nextq{position:sticky;bottom:12px;z-index:12}
+.hero .start{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:64px;margin-top:16px;border:0;border-radius:18px;background:#FFD24A;color:#2B1D12;font-family:inherit;font-size:22px;font-weight:900;text-decoration:none;box-shadow:0 5px 0 #C99A12}
+.hero .start:active{transform:translateY(3px);box-shadow:0 2px 0 #C99A12}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 4px}
+.chips button{min-height:48px;padding:0 16px;border-radius:24px;border:2px solid var(--line2);background:#fff;font-family:inherit;font-size:18px;font-weight:800;color:var(--ink);cursor:pointer}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.sum .me-in{display:none}.sum .me-in.show{display:block}
+.next-up{display:block;width:100%;margin-top:14px;min-height:60px;border:0;border-radius:18px;background:var(--ink);color:#fff;font-family:inherit;font-size:21px;font-weight:900;cursor:pointer}
+.game .go{font-size:17px}
+body.v3 .opts button:disabled:not(.right):not(.wrong){opacity:.7}
+body.v3 .board div{font-size:17px!important;color:#5E554B}
+body.v3 .board div.on{color:#B3341C;border-color:#B3341C}
+body.v3 .dexg div{font-size:16px}
+body.v3 .dexg .on{color:var(--thd)}
+body.v3 .dexg .off{color:#8A8176}
+body.v3 .btn.re{color:#C0352B}
+body.v3 .rev b{color:var(--thd)}
+body.v3 .rev li{font-size:18px}
+.pill.fire{color:#B23A0C}
+/* 위쪽 줄 꺾임 방지 */
+.appbar .pill,.appbar .bk{flex:none;white-space:nowrap}
+.appbar .tt{min-width:0;overflow:hidden}
+.appbar .tt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.v3.sd .blank.solved span{color:#1B6B3E;border-color:#1B6B3E}
+body.v3.sd .share.band{background:#058A3C}
+body.v3.sd #done small{font-size:16px!important}

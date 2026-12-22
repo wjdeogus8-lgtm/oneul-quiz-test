@@ -271,11 +271,11 @@ body.th-tr{--th:#a8285f;--thl:#fbe9f0;--thm:#f1c2d6}
 .dexg div{font-size:12px}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="ui.css?v=2">
 </head>
 <body class="th-y th-tr v3">
 <div class="wrap">
- <div class="appbar"><button class="bk" id="bk" onclick="goHome()" aria-label="처음 화면으로">‹</button><div class="tt" id="tt">오늘의 트로트<small id="ts"></small></div><button class="pill fire" id="fire">🔥 0</button><button class="pill" id="bigBtn2" onclick="toggleBig()" aria-label="글자 크게">가<span style="font-size:20px">가</span></button></div>
+ <div class="appbar"><button class="bk" id="bk" onclick="goHome()" aria-label="처음 화면으로"><b>‹</b>처음</button><div class="tt" id="tt">오늘의 트로트<small id="ts"></small></div><span class="pill fire" id="fire" aria-label="연속 출석">🔥 0</span><button class="pill" id="bigBtn2" onclick="toggleBig()" >글자 크게</button></div>
  <div class="prog" id="prog"></div>
  <nav class="sw"><a href="sokdam2.html" class="s" onclick="return keepTest(this)"><i>📜</i>속담</a><a href="trot2.html" class="t on" onclick="return keepTest(this)"><i>🎵</i>트로트</a><a href="yetmal.html" class="y" onclick="return keepTest(this)"><i>🏮</i>옛날 말</a></nav>
  <div class="kind"><i>🎵</i><div><b>오늘의 트로트</b><small>갈수록 어려워지는 6문제 · 누르기만 하면 돼요</small></div></div>
@@ -441,7 +441,7 @@ function ev(n,p){try{if(!TEST&&window.gtag)gtag('event',n,Object.assign({quiz:'�
 applyBig();render();
 </script>
 <script>const GAME={"id":"tr","title":"오늘의 트로트","lib":"🏮 노래 다음엔 옛날이야기 한 편","dex":"🎵 노래 수첩"};</script>
-<script src="game6.js"></script>
-<script src="voice.js"></script>
+<script src="game6.js?v=2"></script>
+<script src="voice.js?v=2"></script>
 </body>
 </html>
