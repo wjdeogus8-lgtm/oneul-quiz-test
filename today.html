@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>오늘의 문제 | 엄마는 몇 개 맞힐까?</title>
 <meta property="og:title" content="오늘의 문제 10문제">
-<meta property="og:description" content="갈수록 어려워지는 옛날 말·옛 물건 퀴즈. 엄마는 몇 개 맞힐까?">
+<meta property="og:description" content="옛 물건·옛날 말·속담·트로트 10문제. 엄마는 몇 개 맞힐까?">
 
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}if(new URLSearchParams(location.search).get('test')!=='1'){gtag('js',new Date());gtag('config','G-F0JPFSFYWG')}</script>
 <style>
@@ -268,7 +268,7 @@ body.th-y .opts{gap:8px;margin-top:10px}body.th-y .opts button{min-height:58px;p
 .ytb{display:block;margin-top:10px;background:#ff0033;color:#fff!important;text-decoration:none;font-weight:900;font-size:19px;text-align:center;padding:12px;border-radius:12px}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="ui.css?v=8">
+<link rel="stylesheet" href="ui.css?v=9">
 </head>
 <body class="th-y v3">
 <div class="wrap">
@@ -610,6 +610,7 @@ function kstDay(){const n=new Date(Date.now()+9*3600e3);return Math.floor((Date.
 const qp=new URLSearchParams(location.search);
 const TEST=qp.get('test')==='1';
 const KEY=TEST?'td1test':'td1';
+try{if(!localStorage.getItem(KEY)){let b=null;(TEST?['ym1test','tr2test','sd1test']:['ym1','tr2','sd1']).forEach(k=>{try{const o=JSON.parse(localStorage.getItem(k)||'null');if(o&&(!b||(o.streak||0)>(b.streak||0)))b=o}catch(e){}});if(b)localStorage.setItem(KEY,JSON.stringify({days:{},streak:b.streak||0,last:b.last||0,best:b.best||b.streak||0,badges:b.badges||[],big:!!b.big,me:b.me||'',freeze:b.freeze}))}}catch(e){}
 if(location.protocol==='file:'&&!qp.get('d')&&!TEST){}
 const LIB='https://www.youtube.com/@%EB%93%B1%EB%B6%88%EB%8F%84%EC%84%9C%EA%B4%80';
 const TODAY=(TEST&&parseInt(qp.get('day'))>0)?parseInt(qp.get('day')):Math.max(1,kstDay());
@@ -1037,10 +1038,12 @@ function ev(n,p){try{if(!TEST&&window.gtag)gtag('event',n,Object.assign({quiz:'�
 applyBig();render();
 </script>
 <script>const GAME={"id":"td","title":"오늘의 문제","lib":"🏮 옛말·옛 노래가 가득한 조선 이야기","dex":"📖 모은 것"};const IMGS=['맷돌','다듬잇돌','물레','요강','똬리','베틀','지게','가마솥','절구','장독','호롱','화로'];QS.forEach(q=>{if(q.k==='t'&&IMGS.includes(q.key))q.head='<img class="obj" src="img/'+q.key+'.jpg" alt="">'+'<div class="p" style="color:var(--ink);font-size:24px;font-weight:800">이 물건 이름은?</div><div class="d" style="font-size:18px;color:var(--sub);margin-top:4px">'+q.desc+'</div>'});</script>
-<script src="flow10.js?v=8"></script>
+<script src="flow10.js?v=9"></script>
 <script>(function(){try{if(cur.end||!QRANK.rows().length)return;const p=$("play");const d=document.createElement("div");d.id="hrk";d.className="hrk";d.innerHTML=QRANK.tableHTML()+'<div class="rk-wait">다 풀면 나도 순위에 들어가요 👇</div>';p.parentNode.insertBefore(d,p)}catch(e){}})();</script>
-<script src="game10.js?v=8"></script>
+<script src="game10.js?v=9"></script>
 <script>const _rdx=renderDone;renderDone=function(){const h=$("hrk");if(h)h.remove();_rdx()};</script>
-<script src="voice.js?v=8"></script>
+<script src="voice.js?v=9"></script>
+<style>#bk,.home-link{display:none!important}.intro{background:#FFF8E6;border:1.5px solid #E8C45A;border-radius:12px;padding:6px 10px;margin:0 0 8px;font-size:17px;white-space:nowrap;font-weight:800;text-align:center;color:#4A3B12}.fixok{color:#1d6b3a!important}#prog .seg{display:flex!important;gap:4px}#prog .seg i{flex:1;min-width:0}</style>
+<script>(function(){const dp=drawProg;drawProg=function(){dp();if(!cur.end&&!RM&&qi===0&&cur.a.length===0){const p=$('prog');if(p&&!p.querySelector('.intro'))p.insertAdjacentHTML('afterbegin','<div class="intro">오늘 '+N+'문제 · 3분 · 🎤 말로도 대답</div>')}};drawProg()})();</script>
 </body>
 </html>
