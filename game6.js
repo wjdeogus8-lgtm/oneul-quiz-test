@@ -23,9 +23,10 @@ renderDone=function(){if(SK===String(TODAY)){try{localStorage.setItem('qd_'+GAME
  const dareBox=DARE?'<button class="btn kakao" onclick="sendBack()">💬 '+esc(DARE.n)+'님께 결과 보내기</button>'
   :'<div style="font-size:20px;font-weight:900;margin-top:18px">👵 가족은 몇 개 맞힐까요?</div><div style="font-size:17px;color:var(--sub);margin-top:4px">나는 누구인지 골라 주세요</div><div class="chips">'+WHO.map(w=>'<button type="button" class="'+(me===w?'on':'')+'" onclick="pickMe(this,\''+w+'\')">'+w+'</button>').join('')+'<button type="button" onclick="pickMe(this,\'\')">직접 쓰기</button></div><input id="me" class="me-in'+(me&&!WHO.includes(me)?' show':'')+'" maxlength="10" placeholder="이름 쓰기 (예: 김순자)" value="'+esc(me)+'"><button class="btn kakao" onclick="sendDare()">💌 카톡으로 도전장 보내기</button>';
  d.innerHTML='<div class="sum"><div class="gr">'+ic+' '+gt+'</div><div class="ring" style="--p:'+Math.round(tot/6*100)+'"><div><b>'+tot+'</b><small>/ 6 맞힘</small></div></div>'+(f?'<div class="fixl">처음 '+n+'개 + 다시 풀어 '+f+'개 💪</div>':'')+'<div class="mk marks">'+marks(1)+'</div>'+vs
+ +(SK===String(TODAY)&&window.QFLOW?QFLOW.html(GAME.id):'')
  +(wrong?'<button class="btn re" onclick="startRetry()">🔁 틀린 문제 다시 풀기 ('+wrong+'개)</button>':(f?'<div class="fixok">✅ 틀린 문제까지 다 풀었어요!</div>':''))
  +dareBox+(f&&!DARE?'<div class="fixs">도전장에는 처음 점수 '+n+'개로 보내져요 (공정하게)</div>':'')+'</div>'
- +'<button class="next-up" onclick="goHome()">🏠 다른 문제 풀러 가기 ›</button>'
+ +'<button class="home-link" onclick="goHome()">🏠 처음 화면으로</button>'
  +peekHTML()+'<div class="tmr">다음 판까지<b id="cd"></b></div>'
  +'<div class="tabs"><button class="on" onclick="tabSw(0)">📅 출석</button><button onclick="tabSw(1)">'+GAME.dex+'</button><button onclick="tabSw(2)">🎖 배지</button></div>'
  +'<div class="panel">'+(SK===String(TODAY)?attHTML()+'<div style="text-align:center"><span class="frz">🧊 쉬는 날 지킴이 '+(st.freeze==null?2:st.freeze)+'개</span></div>':'<div class="att">도전 판은 출석에 들어가지 않아요</div>')+'</div><div class="panel hide">'+dexHTML()+'</div><div class="panel hide">'+achHTML()+'</div>'
