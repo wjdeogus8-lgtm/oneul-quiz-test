@@ -16,7 +16,7 @@ startRetry=function(){const w=wrongLeft();if(!w.length)return;RM={list:w,pos:0,a
 const _rpick=rpick;rpick=function(j){const i=RM.list[RM.pos];const first=!(RM.a.length>RM.pos);const ok=first&&j===QS[i].ans;_rpick(j);if(ok&&!FX().includes(i)){FX().push(i);st.days[SK]=cur;save()}drawProg()};
 marks=function(h){return cur.a.map((a,i)=>{const m=a===QS[i].ans?'🟩':FX().includes(i)?'🟨':'🟥';return h?'<span style="animation-delay:'+(0.3+i*0.15)+'s">'+m+'</span>':m}).join('')};
 function tabSw(i){document.querySelectorAll('.tabs button').forEach((b,k)=>b.classList.toggle('on',k===i));document.querySelectorAll('.panel').forEach((p,k)=>p.classList.toggle('hide',k!==i))}
-renderDone=function(){if(SK===String(TODAY)){try{localStorage.setItem('qd_'+GAME.id+(TEST?'t':''),kstD())}catch(e){}}const d=$('done');d.classList.remove('hide');$('prog').innerHTML='';
+renderDone=function(){if(SK===String(TODAY)){try{localStorage.setItem('qd_'+GAME.id+(TEST?'t':''),kstD())}catch(e){}try{if(!TEST||!qp.get('day'))QRANK.save(GAME.id,sc())}catch(e){}}const d=$('done');d.classList.remove('hide');$('prog').innerHTML='';
  const n=sc(),f=FX().filter(i=>cur.a[i]!==QS[i].ans).length,tot=n+f,[ic,gt]=grade(tot),wrong=wrongLeft().length;
  const vs=DARE?'<div class="vs3"><div>나<b>'+n+'</b></div><div>vs</div><div>'+esc(DARE.n)+'<b>'+DARE.s+'</b></div></div><div class="gr">'+(n>DARE.s?'🎉 제가 이겼어요!':n<DARE.s?'😅 '+esc(DARE.n)+'님 승!':'🤝 무승부!')+'</div>':'';
  const WHO=['엄마','아빠','큰딸','작은딸','아들','며느리','손주'];const me=st.me||'';
@@ -25,7 +25,7 @@ renderDone=function(){if(SK===String(TODAY)){try{localStorage.setItem('qd_'+GAME
  d.innerHTML='<div class="sum"><div class="gr">'+ic+' '+gt+'</div><div class="ring" style="--p:'+Math.round(tot/6*100)+'"><div><b>'+tot+'</b><small>/ 6 맞힘</small></div></div>'+(f?'<div class="fixl">처음 '+n+'개 + 다시 풀어 '+f+'개 💪</div>':'')+'<div class="mk marks">'+marks(1)+'</div>'+vs
  +(SK===String(TODAY)&&window.QFLOW?QFLOW.html(GAME.id):'')
  +(wrong?'<button class="btn re" onclick="startRetry()">🔁 틀린 문제 다시 풀기 ('+wrong+'개)</button>':(f?'<div class="fixok">✅ 틀린 문제까지 다 풀었어요!</div>':''))
- +dareBox+(f&&!DARE?'<div class="fixs">도전장에는 처음 점수 '+n+'개로 보내져요 (공정하게)</div>':'')+'</div>'
+ +(DARE||!window.QRANK||SK!==String(TODAY)?dareBox:QRANK.boxHTML())+(f&&!DARE?'<div class="fixs">순위에는 처음 점수 '+n+'개로 들어가요 (공정하게)</div>':'')+'</div>'
  +'<button class="home-link" onclick="goHome()">🏠 처음 화면으로</button>'
  +peekHTML()+'<div class="tmr">다음 판까지<b id="cd"></b></div>'
  +'<div class="tabs"><button class="on" onclick="tabSw(0)">📅 출석</button><button onclick="tabSw(1)">'+GAME.dex+'</button><button onclick="tabSw(2)">🎖 배지</button></div>'

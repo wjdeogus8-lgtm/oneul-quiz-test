@@ -178,3 +178,14 @@ body.v3.sd #done small{font-size:16px!important}
 .home-link{display:block;width:100%;margin-top:12px;min-height:52px;border:2px solid var(--line2);border-radius:16px;background:#fff;color:var(--ink);font-family:inherit;font-size:18px;font-weight:800;cursor:pointer}
 .qf-go b{white-space:nowrap}
 .qf-dots span.on{background:#237A45!important;color:#fff!important}
+
+.rkbox{margin-top:18px}.rk{background:#FFF8E6;border:2px solid #E8C45A;border-radius:18px;padding:14px 14px 10px;text-align:left}
+.rk-h{font-size:20px;font-weight:900;text-align:center;margin-bottom:8px}
+.rk-r{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 12px;margin:6px 0;font-size:18px;min-height:48px}
+.rk-r .m{font-size:26px;min-width:36px;text-align:center;font-weight:900;color:#5C4A1E}.rk-r b{flex:1;font-size:19px}.rk-r .s{font-weight:900;font-size:20px;color:#1F1D1A}.rk-r small{font-size:16px;color:#5F574E;font-weight:700}
+.rk-r.top{border:1.5px solid #E8C45A}.rk-r.me{background:#FFEFD9;outline:2px solid #C2571B}
+.rk-f{font-size:16px;color:#5F574E;text-align:center;margin-top:6px}
+.rk-q{font-size:18px;font-weight:800;margin:14px 0 4px;text-align:center}.rk-who .chips{margin-top:8px}
+.rk-wait{margin-top:12px;background:#F3EEE6;border-radius:14px;padding:14px;font-size:18px;text-align:center;line-height:1.5}
+.hrk{margin:14px 0}.hrk .rk{margin-bottom:10px}
+.rk-r.r1{background:linear-gradient(90deg,#FFE9A8,#FFF8E0);border:2px solid #D9A521}.rk-r.r2{background:linear-gradient(90deg,#E9EAEE,#F8F8FA);border:2px solid #A7AAB3}.rk-r.r3{background:linear-gradient(90deg,#F3D9C2,#FBF1E8);border:2px solid #B9773F}.rk-r .m{font-size:30px}
