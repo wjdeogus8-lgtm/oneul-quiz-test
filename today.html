@@ -2,17 +2,21 @@
 <html lang="ko">
 <head>
 <script>/* 합친 판 시작: 예전 기록 한 번만 지우기 (이름은 남김) */try{if(localStorage.getItem('qreset')!=='r1'){Object.keys(localStorage).filter(k=>k!=='qme'&&k!=='qmet').forEach(k=>localStorage.removeItem(k));localStorage.setItem('qreset','r1')}}catch(e){}</script>
+<script>/* 바탕화면용: 카톡 안 기록 옮겨 받기 */(function(){try{const m=location.hash.match(/^#mv=([\w-]+)$/);if(!m||localStorage.getItem('td1'))return;const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));const cl=s=>String(s||'').replace(/[<>&"'\\|~,`]/g,'').trim().slice(0,10),nu=v=>Math.max(0,Math.min(99999,parseInt(v)||0));
+if(!/^[A-Z0-9]{12}$/.test(o.v))return;const s=o.s||{},st={days:{},streak:nu(s.streak),last:nu(s.last),best:nu(s.best),badges:(Array.isArray(s.badges)?s.badges:[]).filter(b=>/^[\w가-힣]{1,20}$/.test(b)),big:!!s.big,me:cl(s.me),freeze:Math.min(2,nu(s.freeze))};
+if(o.d&&Array.isArray(o.d.a)&&nu(o.d.k))st.days[nu(o.d.k)]={a:o.d.a.slice(0,10).map(x=>Math.min(3,nu(x))),end:!!o.d.e&&o.d.a.length===10};
+localStorage.setItem('qdev',o.v);localStorage.setItem('qrooms',JSON.stringify((Array.isArray(o.r)?o.r:[]).slice(0,8).filter(r=>/^[A-Z0-9]{1,8}$/.test(r.id)).map(r=>({id:r.id,n:cl(r.n)||'가족방',me:cl(r.me)}))));if(cl(o.m))localStorage.setItem('qme',JSON.stringify(cl(o.m)));localStorage.setItem('td1',JSON.stringify(st))}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>옳거니 | 무릎을 탁! 치는 하루 10문제</title>
-<meta property="og:title" content="옳거니 · 오늘의 문제 10개">
-<meta property="og:description" content="무릎을 탁! 치는 하루 10문제. 옛 물건·옛날 말·속담·트로트, 3분이면 끝나요.">
+<meta property="og:title" content="이름 다 기억나세요?">
+<meta property="og:description" content="눌러서 바로 맞혀 보세요. 하루 10문제, 3분이면 끝나요">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:image" content="https://wjdeogus8-lgtm.github.io/oneul-quiz-test/img/og.jpg?v=34">
+<meta property="og:image" content="https://wjdeogus8-lgtm.github.io/oneul-quiz-test/img/og2.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="description" content="어르신이 더 잘 아는 하루 10문제. 단체방에서 같이 풀고 순위를 겨뤄요.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23B4461A%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2226%22%20fill%3D%22none%22%20stroke%3D%22%23FFF6E6%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFF6E6%22%20font-family%3D%22serif%22%3E%EC%98%B3%3C%2Ftext%3E%3C%2Fsvg%3E">
-<meta name="theme-color" content="#F6F1E8">
+<link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="옳거니"><meta name="theme-color" content="#F6F1E8">
 <style>
 
 :root{--bg:#fbf8f2;--ink:#1f1d1a;--mut:#77706a;--line:#e4ddd2;--ok:#3a9d5d;--near:#d9a521;--no:#b9b2a8;--acc:#c8442f}
@@ -1096,18 +1100,18 @@ function table(){const VL=VR();if(TAB!=='ALL'&&!VL.some(r=>r.id===TAB)){TABSET=f
  return '<div class="rk">'+tabs+per+(room?teamH(room.id):'')+wk+body+'</div>'}
 const sendBtn=()=>'<button class="btn kakao big-send" onclick="RK2.open(\'rank\')">🏆 단체방에 순위 올리기</button><div class="rk-sub">가족방·친구방·동창방 어디든 보낼 수 있어요</div>';
 function paint(){document.querySelectorAll('.rk2').forEach(e=>{e.innerHTML=table()});const h=document.getElementById('homerk');if(h){const any=B&&B.rooms&&Object.keys(B.rooms).some(k=>B.rooms[k].length);if(cur.end)h.innerHTML=sendBtn()+'<div class="rk2">'+table()+'</div>';else if(any)h.innerHTML='<div class="rk2">'+table()+'</div><div class="rk-wait">10문제 다 풀면 나도 순위에 들어가요</div>';else h.innerHTML=(B&&B.total)?'<div class="rk-wait">🏆 오늘 벌써 <b>'+B.total+'명</b>이 풀었어요</div>':''}try{markWin()}catch(e){}try{window.rankFx&&rankFx()}catch(e){}}
-function link(r){return location.origin+location.pathname.replace(/[^/]*$/,'')+'?room='+r.id+'&rn='+encodeURIComponent(r.n)+(TEST?'&test=1':'')}
+const CARD=d=>d>=3&&d<=30;function link(r){return location.origin+location.pathname.replace(/[^/]*$/,'')+(CARD(TODAY)?'d/'+TODAY+'.html':'')+'?room='+r.id+'&rn='+encodeURIComponent(r.n)+(TEST?'&test=1':'')}
 // 지난주 장원: 서버 a=week(읽기 전용)로 한 번 받아 두고, 새 주에 처음 열 때 한 번만 크게 발표
 const LK='qlw'+(TEST?'t':'');let LWB=false;
 function lwTop(id){const L=keepN(LW&&LW.rooms&&LW.rooms[id]);const N=L.filter(hasN);return N.length>=2?{t:N.filter(x=>x.rank===1),me:L.find(x=>x.me)}:null}
 function lwNames(t){return t.length>3?esc(t[0].n)+' 외 '+(t.length-1)+'명':t.map(x=>esc(x.n)).join(' · ')}
 function lwLine(room){if(!room)return '';const o=lwTop(room.id);return o&&o.t.length?'<div class="rk-lw"><span class="gw g1">장원</span><div><small>지난주 '+(o.t.length>1?'공동 ':'')+'장원</small><b>'+lwNames(o.t)+'</b></div></div>':''}
-function lastWeek(){if(W0<=1||!ROOMS.length||LWB||LW)return;LWB=true;const e=W0-1,s=Math.max(1,e-6);
+function lastWeek(){if(LW){lwShow(0);return}if(W0<=1||!ROOMS.length||LWB)return;LWB=true;const e=W0-1,s=Math.max(1,e-6);
  fetch(API+'?a=week&day='+(WB+e)+'&ws='+(WB+s)+'&dev='+dev+'&rooms='+ROOMS.map(r=>r.id).join('.')).then(r=>r.json()).then(j=>{LWB=false;if(!(j&&j.ok&&j.week))return;LW=j.week;paint();lwShow(0)}).catch(()=>{LWB=false})}
 function lwShow(n){const id=TAB,room=ROOMS.find(r=>r.id===id),o=room&&lwTop(id);if(!o||!o.t.length||LS(LK)===String(WS))return;
- if(document.querySelector('.medal,.rkup,#rkm')||!document.getElementById('home10')){if(n<40)setTimeout(()=>lwShow(n+1),1500);return}
+ if(document.querySelector('.medal,.rkup,#rkm')||!(document.getElementById('home10')||cur.end)){if(n<40)setTimeout(()=>lwShow(n+1),1500);return}
  LSS(LK,String(WS));const mine=o.me&&o.me.rank===1,m=document.createElement('div');m.className='medal lwm';m.setAttribute('role','dialog');
- m.innerHTML='<div class="box"><span class="seal">장원</span><h2>'+(mine?'지난주 '+(o.t.length>1?'공동 ':'')+'장원급제!<br>축하드려요':'지난주 '+(o.t.length>1?'공동 ':'')+'장원은<br><b>'+lwNames(o.t)+'</b>')+'</h2><p>'+esc(room.n)+' · 일주일 동안 <b>'+o.t[0].s+'점</b></p>'+(mine&&o.t.length>1?'<p>'+lwNames(o.t)+'</p>':'')+(o.me&&!mine?'<p>나는 '+o.me.s+'점, '+(o.me.rank<=3?o.me.rank+'등이었어요':o.me.d+'일 함께했어요')+'</p>':'')+'<div class="lwm-n">이번 주는 모두 0점부터 다시 시작이에요</div><button class="share">이번 주도 풀어 보기</button></div>';
+ m.innerHTML='<div class="box"><span class="seal">장원</span><h2>'+(mine?'지난주 '+(o.t.length>1?'공동 ':'')+'장원급제!<br>축하드려요':'지난주 '+(o.t.length>1?'공동 ':'')+'장원은<br><b>'+lwNames(o.t)+'</b>')+'</h2><p>'+esc(room.n)+' · 일주일 동안 <b>'+o.t[0].s+'점</b></p>'+(mine&&o.t.length>1?'<p>'+lwNames(o.t)+'</p>':'')+(o.me&&!mine?'<p>나는 '+o.me.s+'점, '+(o.me.rank<=3?o.me.rank+'등이었어요':o.me.d+'일 함께했어요')+'</p>':'')+'<div class="lwm-n">이번 주는 모두 0점부터 다시 시작이에요</div><button class="share">'+(cur.end?'좋아요':'이번 주도 풀어 보기')+'</button></div>';
  m.querySelector('button').onclick=()=>m.remove();document.body.appendChild(m);try{confetti()}catch(e){}}
 // 보내기 창
 let MODE='rank',PICK=null;
@@ -1126,7 +1130,7 @@ function askName(){const r=PICK,fam=isFam(r);const def=r.me||(fam?'':((!FAM.incl
 function setName(v){v=cl(v);if(!v){toast('이름을 써 주세요');return}if(!PICK){LSS('qme'+(TEST?'t':''),JSON.stringify(v));close();call('name','&name='+encodeURIComponent(v)).then(()=>{const b=document.querySelector('.rk-name');if(b)b.remove()});toast('이름을 정했어요');return}PICK.me=v;saveR();setDef(v);{const nb=document.querySelector('.rk-name');if(nb&&myName())nb.remove()}toast('순위 불러오는 중…');
  call('sub','&s='+sc()+'&name='+encodeURIComponent(myName()||v)+'&room='+PICK.id+'&rn='+encodeURIComponent(v)).then(()=>{TAB=PICK.id;TABSET=true;paint();share()})}
 function share(){const r=PICK,d=new Date(Date.now()+9*3600e3);let t;
- if(MODE==='invite'){t='🌟 옳거니 오늘의 문제 10개\n옛 물건·옛날 말·속담·트로트, 3분이면 끝나요\n'+r.n+'에서 누가 제일 많이 맞히나 겨뤄 봐요! 누가 장원급제할까요? 🏵️\n👇 눌러서 바로 풀기\n'+link(r)}
+ if(MODE==='invite'){t=link(r)}
  else{const L=keepN(B&&B.rooms&&B.rooms[r.id]).filter(hasN);st.sent=(st.sent||0)+1;save();
   t='🏆 옳거니 '+r.n+' 순위 ('+(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일)\n'+L.map(x=>x.rank>3?'👏참여 '+x.n:MED(x.rank)+(x.tie?'(공동)':'')+' '+x.n+' '+x.s+'점').join('\n')+(function(){const o=team(r.id);return !o?'':o.left<=0?'\n\n🎉 오늘 '+o.all+'명 모두 풀었어요!':'\n\n오늘 '+o.all+'명 중 '+o.n+'명 풀었어요. '+teamMsg(o)})()+(B&&B.me&&B.me.rank<=3?'\n(오늘 전체 '+B.total+'명 중 내 순위 '+B.me.rank+'등)':'')+(function(){const TL=keepN(B&&B.week&&B.week.rooms&&B.week.rooms[r.id]).filter(hasN);return TL.length>1?'\n\n📊 이번 주 순위 ('+(WLEFT?'일요일까지 '+WLEFT+'일 남음':'오늘 마감')+')\n'+TL.filter(x=>x.rank<=3).map(x=>MED(x.rank)+(x.tie?'(공동)':'')+' '+x.n+' '+x.s+'점('+x.d+'일)').join('\n'):''})()+'\n\n👇 나도 풀고 순위에 들어가기\n'+link(r)}
  if(MODE==='invite'){st.sent=(st.sent||0)+1;save()}
@@ -1145,7 +1149,7 @@ function askSame(r,nm,t){SAME={r,nm,k:t.k};modal('<h3>이 방에 \''+esc(nm)+'\'
 function same(y){const s=SAME;if(!s)return;close();if(!y){let no;try{no=JSON.parse(LS(NK)||'[]')}catch(e){no=[]}no.push(s.r.id+':'+s.k);LSS(NK,JSON.stringify(no));toast('이름 뒤에 글자를 붙이면 헷갈리지 않아요 (예: 큰아들)');DUPASK=false;setTimeout(dupCheck,300);return}
  const fail=()=>{toast('합치지 못했어요. 잠시 뒤 다시 열어 주세요');DUPASK=false};toast('기록을 합치는 중…');
  fetch(API+'?a=claim&day='+SD+'&dev='+dev+'&room='+s.r.id+'&to='+s.k+'&name='+encodeURIComponent(s.nm)).then(a=>a.json()).then(j=>{if(j&&j.ok){toast('✔ 내 기록을 하나로 합쳤어요');try{ev('merge')}catch(e){}call('get')}else fail()}).catch(fail)}
-window.RK2={same,clap,per:p=>{PER=p;paint()},askWho,hasName:()=>!!myName(),modal,askMe,paint,dev,link,open,close,newRoom,pickRoom,setName,tab:i=>{TAB=i;TABSET=true;paint()},get:()=>call('get'),B:()=>B,rooms:()=>ROOMS};
+window.RK2={api:(a,x)=>fetch(API+'?a='+a+'&day='+SD+'&dev='+dev+(x||'')).catch(()=>{}),same,clap,per:p=>{PER=p;paint()},askWho,hasName:()=>!!myName(),modal,askMe,paint,dev,link,open,close,newRoom,pickRoom,setName,tab:i=>{TAB=i;TABSET=true;paint()},get:()=>call('get'),B:()=>B,rooms:()=>ROOMS};
 // 기존 QRANK 를 새 순위로 바꾸기
 const _sv=QRANK.save;QRANK.save=function(id,s){try{_sv(id,s)}catch(e){}subAll()};
 QRANK.rows=function(){if(!B)return [];for(const r of VR()){const L=keepN(B.rooms&&B.rooms[r.id]);if(L.length>=2)return L.map(x=>({n:x.n,s:x.s,c:1,me:x.me,rank:x.rank}))}return []};
@@ -1315,5 +1319,24 @@ window.juiceDone=function(){const d=document.getElementById('done');if(!d)return
 #home10 .cats i{display:block;font-style:normal;font-size:26px;margin-bottom:3px}
 #home10 .htip{font-size:18px;line-height:1.6;text-align:center;color:#6B6259;margin-top:16px}
 </style>
-<style>.same-card{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:2px solid #E8C45A;border-radius:16px;padding:12px;margin:4px 0 12px}.same-card small{font-size:16px;color:#5F574E}.same-card b{font-size:26px}.same-card span{font-size:19px;font-weight:800;color:#A8461A}.same-q{text-align:center;font-size:24px;font-weight:900;margin:4px 0 8px}.same-b{display:block;width:100%;min-height:60px;font-size:20px!important;font-weight:900;margin-top:10px;white-space:normal;word-break:keep-all}.same-n{background:#fff!important;color:#3A332C!important;border:2px solid #CFC6BA!important}</style></body>
+<style>.same-card{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:2px solid #E8C45A;border-radius:16px;padding:12px;margin:4px 0 12px}.same-card small{font-size:16px;color:#5F574E}.same-card b{font-size:26px}.same-card span{font-size:19px;font-weight:800;color:#A8461A}.same-q{text-align:center;font-size:24px;font-weight:900;margin:4px 0 8px}.same-b{display:block;width:100%;min-height:60px;font-size:20px!important;font-weight:900;margin-top:10px;white-space:normal;word-break:keep-all}.same-n{background:#fff!important;color:#3A332C!important;border:2px solid #CFC6BA!important}</style><style>@media(max-height:720px){#qc .obj{width:104px!important;height:104px!important;margin-top:0!important;margin-bottom:4px!important}#qc{padding-top:12px!important;padding-bottom:12px!important}}.ha{background:#fff;border:2px solid #E8C45A;border-radius:20px;padding:18px 16px;margin:14px 0;text-align:center}.ha b{display:block;font-size:22px;color:#2A1A0E;word-break:keep-all}.ha p{font-size:18px;color:#5F574E;margin:6px 0 12px;word-break:keep-all}.ha button{width:100%;min-height:58px;border:0;border-radius:16px;background:#B4461A;color:#fff;font:inherit;font-size:21px;font-weight:900}.hag{list-style:none;padding:0;margin:8px 0;text-align:left}.hag li{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:14px;margin:8px 0;font-size:20px;line-height:1.45;word-break:keep-all}.hag i{flex:none;width:36px;height:36px;border-radius:50%;background:#B4461A;color:#fff;font-style:normal;font-weight:900;display:grid;place-items:center}</style>
+<script>/* 링크로 바로 풀기 · 연 사람 세기 · 바탕화면에 놓기 */
+(function(){const UA=navigator.userAgent,KT=/KAKAOTALK/i.test(UA),IOS=/iPhone|iPad|iPod/.test(UA),AND=/Android/.test(UA),SA=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ADD=qp.get('add')==='1';
+const LG=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LP=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},T=TEST?'t':'';
+const src=ADD?'direct':(SA||qp.get('src')==='home')?'home':(qp.get('go')==='1'||qp.get('room'))?'link':'direct';
+if(LG('qop'+T)!==String(TODAY)){LP('qop'+T,String(TODAY));RK2.api('open','&src='+src)}
+const _pk=pick;pick=function(){const z=cur.a.length;_pk.apply(this,arguments);if(z===0&&cur.a.length===1)RK2.api('begin','&src='+src)};
+if(src==='link'&&!cur.end&&!DARE)startToday();
+let BIP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e});addEventListener('appinstalled',()=>{LP('qhome','1');rm()});
+if(!IOS){const l=document.createElement('link');l.rel='manifest';l.href='app.webmanifest';document.head.appendChild(l)}
+const rm=()=>document.querySelectorAll('.ha').forEach(e=>e.remove());
+function pack(){const o={v:RK2.dev,r:RK2.rooms().filter(r=>!/[01]/.test(r.id)).map(r=>({id:r.id,n:r.n,me:r.me})),m:'',s:{streak:st.streak,last:st.last,best:st.best,badges:st.badges,big:st.big,me:st.me,freeze:st.freeze==null?2:st.freeze},d:{k:TODAY,a:(st.days[TODAY]||{a:[]}).a,e:(st.days[TODAY]||{}).end}};try{o.m=JSON.parse(LG('qme')||'""')}catch(e){}return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+window.HOMEADD={pack,go:function(){const u=location.origin+location.pathname.replace(/[^/]*$/,'')+'?add=1#mv='+pack();if(KT){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(u);return}if(BIP){const b=BIP;BIP=null;b.prompt();b.userChoice.then(c=>{if(c.outcome==='accepted'){LP('qhome','1');rm()}});return}guide()},ok:function(){LP('qhome','1');RK2.close();rm();try{history.replaceState(null,'',location.pathname)}catch(e){}}};
+function guide(){const L=IOS?['화면 아래나 위의 <b>공유 단추</b>(네모에 위쪽 화살표)를 누르세요','목록을 내려 <b>홈 화면에 추가</b>를 누르세요','오른쪽 위 <b>추가</b>를 누르면 끝이에요']:['화면 구석의 <b>점 세 개</b>나 <b>줄 세 개</b>를 누르세요','<b>홈 화면에 추가</b>를 누르세요. 안 보이면 <b>현재 페이지 추가</b>를 먼저 누르세요','<b>추가</b>를 누르면 끝이에요'];
+ RK2.modal('<h3>바탕화면에 옳거니 놓기</h3><ol class="hag">'+L.map((t,i)=>'<li><i>'+(i+1)+'</i><span>'+t+'</span></li>').join('')+'</ol><button class="btn kakao" style="width:100%" onclick="HOMEADD.ok()">다 했어요</button>')}
+function box(){if(SA||LG('qhome')||!(IOS||AND||TEST)||!cur.end)return;const d=document.getElementById('done');if(!d||d.querySelector('.ha'))return;const e=document.createElement('div');e.className='ha';e.innerHTML='<b>내일은 여기서 바로 여세요</b><p>휴대폰 바탕화면에 옳거니를 놓아 두면<br>카톡에서 찾지 않아도 돼요</p><button onclick="HOMEADD.go()">📌 바탕화면에 놓기</button>';const s=d.querySelector('.sum');s?s.after(e):d.appendChild(e)}
+const _r=renderDone;renderDone=function(){_r.apply(this,arguments);box()};box();
+if(ADD){try{history.replaceState(null,'',location.pathname+'?src=home'+(IOS?location.hash:''))}catch(e){}if(!SA&&!LG('qhome')){const t=setInterval(()=>{if(document.querySelector('.medal,.rkup,#rkm'))return;clearInterval(t);if(AND&&BIP){RK2.modal('<h3>바탕화면에 옳거니 놓기</h3><div class="rkm-why">아래 단추를 누르고 <b>설치</b>나 <b>추가</b>를 누르세요</div><button class="btn kakao" style="width:100%" onclick="RK2.close();HOMEADD.go()">📌 바탕화면에 놓기</button>')}else guide()},1500)}}
+})();</script>
+</body>
 </html>
