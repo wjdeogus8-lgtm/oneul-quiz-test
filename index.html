@@ -8,7 +8,7 @@
 <meta property="og:title" content="옳거니 · 오늘의 문제 10개">
 <meta property="og:description" content="무릎을 탁! 치는 하루 10문제. 옛 물건·옛날 말·속담·트로트, 3분이면 끝나요.">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:image" content="https://wjdeogus8-lgtm.github.io/oneul-quiz-test/img/og.jpg?v=33">
+<meta property="og:image" content="https://wjdeogus8-lgtm.github.io/oneul-quiz-test/img/og.jpg?v=34">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="description" content="어르신이 더 잘 아는 하루 10문제. 단체방에서 같이 풀고 순위를 겨뤄요.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23B4461A%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2226%22%20fill%3D%22none%22%20stroke%3D%22%23FFF6E6%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-size%3D%2234%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFF6E6%22%20font-family%3D%22serif%22%3E%EC%98%B3%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -272,7 +272,7 @@ body.th-y .opts{gap:8px;margin-top:10px}body.th-y .opts button{min-height:58px;p
 .ytb{display:block;margin-top:10px;background:#ff0033;color:#fff!important;text-decoration:none;font-weight:900;font-size:19px;text-align:center;padding:12px;border-radius:12px}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="ui.css?v=33">
+<link rel="stylesheet" href="ui.css?v=34">
 </head>
 <body class="th-y v3">
 <div class="wrap">
@@ -665,7 +665,7 @@ const TP=[
 ["대동강 편지","나훈아","1981년","북녘의 강 이름이 들어간, 헤어진 사람에게 마음을 전하는 노래예요."],
 ["이제 나만 믿어요","임영웅","2020년대","임영웅이 '나를 믿으라'고 약속하는 노래예요."],
 ["빈잔","남진","1982년","비어 있는 술잔을 노래한 남진의 노래. 두 글자예요."],
-["마포종점","은방울 자매","1968년","옛 서울 전차가 끝나는 정류장을 노래했어요."],
+["마포종점","은방울자매","1968년","옛 서울 전차가 끝나는 정류장을 노래했어요."],
 ["갈색 추억","한혜진","1993년","색깔 이름이 들어간 한혜진의 노래예요."],
 ["빨간 구두 아가씨","남일해","1960년대","빨간 신발을 신은 젊은 여인이 나오는 경쾌한 노래예요."],
 ["사랑의 이름표","현철","1998년","가슴에 다는 물건 이름이 들어간 현철의 노래예요."],
@@ -935,7 +935,7 @@ function build(day){const r=rng(day*7919),out=[],used=new Set();
  const singerQ=(i,s)=>{const x=TP[i];const others=shuf([...new Set(TP.map(y=>y[1]).filter(n=>n!==x[1]))],r).slice(0,3);const o=shuf([x[1],...others],r);
   return {k:'a',s,opts:o,ans:o.indexOf(x[1]),key:x[0],aw:'「'+x[0]+'」 - '+x[1],note:card(x),head:'<div class="w">「'+x[0]+'」</div><div class="p">누가 불렀을까요?</div>',say:x[0]+'. 누가 불렀을까요?',rev:'<b>'+x[0]+'</b> - '+x[1],tease:'「'+x[0]+'」 누가 불렀을까요?'}};
  const titleQ=(i,s)=>{const x=TP[i];const others=shuf(TP.filter(y=>y[1]!==x[1]&&y!==x),r).slice(0,3).map(y=>y[0]);const o=shuf([x[0],...others],r);
-  return {k:'b',s,opts:o,ans:o.indexOf(x[0]),key:x[0],aw:'「'+x[0]+'」 - '+x[1],note:card(x),head:'<div class="p">🎤 '+x[1]+'의 노래</div><div class="d" style="font-size:21px;margin-top:6px">'+x[3]+'</div><div class="p" style="margin-top:6px">어떤 노래일까요?</div>',say:x[1]+'의 노래. '+x[3]+' 어떤 노래일까요?',rev:'<b>'+x[0]+'</b> - '+x[1],tease:x[1]+'의 이 노래, 제목은?'}};
+  return {k:'b',s,opts:o,ans:o.indexOf(x[0]),key:x[0],aw:'「'+x[0]+'」 - '+x[1],note:card(x),head:'<div class="p">🎤 '+x[1]+'의 노래</div><div class="d" style="font-size:21px;margin-top:6px">'+x[3]+'</div><div class="p" style="margin-top:6px">어떤 노래일까요?</div>',say:x[1]+'의 노래. '+x[3]+(/[.?!]$/.test(x[3])?'':'.')+' 어떤 노래일까요?',rev:'<b>'+x[0]+'</b> - '+x[1],tease:x[1]+'의 이 노래, 제목은?'}};
  const blankQ=(s)=>{const pool=[...ORD[1],...ORD[2]].filter(i=>TP[i][0].includes(' ')&&!used.has(i));const i=pool[(day-1)%pool.length];used.add(i);const x=TP[i];const w=x[0].split(' '),last=w.pop(),front=w.join(' ');
   const others=shuf([...new Set(TP.filter(y=>y[0].includes(' ')&&y!==x).map(y=>y[0].split(' ').pop()).filter(z=>z!==last))],r).slice(0,3);const o=shuf([last,...others],r);
   return {k:'c',s,opts:o,ans:o.indexOf(last),key:x[0],aw:'「'+x[0]+'」 - '+x[1],note:card(x),head:'<div class="p">🎤 '+x[1]+'</div><div class="w">「'+front+' <span style="color:var(--acc)">○○</span>」</div><div class="p">빈칸에 들어갈 말은?</div>',say:x[1]+'의 노래. '+front+', 빈칸에 들어갈 말은?',rev:'<b>'+x[0]+'</b> - '+x[1],tease:'🎤 「'+front+' ○○」'}};
@@ -1043,7 +1043,7 @@ function ev(n,p){try{if(!TEST&&window.gtag)gtag('event',n,Object.assign({quiz:'�
 applyBig();render();
 </script>
 <script>const GAME={"id":"td","title":"오늘의 문제","lib":"🏮 옛말·옛 노래가 가득한 조선 이야기","dex":"📖 모은 것"};const IMGS=['맷돌','다듬잇돌','물레','요강','똬리','베틀','지게','가마솥','절구','장독','호롱','화로','키','인두','소쿠리','체','조리','등잔','함지박','멍석','두레박','양동이','물지게','대야','소반','빨래판','책보','다리미','삿갓','숯','바가지','풍로','물동이','나막신'];QS.forEach(q=>{if(q.k==='t'&&IMGS.includes(q.key))q.head='<img class="obj" src="img/'+q.key+'.jpg" alt="">'+'<div class="p" style="color:var(--ink);font-size:24px;font-weight:800">이 물건 이름은?</div><div class="d" style="font-size:18px;color:var(--sub);margin-top:4px">'+q.desc+'</div>'});</script>
-<script src="flow10.js?v=33"></script>
+<script src="flow10.js?v=34"></script>
 <script>/* 공용 순위 (서버 v2): 여러 단체방 + 전체 */
 (function(){const API='https://script.google.com/macros/s/AKfycbzuHOPq4zLd3qETX0WUNn7R7aWxPiN5VNjt3JUSzKFD-LT0AnQa4WoqBzfG3JqSgPwvaA/exec';const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const rid=n=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<n;i++)s+=c[Math.floor(Math.random()*c.length)];return s};
@@ -1058,10 +1058,15 @@ const FAM=['엄마','아빠','큰딸','작은딸','아들','며느리','사위',
 const TYPES=[['👨‍👩‍👧','가족방'],['👫','친구방'],['🎓','동창방'],['🙏','모임방']];
 const myName=()=>{try{return JSON.parse(LS('qme'+(TEST?'t':''))||'""')}catch(e){return ''}};
 const setDef=v=>{v=cl(v);if(!v)return;const cur0=myName();if(!cur0||(FAM.includes(cur0)&&!FAM.includes(v)))LSS('qme'+(TEST?'t':''),JSON.stringify(v))};
-const SD=TEST?5000+DAY:DAY;let PER='day',B=null,TAB=qr||(ROOMS[0]&&ROOMS[0].id)||'ALL',busy=false;
+const TESTROOM=r=>/[01]/.test(r.id); /* 앱이 만드는 방 코드(rid)에는 0·1이 없음 → 0·1이 든 방은 손으로 만든 시험 방 */
+const SD=TEST?5000+DAY:DAY;let PER='day',B=null,TAB=qr||((ROOMS.find(r=>TEST||!TESTROOM(r))||{}).id)||'ALL',busy=false,TABSET=!!qr;
 const isFam=r=>/가족/.test(r.n);
-function call(a,extra){busy=true;paint();const u=API+'?a='+a+'&day='+SD+'&dev='+dev+'&rooms='+ROOMS.map(r=>r.id).join('.')+(extra||'');return fetch(u).then(r=>r.json()).then(j=>{busy=false;if(j&&j.ok){B=j;gotClaps(j.claps)}paint();return j}).catch(()=>{busy=false;paint()})}
-function subAll(){if(!(cur.end&&SK===String(TODAY)))return call('get');let p=call('sub','&s='+sc()+'&name='+encodeURIComponent(myName()||''));ROOMS.forEach(r=>{p=p.then(()=>call('sub','&s='+sc()+'&room='+r.id+'&rn='+encodeURIComponent(r.me||'')))});return p}
+const cnt=id=>{if(!B)return 0;return Math.max(keepN(B.rooms&&B.rooms[id]).length,keepN(B.tot&&B.tot.rooms&&B.tot.rooms[id]).length)};
+function VR(){let L=ROOMS.filter(r=>TEST||!TESTROOM(r)||r.id===qr);if(B)L=L.filter(r=>r.id===qr||cnt(r.id)>0||!L.some(o=>o!==r&&o.n===r.n));return L}
+function RL(r,L){L=L||VR();if(!L.some(o=>o!==r&&o.n===r.n))return r.n;let t=r.n+' '+cnt(r.id)+'명';if(L.some(o=>o!==r&&o.n===r.n&&cnt(o.id)===cnt(r.id)))t+=' ('+r.id.slice(0,2)+')';return t}
+function autoTab(){if(TABSET||!B)return;const L=VR();if(!L.length){TAB='ALL';return}const w=r=>keepN(B.rooms&&B.rooms[r.id]).length*1000+cnt(r.id);TAB=L.slice().sort((a,b)=>w(b)-w(a))[0].id}
+function call(a,extra){busy=true;paint();const u=API+'?a='+a+'&day='+SD+'&dev='+dev+'&rooms='+ROOMS.map(r=>r.id).join('.')+(extra||'');return fetch(u).then(r=>r.json()).then(j=>{busy=false;if(j&&j.ok){B=j;autoTab();gotClaps(j.claps)}paint();return j}).catch(()=>{busy=false;paint()})}
+function subAll(){if(!(cur.end&&SK===String(TODAY)))return call('get');let p=call('sub','&s='+sc()+'&name='+encodeURIComponent(myName()||''));ROOMS.filter(r=>TEST||!TESTROOM(r)).forEach(r=>{p=p.then(()=>call('sub','&s='+sc()+'&room='+r.id+'&rn='+encodeURIComponent(r.me||'')))});return p}
 const MED=r=>r===1?'🏵️장원':r===2?'📜방안':r===3?'🌸탐화':r+'등';
 const MEDH=(r,t)=>r<=3?'<span class="gw g'+r+'">'+['장원','방안','탐화'][r-1]+'<i>'+(t?'공동 ':'')+r+'등</i></span>':'<span class="gw gn">'+(t?'<small>공동</small>':'')+r+'등</span>';
 const hasN=x=>!!x.n&&x.n!=='이름 없음'&&x.n!=='손님';
@@ -1076,12 +1081,12 @@ function clap(k){const L=sent();if(L.includes(k)){toast('오늘은 이미 박수
 function gotClaps(list){if(!list||!list.length)return;let seen;try{seen=JSON.parse(LS(IK)||'[]')}catch(e){seen=[]}const nw=list.filter(c=>!seen.includes(c.d+':'+c.k));if(!nw.length)return;LSS(IK,JSON.stringify(seen.concat(nw.map(c=>c.d+':'+c.k)).slice(-200)));
  const names=[...new Set(nw.map(c=>c.n||'누군가'))];const who=names.slice(0,3).map(esc).join('·')+(names[0]==='누군가'&&names.length===1?'가':names.length>3?'님 등이':'님이');
  const m=document.createElement('div');m.className='medal clapin';m.innerHTML='<div class="box"><div class="ic">👏</div><h2>박수 '+nw.length+'개를 받았어요!</h2><p><b style="color:var(--ink)">'+who+'</b> 박수를 보냈어요.</p><button class="share" style="background:var(--th);color:#fff">고마워요</button></div>';m.querySelector('button').onclick=()=>m.remove();document.body.appendChild(m)}
-function table(){const tabs=!ROOMS.length?'<div class="rk-h">🏆 오늘 전체 순위</div>':'<div class="rk-tabs">'+ROOMS.map(r=>'<button class="'+(TAB===r.id?'on':'')+'" onclick="RK2.tab(\''+r.id+'\')">'+esc(r.n)+'</button>').join('')+'<button class="'+(TAB==='ALL'?'on':'')+'" onclick="RK2.tab(\'ALL\')">🌏 전체</button></div>';
+function table(){const VL=VR();if(TAB!=='ALL'&&!VL.some(r=>r.id===TAB)){TABSET=false;if(B)autoTab();else TAB=VL.length?VL[0].id:'ALL'}const tabs=!VL.length?'<div class="rk-h">🏆 오늘 전체 순위</div>':'<div class="rk-tabs">'+VL.map(r=>'<button class="'+(TAB===r.id?'on':'')+'" onclick="RK2.tab(\''+r.id+'\')">'+esc(RL(r,VL))+'</button>').join('')+'<button class="'+(TAB==='ALL'?'on':'')+'" onclick="RK2.tab(\'ALL\')">🌏 전체</button></div>';
  const per='<div class="rk-per"><button class="'+(PER==='day'?'on':'')+'" onclick="RK2.per(\'day\')">오늘 순위</button><button class="'+(PER==='tot'?'on':'')+'" onclick="RK2.per(\'tot\')">누적 순위</button></div>';
  if(!B)return '<div class="rk">'+tabs+per+'<div class="rk-f">'+(busy?'순위 불러오는 중…':'순위를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요')+'</div></div>';
  let body;const room=ROOMS.find(r=>r.id===TAB);const D=PER==='tot'?(B.tot||{total:0,me:null,top:[],rooms:{}}):B;const unit=PER==='tot'?'지금까지 모은 점수 합계':'10문제 중 처음 맞힌 개수';
  if(room){const L=keepN(D.rooms&&D.rooms[room.id]);body=L.length?L.map(rowH).join(''):'<div class="rk-f">아직 이 방에서 푼 사람이 없어요</div>';body+='<div class="rk-f">🏵️ 장원 1등 · 방안 2등 · 탐화 3등</div><div class="rk-f">'+esc(room.n)+' '+L.length+'명 · '+(PER==='tot'?'이 방에 들어온 날부터 모은 점수':unit)+'</div>'}
- else{const w=PER==='tot'?'지금까지 푼':'오늘 푼';const KT=keepN(D.top),mr=(KT.find(x=>x.me)||D.me||{}).rank;body=(D.me?'<div class="rk-me">'+w+' <b>'+D.total+'명</b> · 나는 <b>'+mr+'등</b></div>':'<div class="rk-me">'+w+' 사람 <b>'+D.total+'명</b></div>')+KT.map(rowH).join('')+(D.me&&!D.top.some(x=>x.me)?'<div class="rk-gap">⋯</div>'+rowH(D.me):'')+'<div class="rk-f">전체 1~10등 · '+unit+'</div>'+(ROOMS.length?'':'<div class="rk-f">단체방에 보내면 그 방 순위가 따로 생겨요</div>')}
+ else{const w=PER==='tot'?'지금까지 푼':'오늘 푼';const KT=keepN(D.top),mr=(KT.find(x=>x.me)||D.me||{}).rank;body=(D.me?'<div class="rk-me">'+w+' <b>'+D.total+'명</b> · 나는 <b>'+mr+'등</b></div>':'<div class="rk-me">'+w+' 사람 <b>'+D.total+'명</b></div>')+KT.map(rowH).join('')+(D.me&&!D.top.some(x=>x.me)?'<div class="rk-gap">⋯</div>'+rowH(D.me):'')+'<div class="rk-f">전체 1~10등 · '+unit+'</div>'+(VR().length?'':'<div class="rk-f">단체방에 보내면 그 방 순위가 따로 생겨요</div>')}
  return '<div class="rk">'+tabs+per+body+'</div>'}
 const sendBtn=()=>'<button class="btn kakao big-send" onclick="RK2.open(\'rank\')">🏆 단체방에 순위 올리기</button><div class="rk-sub">가족방·친구방·동창방 어디든 보낼 수 있어요</div>';
 function paint(){document.querySelectorAll('.rk2').forEach(e=>{e.innerHTML=table()});const h=document.getElementById('homerk');if(h){const any=B&&B.rooms&&Object.keys(B.rooms).some(k=>B.rooms[k].length);if(cur.end)h.innerHTML=sendBtn()+'<div class="rk2">'+table()+'</div>';else if(any)h.innerHTML='<div class="rk2">'+table()+'</div><div class="rk-wait">10문제 다 풀면 나도 순위에 들어가요</div>';else h.innerHTML=(B&&B.total)?'<div class="rk-wait">🏆 오늘 벌써 <b>'+B.total+'명</b>이 풀었어요</div>':''}try{markWin()}catch(e){}try{window.rankFx&&rankFx()}catch(e){}}
@@ -1091,17 +1096,17 @@ let MODE='rank',PICK=null;
 function modal(html){let m=document.getElementById('rkm');if(!m){m=document.createElement('div');m.id='rkm';document.body.appendChild(m)}m.innerHTML='<div class="rkm-bg" onclick="RK2.close()"></div><div class="rkm-box">'+html+'<button class="rkm-x" onclick="RK2.close()">닫기</button></div>';document.body.style.overflow='hidden'}
 function close(){const m=document.getElementById('rkm');if(m)m.remove();if(!document.getElementById('home10'))document.body.style.overflow=''}
 function open(mode){MODE=mode;PICK=null;
- const mine=ROOMS.map(r=>'<button class="rkm-room" onclick="RK2.pickRoom(\''+r.id+'\')"><b>'+esc(r.n)+'</b><small>'+(mode==='rank'?'이 방에 순위 올리기':'이 방에 보내기')+'</small></button>').join('');
- const types=TYPES.filter(t=>!ROOMS.some(r=>r.n===t[1])).map(t=>'<button onclick="RK2.newRoom(\''+t[1]+'\')"><i>'+t[0]+'</i>'+t[1]+'</button>').join('')+'<button onclick="RK2.newRoom(\'\')"><i>✏️</i>직접 쓰기</button>';
+ const VL=VR(),mine=VL.map(r=>'<button class="rkm-room" onclick="RK2.pickRoom(\''+r.id+'\')"><b>'+esc(RL(r,VL))+'</b><small>'+(mode==='rank'?'이 방에 순위 올리기':'이 방에 보내기')+'</small></button>').join('');
+ const types=TYPES.filter(t=>!VL.some(r=>r.n===t[1])).map(t=>'<button onclick="RK2.newRoom(\''+t[1]+'\')"><i>'+t[0]+'</i>'+t[1]+'</button>').join('')+'<button onclick="RK2.newRoom(\'\')"><i>✏️</i>직접 쓰기</button>';
  modal('<h3>어느 단체방에 보낼까요?</h3><div class="rkm-why">고른 방 사람들끼리 따로 순위가 매겨져요</div>'+(mine?'<div class="rkm-l">내가 들어간 방</div>'+mine+'<div class="rkm-l">새 단체방</div>':'')+'<div class="rkm-types">'+types+'</div><input id="rkm-new" class="me-in" maxlength="10" placeholder="방 이름 쓰기 (예: 등산 모임)"><button id="rkm-newok" class="btn kakao" style="display:none;width:100%" onclick="RK2.newRoom(document.getElementById(\'rkm-new\').value||\'단체방\')">이 이름으로 만들기</button>')}
 function newRoom(n){if(!n){const i=document.getElementById('rkm-new');i.classList.add('show');i.focus();document.getElementById('rkm-newok').style.display='block';return}
- n=cl(n);let r=ROOMS.find(x=>x.n===n);if(!r){r={id:rid(6),n,me:''};ROOMS.push(r);saveR()}pickRoom(r.id)}
+ n=cl(n);let r=VR().find(x=>x.n===n);if(!r){r={id:rid(6),n,me:''};ROOMS.push(r);saveR()}pickRoom(r.id)}
 function pickRoom(id){PICK=ROOMS.find(r=>r.id===id);if(MODE==='invite')return share();askName()}
 function askName(){const r=PICK,fam=isFam(r);const def=r.me||(fam?'':((!FAM.includes(myName())&&myName())||''));
  const chips=fam?FAM.slice(0,8).map(w=>'<button class="'+(r.me===w?'on':'')+'" onclick="RK2.setName(\''+w+'\')">'+w+'</button>').join(''):'';
  modal('<h3>'+esc(r.n)+'에서 쓸 내 이름</h3><div class="rkm-l">'+(fam?'가족 중 누구세요?':'방 사람들이 알아볼 이름을 써 주세요')+'</div>'+(chips?'<div class="chips">'+chips+'</div><div class="rkm-l">또는 직접 쓰기</div>':'')+'<input id="rkm-nm" class="me-in show" maxlength="10" placeholder="예: 김순자" value="'+esc(def)+'"><button class="btn kakao" style="width:100%;margin-top:10px" onclick="RK2.setName(document.getElementById(\'rkm-nm\').value)">이 이름으로 보내기</button>')}
 function setName(v){v=cl(v);if(!v){toast('이름을 써 주세요');return}if(!PICK){LSS('qme'+(TEST?'t':''),JSON.stringify(v));close();call('name','&name='+encodeURIComponent(v)).then(()=>{const b=document.querySelector('.rk-name');if(b)b.remove()});toast('이름을 정했어요');return}PICK.me=v;saveR();setDef(v);{const nb=document.querySelector('.rk-name');if(nb&&myName())nb.remove()}toast('순위 불러오는 중…');
- call('sub','&s='+sc()+'&name='+encodeURIComponent(myName()||v)+'&room='+PICK.id+'&rn='+encodeURIComponent(v)).then(()=>{TAB=PICK.id;paint();share()})}
+ call('sub','&s='+sc()+'&name='+encodeURIComponent(myName()||v)+'&room='+PICK.id+'&rn='+encodeURIComponent(v)).then(()=>{TAB=PICK.id;TABSET=true;paint();share()})}
 function share(){const r=PICK,d=new Date(Date.now()+9*3600e3);let t;
  if(MODE==='invite'){t='🌟 옳거니 오늘의 문제 10개\n옛 물건·옛날 말·속담·트로트, 3분이면 끝나요\n'+r.n+'에서 누가 제일 많이 맞히나 겨뤄 봐요! 누가 장원급제할까요? 🏵️\n👇 눌러서 바로 풀기\n'+link(r)}
  else{const L=keepN(B&&B.rooms&&B.rooms[r.id]).filter(hasN);st.sent=(st.sent||0)+1;save();
@@ -1112,30 +1117,30 @@ function share(){const r=PICK,d=new Date(Date.now()+9*3600e3);let t;
  try{navigator.clipboard.writeText(t).then(()=>toast('복사했어요. 단체방에 붙여 넣으세요'),()=>toast('길게 눌러 복사해 주세요'))}catch(e){}}
 function askMe(){PICK=null;modal('<h3>순위에 쓸 내 이름</h3><div class="rkm-why">전체 순위에 이 이름으로 나와요</div><input id="rkm-nm" class="me-in show" maxlength="10" placeholder="예: 김순자" value="'+esc(myName())+'"><button class="btn kakao" style="width:100%;margin-top:10px" onclick="RK2.setName(document.getElementById(\'rkm-nm\').value)">이 이름으로 정하기</button>')}
 function askWho(){PICK=null;const W=['엄마','아빠','할머니','할아버지','딸','아들','며느리','사위'];modal('<h3>순위에 누구로 나갈까요?</h3><div class="rkm-l">눌러서 골라 주세요</div><div class="chips">'+W.map(w=>'<button onclick="RK2.setName(\''+w+'\')">'+w+'</button>').join('')+'</div><div class="rkm-l">또는 직접 쓰기</div><input id="rkm-nm" class="me-in show" maxlength="10" placeholder="예: 김순자"><button class="btn kakao" style="width:100%;margin-top:10px" onclick="RK2.setName(document.getElementById(\'rkm-nm\').value)">이 이름으로 정하기</button>')}
-window.RK2={clap,per:p=>{PER=p;paint()},askWho,hasName:()=>!!myName(),modal,askMe,paint,dev,link,open,close,newRoom,pickRoom,setName,tab:i=>{TAB=i;paint()},get:()=>call('get'),B:()=>B,rooms:()=>ROOMS};
+window.RK2={clap,per:p=>{PER=p;paint()},askWho,hasName:()=>!!myName(),modal,askMe,paint,dev,link,open,close,newRoom,pickRoom,setName,tab:i=>{TAB=i;TABSET=true;paint()},get:()=>call('get'),B:()=>B,rooms:()=>ROOMS};
 // 기존 QRANK 를 새 순위로 바꾸기
 const _sv=QRANK.save;QRANK.save=function(id,s){try{_sv(id,s)}catch(e){}subAll()};
-QRANK.rows=function(){if(!B)return [];for(const r of ROOMS){const L=keepN(B.rooms&&B.rooms[r.id]);if(L.length>=2)return L.map(x=>({n:x.n,s:x.s,c:1,me:x.me,rank:x.rank}))}return []};
+QRANK.rows=function(){if(!B)return [];for(const r of VR()){const L=keepN(B.rooms&&B.rooms[r.id]);if(L.length>=2)return L.map(x=>({n:x.n,s:x.s,c:1,me:x.me,rank:x.rank}))}return []};
 QRANK.tableHTML=function(){return '<div class="rk2">'+table()+'</div>'};
 QRANK.boxHTML=function(){return '<div class="rkbox">'+sendBtn()+'<div class="rk2">'+table()+'</div>'+(myName()?'':'<button class="rk-name" onclick="RK2.askMe()">✏️ 순위에 쓸 내 이름 정하기</button>')+'</div>'};
 QRANK.send=function(){open('rank')};
 setTimeout(()=>{if(cur.end&&SK===String(TODAY)&&NEWJOIN){const r=ROOMS.find(x=>x.id===NEWJOIN);PICK=r;subAll()}else subAll()},0);
 })();</script>
 <script>(function(){try{if(cur.end||!QRANK.rows().length)return;const p=$("play");const d=document.createElement("div");d.id="hrk";d.className="hrk";d.innerHTML=QRANK.tableHTML()+'<div class="rk-wait">다 풀면 나도 순위에 들어가요 👇</div>';p.parentNode.insertBefore(d,p)}catch(e){}})();</script>
-<script src="game10.js?v=33"></script>
+<script src="game10.js?v=34"></script>
 <style>#home10{position:fixed;inset:0;z-index:40;background:var(--bg,#F6F1EA);overflow:auto;-webkit-overflow-scrolling:touch}#hrk,.intro{display:none!important}.rk-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.rk-tabs button{flex:1 1 30%}.big-send{width:100%;font-size:22px!important;min-height:64px;margin:14px 0 4px}.rk-sub{text-align:center;font-size:16px;color:#5F574E;margin-bottom:10px}#rkm{position:fixed;inset:0;z-index:60}.rkm-bg{position:absolute;inset:0;background:rgba(0,0,0,.45)}.rkm-box{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#FBF8F2;border-radius:22px 22px 0 0;padding:20px 16px 24px}.rkm-box h3{font-size:23px;margin:0 0 12px;text-align:center}.rkm-l{font-size:17px;font-weight:800;color:#5F574E;margin:12px 0 6px}.rkm-room{display:flex;justify-content:space-between;align-items:center;width:100%;font:inherit;background:#FFF8E6;border:2px solid #E8C45A;border-radius:14px;padding:14px;margin:6px 0;font-size:20px;color:#1F1D1A}.rkm-room small{font-size:16px;color:#A8461A;font-weight:800}.rkm-types{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rkm-types button{font:inherit;font-size:19px;font-weight:800;background:#fff;border:2px solid #E4DDD2;border-radius:14px;padding:14px 6px;color:#1F1D1A}.rkm-types i{font-style:normal;margin-right:6px}.rkm-x{display:block;width:100%;margin-top:14px;font:inherit;font-size:18px;font-weight:800;background:#EEE8DE;border:0;border-radius:14px;padding:14px;color:#1F1D1A}#rkm .me-in{margin-top:10px;width:100%}#rkm-new{display:none!important}#rkm-new.show{display:block!important}.rk-tabs button{font:inherit;font-size:18px;font-weight:900;padding:12px 4px;border-radius:12px;border:2px solid #E8C45A;background:#fff;color:#5C4A1E}.rk-tabs button.on{background:#A8461A;border-color:#A8461A;color:#fff}.rk-me{background:#fff;border-radius:12px;padding:12px;text-align:center;font-size:19px;margin-bottom:6px}.rk-me b{color:#A8461A}.rk-gap{text-align:center;font-size:22px;color:#5F574E;line-height:1}.achg div{font-size:16px!important}.achg small{font-size:16px!important}.achg .off{opacity:1!important;color:#5F574E!important;filter:grayscale(1)}
 .todayk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.todayk div{background:#fff;border-radius:16px;padding:12px 6px;text-align:center;font-size:17px;font-weight:800;line-height:1.35}.todayk i{display:block;font-style:normal;font-size:30px;margin-bottom:4px}.todayk small{display:block;font-size:16px;color:#5F574E;font-weight:700}</style>
 <script>
 function buildHome(){let o=document.getElementById('home10');if(!o){o=document.createElement('div');o.id='home10';o.className='v3';document.body.appendChild(o)}
- o.innerHTML='<div class="home-wrap"><div class="brand"><div class="logo" aria-hidden="true"><span>옳</span></div><div class="bt"><h1>옳거니</h1><p>무릎을 탁! 치는 하루 10문제</p></div></div><div id="home10b"></div></div>';
+ o.innerHTML='<div class="home-wrap"><div class="brand"><div class="logo" aria-hidden="true"><span>옳</span></div><div class="bt"><h1>옳거니</h1><p>무릎을 탁! 치는 하루 10문제</p></div><button class="hbig" onclick="toggleBig();this.textContent=st.big?\'글자 작게\':\'글자 크게\'">'+(st.big?'글자 작게':'글자 크게')+'</button></div><div id="home10b"></div></div>';
  const d=new Date(Date.now()+9*3600e3);const ds=(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 '+'일월화수목금토'[d.getUTCDay()]+'요일';
  const a=cur.a.length,end=cur.end,done=end?N:a;const h2=end?'오늘 문제 다 푸셨어요!<br>내일 또 만나요':a?'이어서 풀어 볼까요?<br>'+(N-a)+'문제 남았어요':'오늘의 문제 10개,<br>풀어 볼까요?';
  const btn=end?'오늘 결과 보기':a?'이어 풀기 ('+(a+1)+'번부터)':'오늘 문제 풀기';
  let dots='';for(let i=0;i<N;i++)dots+='<i class="'+(i<done?'on':'')+'"></i>';
  document.getElementById('home10b').innerHTML='<div class="tcard"><div class="tc-top"><span class="tc-date">'+ds+'</span><span class="tc-fire">'+(st.streak?'🔥 연속 '+st.streak+'일':'🌱 첫날')+'</span></div><h2>'+h2+'</h2><div class="dots" aria-label="오늘 '+done+'개 풀었어요">'+dots+'</div><div class="dl">오늘 <b>'+done+'</b> / '+N+'문제</div><a class="start" href="#" onclick="startToday();return false"><span class="pl">▶</span>'+btn+'</a></div>'
  +'<div class="cats"><div><i>🏺</i>옛 물건</div><div><i>📜</i>옛날 말</div><div><i>💬</i>속담</div><div><i>🎤</i>트로트</div></div>'
- +'<div class="hrk" id="homerk"></div>'
  +(end?'':'<button class="btn kakao" style="width:100%;margin-top:14px" onclick="inviteFam()">💬 단체방에 같이 풀자고 보내기</button>')
+ +'<div class="hrk" id="homerk"></div>'
  +'<div class="tip htip">🎤 누르기 어려우면 <b>말로 대답</b>하셔도 돼요<br>3분이면 끝나요</div>';
  document.body.style.overflow='hidden';try{RK2.paint()}catch(e){}}
 function showHome(){try{RK2.close()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}buildHome();const o=document.getElementById('home10');if(o)o.scrollTop=0}
@@ -1154,6 +1159,7 @@ const _rdx=renderDone;renderDone=function(){const h=$("hrk");if(h)h.remove();_rd
 .appbar .bk{width:auto!important;padding:0 6px;font-size:17px!important;font-weight:800;white-space:nowrap}
 .appbar .mlogo{display:none!important}.appbar .tt{font-size:19px!important;letter-spacing:-.04em;min-width:0}.appbar .pill{padding:0 10px!important}.appbar{gap:6px!important}@media(max-width:345px){.appbar #fire{display:none!important}}.appbar .tt small{font-size:16px!important}
 #done .mk{display:grid!important;grid-template-columns:repeat(5,auto);justify-content:center;gap:4px 8px}
+#home10 .brand{position:relative}#home10 .hbig{margin-left:auto;align-self:center;flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #C2571B;background:#fff;color:#B4461A;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
 </style>
 <script>/* 결과 화면 더하기: 이름 묻기 · 내일 맛보기 · 어제 문제 · 기록 안내 */
 (function(){
@@ -1250,7 +1256,7 @@ window.juiceDone=function(){const d=document.getElementById('done');if(!d)return
  d.querySelectorAll('.sum .marks span').forEach((s,i)=>{if(s.textContent.indexOf('🟩')<0)return;const dl=(parseFloat(s.style.animationDelay)||0)*1000+250;setTimeout(()=>{const [x,y]=ctr(s);burst(x,y,6,50);tone(784*Math.pow(2,i/12),0,.12,'triangle',.06)},dl)})};
 })();
 </script>
-<script src="voice.js?v=33"></script>
+<script src="voice.js?v=34"></script>
 <style>#bk b{display:none}.home-link{display:block!important;width:100%;font-size:20px!important;min-height:58px;margin:14px 0 0}.rk-per{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 0 10px;background:#EEE8DE;border-radius:12px;padding:4px}.rk-per button{font:inherit;font-size:18px;font-weight:900;border:0;border-radius:10px;padding:10px 4px;background:transparent;color:#5F574E}.rk-per button.on{background:#fff;color:#1F1D1A;box-shadow:0 1px 3px rgba(0,0,0,.15)}.rk-r .s small{font-size:16px;color:#5F574E;font-weight:700}.rk-name{display:block;width:100%;margin-top:10px;font:inherit;font-size:18px;font-weight:800;background:#fff;border:2px dashed #C9A54A;border-radius:14px;padding:14px;color:#5C4A1E}.rkm-why{text-align:center;font-size:17px;color:#5F574E;margin:-4px 0 10px}details.rec{margin-top:16px;background:#fff;border-radius:18px;padding:4px 14px}details.rec>summary{font-size:19px;font-weight:900;padding:14px 0;cursor:pointer;list-style:none}details.rec>summary::after{content:" ▾";color:#A8461A}details.rec[open]>summary::after{content:" ▴"}.intro{background:#FFF8E6;border:1.5px solid #E8C45A;border-radius:12px;padding:6px 10px;margin:0 0 8px;font-size:17px;white-space:nowrap;font-weight:800;text-align:center;color:#4A3B12}.fixok{color:#1d6b3a!important}#prog .seg{display:flex!important;gap:4px}#prog .seg i{flex:1;min-width:0}</style>
 <script>(function(){const dp=drawProg;drawProg=function(){dp();if(!cur.end&&!RM&&qi===0&&cur.a.length===0){const p=$('prog');if(p&&!p.querySelector('.intro'))p.insertAdjacentHTML('afterbegin','<div class="intro">오늘 '+N+'문제 · 3분 · 🎤 말로도 대답</div>')}};drawProg()})();</script>
 <style>/* 옳거니 메인 */
