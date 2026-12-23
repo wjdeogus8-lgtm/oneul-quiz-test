@@ -1065,7 +1065,7 @@ const cnt=id=>{if(!B)return 0;return Math.max(keepN(B.rooms&&B.rooms[id]).length
 function VR(){let L=ROOMS.filter(r=>TEST||!TESTROOM(r)||r.id===qr);if(B)L=L.filter(r=>r.id===qr||cnt(r.id)>0||!L.some(o=>o!==r&&o.n===r.n));return L}
 function RL(r,L){L=L||VR();if(!L.some(o=>o!==r&&o.n===r.n))return r.n;let t=r.n+' '+cnt(r.id)+'명';if(L.some(o=>o!==r&&o.n===r.n&&cnt(o.id)===cnt(r.id)))t+=' ('+r.id.slice(0,2)+')';return t}
 function autoTab(){if(TABSET||!B)return;const L=VR();if(!L.length){TAB='ALL';return}const w=r=>keepN(B.rooms&&B.rooms[r.id]).length*1000+cnt(r.id);TAB=L.slice().sort((a,b)=>w(b)-w(a))[0].id}
-function call(a,extra){busy=true;paint();const u=API+'?a='+a+'&day='+SD+'&dev='+dev+'&rooms='+ROOMS.map(r=>r.id).join('.')+(extra||'');return fetch(u).then(r=>r.json()).then(j=>{busy=false;if(j&&j.ok){B=j;autoTab();gotClaps(j.claps)}paint();return j}).catch(()=>{busy=false;paint()})}
+function call(a,extra){busy=true;paint();const u=API+'?a='+a+'&day='+SD+'&dev='+dev+'&rooms='+ROOMS.map(r=>r.id).join('.')+(extra||'');return fetch(u).then(r=>r.json()).then(j=>{busy=false;if(j&&j.ok){B=j;autoTab();gotClaps(j.claps)}paint();setTimeout(dupCheck,500);return j}).catch(()=>{busy=false;paint()})}
 function subAll(){if(!(cur.end&&SK===String(TODAY)))return call('get');let p=call('sub','&s='+sc()+'&name='+encodeURIComponent(myName()||''));ROOMS.filter(r=>TEST||!TESTROOM(r)).forEach(r=>{p=p.then(()=>call('sub','&s='+sc()+'&room='+r.id+'&rn='+encodeURIComponent(r.me||'')))});return p}
 const MED=r=>r===1?'🏵️장원':r===2?'📜방안':r===3?'🌸탐화':r+'등';
 const MEDH=(r,t)=>r<=3?'<span class="gw g'+r+'">'+['장원','방안','탐화'][r-1]+'<i>'+(t?'공동 ':'')+r+'등</i></span>':'<span class="gw gn">'+(t?'<small>공동</small>':'')+r+'등</span>';
@@ -1117,7 +1117,17 @@ function share(){const r=PICK,d=new Date(Date.now()+9*3600e3);let t;
  try{navigator.clipboard.writeText(t).then(()=>toast('복사했어요. 단체방에 붙여 넣으세요'),()=>toast('길게 눌러 복사해 주세요'))}catch(e){}}
 function askMe(){PICK=null;modal('<h3>순위에 쓸 내 이름</h3><div class="rkm-why">전체 순위에 이 이름으로 나와요</div><input id="rkm-nm" class="me-in show" maxlength="10" placeholder="예: 김순자" value="'+esc(myName())+'"><button class="btn kakao" style="width:100%;margin-top:10px" onclick="RK2.setName(document.getElementById(\'rkm-nm\').value)">이 이름으로 정하기</button>')}
 function askWho(){PICK=null;const W=['엄마','아빠','할머니','할아버지','딸','아들','며느리','사위'];modal('<h3>순위에 누구로 나갈까요?</h3><div class="rkm-l">눌러서 골라 주세요</div><div class="chips">'+W.map(w=>'<button onclick="RK2.setName(\''+w+'\')">'+w+'</button>').join('')+'</div><div class="rkm-l">또는 직접 쓰기</div><input id="rkm-nm" class="me-in show" maxlength="10" placeholder="예: 김순자"><button class="btn kakao" style="width:100%;margin-top:10px" onclick="RK2.setName(document.getElementById(\'rkm-nm\').value)">이 이름으로 정하기</button>')}
-window.RK2={clap,per:p=>{PER=p;paint()},askWho,hasName:()=>!!myName(),modal,askMe,paint,dev,link,open,close,newRoom,pickRoom,setName,tab:i=>{TAB=i;TABSET=true;paint()},get:()=>call('get'),B:()=>B,rooms:()=>ROOMS};
+
+// 같은 방에 같은 이름이 있으면 '그 사람이 나예요?' 한 번 묻고 기록 합치기 (다른 폰·카톡 브라우저)
+const NK='qnotme'+(TEST?'t':'');let DUPASK=false,SAME=null;
+function dupCheck(){if(DUPASK||!B||document.getElementById('rkm'))return;let no;try{no=JSON.parse(LS(NK)||'[]')}catch(e){no=[]}
+ for(const r of VR()){const TL=(B.tot&&B.tot.rooms&&B.tot.rooms[r.id])||[],L=TL.concat((B.rooms&&B.rooms[r.id])||[]);const mine=L.find(x=>x.me);const nm=(mine&&hasN(mine)?mine.n:'')||r.me||myName();if(!nm||nm==='이름 없음'||nm==='손님')continue;
+  const o=L.find(x=>!x.me&&x.n===nm&&x.k&&!no.includes(r.id+':'+x.k));if(!o)continue;DUPASK=true;askSame(r,nm,TL.find(x=>x.k===o.k)||o);return}}
+function askSame(r,nm,t){SAME={r,nm,k:t.k};modal('<h3>이 방에 \''+esc(nm)+'\'이(가)<br>이미 있어요</h3><div class="same-card"><small>'+esc(r.n)+'</small><b>'+esc(nm)+'</b><span>'+t.s+'점'+(t.d?' · '+t.d+'일':'')+'</span></div><div class="same-q">그 사람이 나예요?</div><div class="rkm-why">다른 휴대폰이나 카톡에서 푼 내 기록이면<br>하나로 합쳐 드려요</div><button class="btn kakao same-b" onclick="RK2.same(true)">네, 나예요 · 기록 합치기</button><button class="btn same-b same-n" onclick="RK2.same(false)">아니요, 다른 사람이에요</button>')}
+function same(y){const s=SAME;if(!s)return;close();if(!y){let no;try{no=JSON.parse(LS(NK)||'[]')}catch(e){no=[]}no.push(s.r.id+':'+s.k);LSS(NK,JSON.stringify(no));toast('이름 뒤에 글자를 붙이면 헷갈리지 않아요 (예: 큰아들)');DUPASK=false;setTimeout(dupCheck,300);return}
+ const fail=()=>{toast('합치지 못했어요. 잠시 뒤 다시 열어 주세요');DUPASK=false};toast('기록을 합치는 중…');
+ fetch(API+'?a=claim&day='+SD+'&dev='+dev+'&room='+s.r.id+'&to='+s.k+'&name='+encodeURIComponent(s.nm)).then(a=>a.json()).then(j=>{if(j&&j.ok){toast('✔ 내 기록을 하나로 합쳤어요');try{ev('merge')}catch(e){}call('get')}else fail()}).catch(fail)}
+window.RK2={same,clap,per:p=>{PER=p;paint()},askWho,hasName:()=>!!myName(),modal,askMe,paint,dev,link,open,close,newRoom,pickRoom,setName,tab:i=>{TAB=i;TABSET=true;paint()},get:()=>call('get'),B:()=>B,rooms:()=>ROOMS};
 // 기존 QRANK 를 새 순위로 바꾸기
 const _sv=QRANK.save;QRANK.save=function(id,s){try{_sv(id,s)}catch(e){}subAll()};
 QRANK.rows=function(){if(!B)return [];for(const r of VR()){const L=keepN(B.rooms&&B.rooms[r.id]);if(L.length>=2)return L.map(x=>({n:x.n,s:x.s,c:1,me:x.me,rank:x.rank}))}return []};
@@ -1285,5 +1295,5 @@ window.juiceDone=function(){const d=document.getElementById('done');if(!d)return
 #home10 .cats i{display:block;font-style:normal;font-size:26px;margin-bottom:3px}
 #home10 .htip{font-size:18px;line-height:1.6;text-align:center;color:#6B6259;margin-top:16px}
 </style>
-</body>
+<style>.same-card{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:2px solid #E8C45A;border-radius:16px;padding:12px;margin:4px 0 12px}.same-card small{font-size:16px;color:#5F574E}.same-card b{font-size:26px}.same-card span{font-size:19px;font-weight:800;color:#A8461A}.same-q{text-align:center;font-size:24px;font-weight:900;margin:4px 0 8px}.same-b{display:block;width:100%;min-height:60px;font-size:20px!important;font-weight:900;margin-top:10px;white-space:normal;word-break:keep-all}.same-n{background:#fff!important;color:#3A332C!important;border:2px solid #CFC6BA!important}</style></body>
 </html>
